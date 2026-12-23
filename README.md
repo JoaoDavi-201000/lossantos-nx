@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="GTA-V-Port-LOGO.jpg" alt="Grand Theft Auto V" width="240" />
+<img src="Los_Santos_NX.png" alt="Grand Theft Auto V" width="240" />
 
 # Grand Theft Auto V
 
