@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Los_Santos_NX.png" alt="Los Santos NX" width="240" />
+<img src="Los_Santos_NX.png" alt="Los Santos NX " width="240" />
 
 # Grand Theft Auto V
 
