@@ -28,6 +28,12 @@ def audit():
         if not path.is_file():
             continue
         data = path.read_bytes()
+        # The single repository branding PNG is not a game asset.
+        if key.as_posix() == "Los_Santos_NX.png":
+            if not data.startswith(bytes.fromhex("89504e470d0a1a0a")):
+                problems.append(f"invalid branding PNG: {key}")
+            actual[key.as_posix()] = hashlib.sha256(data).hexdigest()
+            continue
         if (path.suffix.lower()[1:] in BLOCK or path.name.lower() in BAD_NAMES or
             key.parts[0] in {'build', 'out', 'data', 'dist'} or
             PRIVATE.intersection(p.lower() for p in key.parts) or

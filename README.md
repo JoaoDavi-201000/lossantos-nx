@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/JoaoDavi-201000/lossantos-nx/v1.0.0/Los_Santos_NX.png" alt="Los Santos NX" width="240" />
+<img src="Los_Santos_NX.png" alt="Los Santos NX" width="240" />
 
 # Los Santos NX
 
