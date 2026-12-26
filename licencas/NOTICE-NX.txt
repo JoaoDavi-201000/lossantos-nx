@@ -1,0 +1,38 @@
+gtav_cheats.cpp, gtav_cheats.h, gtav_script_call.h: LoLrD/gtav-nx commit 1fe678fb4cb534fdf4d24ef522d6f6e3ce6cc322 (GPLv3, see LICENSE-NX). Local changes: restrict dispatch to the original Xbox codes, controlled NPCs and hero return.
+Button font adapter (gtav/src/buttons), read_filter, and VFS integration adapted from LoLrD/gtav-nx 1fe678fb4cb534fdf4d24ef522d6f6e3ce6cc322, GPLv3 (see LICENSE-NX). Local changes include neutral gray faces, bounds checks, input, prompt and native pause integration. External SDK dependencies including libmspack retain their own licenses.
+
+lossantos-nx 2.0.0 source adaptations from https://github.com/LoLrD/gtav-nx v0.3.0, GPL-3.0 (see LICENSE-NX).
+- gtav_hud_scale.cpp: minimap and subtitle hooks, adapted for lossantos-nx settings and repeat snapshots.
+- ui_upscale_mako_fast_ps.deko3d.glsl: MAKO Fast, adapted to FP32 and local shader bindings. Original attributions retained in shader.
+- lsfg_present.cpp and lsfg_order.h: dispatch and presentation adapted to this renderer.
+- lsfg-deko3d runtime subset, see gtav/src/native/fg/LICENSE and README-celosia.md. Local changes include cache size guards and optional build-local loading.
+No proprietary generator weights, shader caches or game assets are distributed with these sources.
+
+lossantos-nx 2.0.0, TU27 scheduling, aircraft range and engine sound budget adapted from
+LoLrD/gtav-nx 05deb66d9ad431a3e27c536cd5f8a254031f94a3, GPL-3.0 (see LICENSE-NX).
+Sources: app/src/gtav/gtav_sound_lookahead.{cpp,h}, gtav_aircraft_sounds.cpp,
+gtav_work_budgets.cpp, gtav_audio_cuts.cpp and app/config/renut_hooks.toml.
+Local changes: verified generated units and direct entry paths, local range
+reads, bounded cancellation, profile/scene gates, and memory tracking.
+
+lossantos-nx 2.0.0, frame generation synchronization and profiling adapted from
+LoLrD/gtav-nx 05deb66d9ad431a3e27c536cd5f8a254031f94a3, GPL-3.0 (see LICENSE-NX).
+Source: app/src/renut_engine/gpu/backend/lsfg_present.cpp.
+Local changes: one ordered queue, per-region fences, frame-slot lifetime,
+optional sampled GPU timestamps and separate CPU submission diagnostics.
+
+lossantos-nx 2.0.0, local TU27 animation stack forwarding and collision masks informed by
+LoLrD/gtav-nx 05deb66d9ad431a3e27c536cd5f8a254031f94a3, GPL-3.0 (see LICENSE-NX).
+Sources: app/src/gtav/gtav_nr_expr.cpp and gtav_nr_physics.cpp.
+Local generation uses existing TU27 SIMDe statements and geometry calls.
+No external PGO data is linked.
+
+lossantos-nx 2.0.0, 2026-12-24. Adapted from LoLrD/gtav-nx, GPL-3.0 (see LICENSE-NX)
+commit 05deb66d9ad431a3e27c536cd5f8a254031f94a3.
+Source files under app/src/gtav include gtav_render_rates, gtav_work_budgets,
+gtav_nr_expr, gtav_nr_physics, gtav_nr_physics_math and gtav_native_rewrites.
+PGO based on app/src/banjo_pgo.cpp, banjo_pgo.h and tools/pgo_summary.py.
+Local changes include TU27-specific register handling, guard conditions, direct
+and normal routes, portable profile selection, training and local validation.
+No third-party profile data is included.
+Scope scaling informed by app/src/gtav/gtav_density.cpp at the same revision.

@@ -5,6 +5,11 @@
 #include <atomic>
 #include <chrono>
 #include <cstring>
+#if defined(__SWITCH__) && defined(__aarch64__)
+#include "v102_ramp.h"
+REXCVAR_DECLARE(bool, gtav_native_rewrites);
+REXCVAR_DECLARE(int32_t, gtav_nr_check);
+#endif
 
 REXCVAR_DEFINE_BOOL(gtav_audio_diag, false, "GTAV", "Log how often the game's audio mixer runs");
 REXCVAR_DEFINE_BOOL(gtav_audio_reverb, true, "GTAV", "Run the game's reverb effect (off: its send buffers are silenced)");
@@ -33,6 +38,18 @@ REX_HOOK_RAW(sub_831B5F98) {
     Report();
   }
   if (!silent) {
+#if defined(__SWITCH__) && defined(__aarch64__)
+    const uint32_t src=ctx.r3.u32,dst=ctx.r4.u32;
+    if (REXCVAR_GET(gtav_native_rewrites) && !REXCVAR_GET(gtav_nr_check) &&
+        gtav::v102::RampEligible(src,dst)) {
+      ctx.fpscr.enableFlushMode();
+      gtav::v102::Ramp(base+src,base+dst,ctx.v1.f32,ctx.v2.f32);
+#if defined(REX_STORE_CARDS)
+      for(uint32_t page=dst>>12;page<=uint32_t((uint64_t(dst)+1023)>>12);++page) base[page]=0;
+#endif
+      return;
+    }
+#endif
     __imp__sub_831B5F98(ctx, base);
     return;
   }

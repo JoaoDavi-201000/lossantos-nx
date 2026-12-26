@@ -1279,12 +1279,41 @@ namespace plume {
 
     Deko3DDevice::Deko3DDevice() { g_imageDevice = this; }
 
+    static std::atomic<bool> guard15{false}, allow15{true};
+    static std::atomic<uint64_t> generation15{0};
+    static uint64_t requested15=0; // protected by spareMutex
+    static thread_local bool retain15=false;
+    static uint64_t stats15[10]={}; // heapMutex
+    static DkMemBlock tracked15=nullptr;
+    static uint64_t since15=0;
+    static void end15(DkMemBlock block,bool used){
+        if(block && block==tracked15){
+            ++stats15[used?4:5];
+            stats15[used?6:7]+=armTicksToNs(armGetSystemTick()-since15)/1000;
+            tracked15=nullptr;
+        }
+    }
+    void Stage15Policy(bool enabled,bool allow){
+        guard15.store(enabled);
+        if(allow15.exchange(allow)!=allow) ++generation15;
+    }
+    void Stage15Stats(uint64_t* out){
+        if(!g_imageDevice)return;
+        std::lock_guard<std::mutex> heap(g_imageDevice->heapMutex);
+        for(int i=0;i<10;i++){out[i]=stats15[i];stats15[i]=0;}
+        out[10]=generation15.load();
+    }
     uint64_t Deko3DReleaseEmptyImageChunks() {  // sasrt-nx (2026-11-09; port 58): plume_deko3d.h
         Deko3DDevice *d = g_imageDevice;
         if (!d)
             return 0;
         std::lock_guard<std::mutex> heap(d->heapMutex);
-        return d->releaseEmptyChunksLocked();
+        const auto start=armGetSystemTick();
+        retain15=guard15.load() && allow15.load();
+        auto freed=d->releaseEmptyChunksLocked();
+        retain15=false;
+        stats15[8]+=armTicksToNs(armGetSystemTick()-start)/1000;
+        return freed;
     }
 
     static void *compileThreadEntry(void *arg) {
@@ -1701,9 +1730,17 @@ namespace plume {
     }
 
     uint64_t Deko3DDevice::releaseEmptyChunksLocked() {
+        bool keep=retain15 && !heapRoomShort() && !g_memoryEmergency.load() && g_imageSpare.load();
+        if(!keep) ++generation15;
         uint64_t freed = releaseTargetCacheLocked();  // sasrt-nx (2026-11-11, Deko3DSetTargetBlockCacheMb)
         for (Chunk &c : chunks) {
             if (c.block && c.freeList.size() == 1 && c.freeList[0].first == 0 && c.freeList[0].second == c.size) {
+                if(keep && !c.dedicated && c.size==ImageChunkSize){
+                    keep=false;
+                    ++stats15[2];
+                    continue;
+                }
+                end15(c.block,false);
                 destroyBlock(c.block);
                 freed += c.size;
                 c.block = nullptr;
@@ -1746,6 +1783,8 @@ namespace plume {
         std::lock_guard<std::mutex> lock(spareMutex);
         if (spareStop || spareWanted || spareMaking)
             return;
+        if(guard15.load() && (!allow15.load() || g_memoryEmergency.load())) return;
+        requested15=generation15.load();
         spareWanted = true;
         if (!spareStarted) {
             spareStarted = true;
@@ -1790,11 +1829,12 @@ namespace plume {
             if (spareStop)
                 break;
             spareWanted = false;
+            const auto ticket15=requested15;
             spareMaking = true;
             lock.unlock();
             DkMemBlock block = nullptr;
             const uint64_t t0 = armGetSystemTick();
-            if (!heapRoomShort() && g_imageSpare.load(std::memory_order_relaxed)) {
+            if ((!guard15.load() || (allow15.load() && ticket15==generation15.load())) && !heapRoomShort() && g_imageSpare.load(std::memory_order_relaxed)) {
                 t_inImageAlloc = true;  // no empty chunks given back to make a spare one
                 block = makeBlock(ImageChunkSize, DkMemBlockFlags_GpuCached | DkMemBlockFlags_Image, "image heap chunk (ahead)");
                 t_inImageAlloc = false;
@@ -1804,14 +1844,31 @@ namespace plume {
                 size_t n = 0;
                 {
                     std::lock_guard<std::mutex> heap(heapMutex);
+                    stats15[1]+=ImageChunkSize;
+                    bool reject=false;
+                    if(guard15.load()){
+                        reject=ticket15!=generation15.load() || !allow15.load() || heapRoomShort() ||
+                               g_memoryEmergency.load() || !g_imageSpare.load();
+                        for(const Chunk &e:chunks)
+                            if(e.block && !e.dedicated && e.freeList.size()==1 && e.freeList[0].first==0 &&
+                               e.freeList[0].second==e.size) {reject=true;break;}
+                    }
+                    if(reject){
+                        destroyBlock(block);
+                        ++stats15[3];
+                    }else{
+                    tracked15=block;
+                    since15=armGetSystemTick();
+                    ++stats15[9];
                     Chunk c;
                     c.block = block;
                     c.size = ImageChunkSize;
                     c.freeList.push_back({0, ImageChunkSize});
                     chunks.push_back(std::move(c));
                     n = chunks.size();
+                    }
                 }
-                logf("image heap: chunk %zu of %u MiB made ahead in %.1f ms (Deko3DSetImageSpareChunk)", n,
+                if(n) logf("image heap: chunk %zu of %u MiB made ahead in %.1f ms (Deko3DSetImageSpareChunk)", n,
                      ImageChunkSize >> 20, ms);
             }
             lock.lock();
@@ -1889,6 +1946,7 @@ namespace plume {
                     Chunk &c = chunks[bc];
                     const auto [off, len] = c.freeList[bi];
                     const uint32_t at = alignUp(off, alignment);
+                    end15(c.block,true);
                     c.freeList.erase(c.freeList.begin() + long(bi));
                     if (at > off)
                         chunkFree(c, off, at - off);
@@ -1911,6 +1969,7 @@ namespace plume {
                     const uint32_t at = alignUp(off, alignment);
                     if (at - off + uint64_t(size) > len)
                         continue;
+                    end15(c.block,true);
                     c.freeList.erase(c.freeList.begin() + long(i));
                     if (at > off)
                         chunkFree(c, off, at - off);
@@ -1942,6 +2001,7 @@ namespace plume {
                 t_inImageAlloc = false;
                 if (!c.block)
                     return false;
+                stats15[0]+=chunkSize;
                 c.size = chunkSize;
                 c.freeList.push_back({0, chunkSize});
                 chunks.push_back(std::move(c));

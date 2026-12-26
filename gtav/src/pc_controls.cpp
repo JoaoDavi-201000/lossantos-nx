@@ -1,3 +1,12 @@
+#include "gtav_cheats.h"
+#include "lod_interface.h"
+#include "opt12/policy.h"
+#ifdef __SWITCH__
+#include <rex/system/xthread.h>
+#include <switch/kernel/svc.h>
+#endif
+#include "stage1_perf.h"
+#include "gtav_cutscene.h"
 // gtav - keyboard and mouse like GTA V on PC (issue #2).
 //
 // The SDK's keyboard/mouse driver (mnk_pc_layout) maps every PC key to the pad button of the same
@@ -111,6 +120,10 @@ REX_EXTERN(sub_82D315C0);
 REX_EXTERN(sub_82D315F8);
 REX_EXTERN(sub_82D31618);
 REX_EXTERN(sub_82CF1528);
+REX_EXTERN(sub_82C770B0);
+REX_EXTERN(sub_82C77388);
+REXCVAR_DEFINE_BOOL(gtav_scope_full_distance,false,"GTAV","Keep native zoom and restore draw distance through a scope");
+REXCVAR_DEFINE_INT32(gtav_main_cpu_mask,7,"GTAV","Main guest only. 7 SDK default. Optional pairs 3, 5, 6.").range(3,7);
 REX_EXTERN(sub_82CF1510);
 REX_EXTERN(sub_82CF0ED8);         // GET_NUMBER_OF_STREAMING_REQUESTS()
 REX_EXTERN(sub_82C76970);         // SET_GAMEPLAY_CAM_RELATIVE_HEADING(heading)
@@ -161,6 +174,12 @@ REXCVAR_DEFINE_DOUBLE(gtav_ped_density, -1.0, "GTAV", "Ped density override, -1 
 REXCVAR_DEFINE_DOUBLE(gtav_vehicle_density, -1.0, "GTAV", "Vehicle density override, -1 inherits gtav_density");
 REXCVAR_DEFINE_DOUBLE(gtav_ped_pop_range, -1.0, "GTAV", "Ped spawn range override, -1 inherits gtav_pop_range");
 REXCVAR_DEFINE_DOUBLE(gtav_vehicle_pop_range, -1.0, "GTAV", "Vehicle spawn range override, -1 inherits gtav_pop_range");
+#include "lod_curve.h"
+#include <mutex>
+#include "lod_runtime.inc"
+REXCVAR_DEFINE_BOOL(gtav_lod_near_protect, false, "GTAV", "Protect near LOD thresholds");
+REXCVAR_DEFINE_DOUBLE(gtav_lod_protected_distance, 100.0, "GTAV",
+                      "Distance in guest units protected from the LOD curve");
 REXCVAR_DEFINE_DOUBLE(gtav_lod_scale, 0.0, "GTAV", "LOD distance scale applied every frame (0 = game)");
 REXCVAR_DEFINE_DOUBLE(gtav_vehicle_light_cutoff_tweak, 0.0, "GTAV", "Vehicle light cutoff distance native tweak (-100..100; 0 preserves game default on startup)");
 REXCVAR_DEFINE_DOUBLE(gtav_shadow_scale, 0.0, "GTAV", "Cascade shadow bounds scale (0 = game)");
@@ -505,12 +524,32 @@ void Select(PPCContext& ctx, uint8_t* base, uint32_t ped, int request) {
 REX_HOOK_RAW(sub_82CE9CA8) {
   const uint32_t call = ctx.r3.u32;
   __imp__sub_82CE9CA8(ctx, base);
+#ifdef __SWITCH__
+  // ScriptUpdate may switch characters inside this very PLAYER_PED_ID call.
+  const uint32_t resultSlot = Load32(base, call);
+  const uint32_t originalPed = Load32(base, resultSlot);
+  const uint32_t currentPed = gtav::cheats::ScriptUpdate(ctx, base, originalPed);
+  if (currentPed != originalPed) Store32(base, resultSlot, currentPed);
+#endif
   const auto now = std::chrono::steady_clock::now();
   if (!g_quality_loaded) {
     g_quality_loaded = true;
     g_density_cvar = REXCVAR_GET(gtav_density);
     g_density = float(g_density_cvar);
     g_lodscale = float(REXCVAR_GET(gtav_lod_scale));
+    lod_curve_radius.store(lodfix::protection_distance(REXCVAR_GET(gtav_lod_protected_distance)),
+                           std::memory_order_relaxed);
+  }
+  const bool managed=gtav::stage1::active.load(std::memory_order_acquire);
+  // PLAYER_PED_ID may run repeatedly during one script frame. The original
+  // vehicle-budget callback need not run at all during a cinematic.
+  static gtav::stage1::FramePolicy work;
+  if ((managed || work.seen) && work.Begin(Load32(base,gtav::stage1::frameCounter))) {
+    const bool movie=!managed || gtav::CutscenePlaying(base);
+    gtav::stage1::ApplyFrameBudgets(base,movie);
+    const float scale=work.Shadow(float(REXCVAR_GET(gtav_shadow_scale)),movie);
+    if (scale>0.f) Call(ctx,base,sub_82C7D360,{std::bit_cast<uint32_t>(scale)});
+    if (!managed) work={};
   }
   if (now >= g_quality_at) {
     g_quality_at = now + std::chrono::seconds(2);
@@ -518,7 +557,7 @@ REX_HOOK_RAW(sub_82CE9CA8) {
       g_density_cvar = density;
       g_density = float(density);
     }
-    if (const double shadow = REXCVAR_GET(gtav_shadow_scale); shadow > 0.0)
+    if (const double shadow = REXCVAR_GET(gtav_shadow_scale); !managed && shadow > 0.0)
       Call(ctx, base, sub_82C7D360, {std::bit_cast<uint32_t>(float(shadow))});
     // Verified guest registration 929801C6 -> 82D328A0; native writes float at 83BC9D34.
     // Negative additive tweak reduces the distance term in the light fade calculation.
@@ -576,7 +615,29 @@ REX_HOOK_RAW(sub_82CE9CA8) {
   const float density = PopulationFactor(g_density.load(std::memory_order_relaxed),1.0);
   const float ped_density = PopulationFactor(REXCVAR_GET(gtav_ped_density),density);
   const float vehicle_density = PopulationFactor(REXCVAR_GET(gtav_vehicle_density),density);
-  const float lodscale = g_lodscale.load(std::memory_order_relaxed);
+#ifdef __SWITCH__
+  static thread_local bool checkedThread=false;
+  if(!checkedThread&&rex::system::XThread::IsInThread()){
+   checkedThread=true;
+   auto* thread=rex::system::XThread::GetCurrentThread();
+   if(thread&&thread->main_thread()){
+    s32 preferred=-1;
+    u64 allowed=0;
+    auto rc=svcGetThreadCoreMask(&preferred,&allowed,CUR_THREAD_HANDLE);
+    const unsigned mask=gtav::tuning::affinity(REXCVAR_GET(gtav_main_cpu_mask),allowed,true);
+    if(!rc&&mask)rc=svcSetThreadCoreMask(CUR_THREAD_HANDLE,-1,mask);
+    REXLOG_INFO("[cpu] main prior={} requested_pair={} result={}",allowed,mask,rc);
+   }
+  }
+#endif
+  const bool protect = REXCVAR_GET(gtav_lod_near_protect);
+  static thread_local gtav::tuning::View view;
+  const bool scope=REXCVAR_GET(gtav_scope_full_distance);
+  const float lodscale=view.scale(g_lodscale.load(std::memory_order_relaxed),protect,scope,
+      scope&&gtav::CutscenePlaying(base),Load32(base,gtav::stage1::frameCounter),
+      [&]{return bool(Call(ctx,base,sub_82C770B0,{})&255u);},
+      [&]{return std::bit_cast<float>(Call(ctx,base,sub_82C77388,{}));});
+  lod_curve_scale.store(protect ? lodscale : 0.0f, std::memory_order_relaxed);
   const float timescale = g_timescale.load(std::memory_order_relaxed);
   if ((ped_density < 1.0f || vehicle_density < 1.0f || lodscale > 0.0f || timescale > 0.0f) && now >= g_population_at) {
     if (timescale > 0.0f) Call(ctx, base, sub_82C86EE8, {std::bit_cast<uint32_t>(timescale)});
@@ -592,7 +653,7 @@ REX_HOOK_RAW(sub_82CE9CA8) {
       Call(ctx, base, sub_82D315F8, {d});
       Call(ctx, base, sub_82D31618, {d});
     }
-    if (lodscale > 0.0f) Call(ctx, base, sub_82CF1528, {std::bit_cast<uint32_t>(lodscale)});
+    if (!protect && lodscale > 0.0f) Call(ctx, base, sub_82CF1528, {std::bit_cast<uint32_t>(lodscale)});
   }
   if (now >= g_frame_cuts_at) {
     g_frame_cuts_at = now + std::chrono::milliseconds(4);

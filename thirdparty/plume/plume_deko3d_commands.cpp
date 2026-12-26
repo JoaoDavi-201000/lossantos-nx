@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <atomic>
 #include <cinttypes>
 #include <cmath>
 #include <cstdarg>
@@ -1302,6 +1303,41 @@ namespace plume {
         }
     }
 
+    static std::atomic<const Deko3DPipelineLayout*> stage12Layout{nullptr};
+    static std::atomic<bool> stage12Used{false};
+    bool Stage12Used() { return stage12Used.load(std::memory_order_relaxed); }
+    static bool stage12Compatible(const Deko3DPipelineLayout *layout) {
+        if (!layout || layout->sets.size() <= 4) return false;
+        const auto &ranges=layout->sets[4].ranges;
+        uint32_t seen=0;
+        for (const auto &r:ranges) {
+            if (r.type!=RenderDescriptorRangeType::CONSTANT_BUFFER_DYNAMIC ||
+                r.descriptorIndex!=seen || r.slot!=seen || !r.count || r.count>3-seen) return false;
+            seen+=r.count;
+        }
+        return seen==3;
+    }
+    bool Stage12Register(const RenderPipelineLayout *layout, bool enabled) {
+        auto *p=static_cast<const Deko3DPipelineLayout*>(layout);
+        const bool ok=enabled && stage12Compatible(p);
+        stage12Layout.store(ok?p:nullptr,std::memory_order_release);
+        return ok;
+    }
+    static inline bool stage12Bind(const Deko3DDescriptorSet *set, const uint32_t *offsets,
+                                  DkBufExtents *ubo, uint32_t &valid, uint32_t *bound) {
+        bool changed=false;
+        for (unsigned i=0;i<3;++i) {
+            DkBufExtents e=set->buffers[i];
+            e.addr+=offsets[i];
+            if (!(valid & (1u<<i)) || ubo[i].addr!=e.addr || ubo[i].size!=e.size) {
+                ubo[i]=e;
+                valid|=1u<<i;
+                bound[i]=0; changed=true;
+            }
+        }
+        return changed;
+    }
+
     static void bindSetBuffers(const Deko3DPipelineLayout *layout, uint32_t setIndex, const Deko3DDescriptorSet *set,
                                const uint32_t *dynamicOffsets, uint32_t dynamicOffsetsCount,
                                DkBufExtents *ubo, uint32_t &uboValid, uint32_t *uboBound,
@@ -1373,6 +1409,7 @@ namespace plume {
         if (!set)
             return;
         bindSetTables(*this, set);
+        if (set->buffers.empty()) return; // No UBO/SSBO state was written.
         bindSetBuffers(graphicsLayout, setIndex, set, nullptr, 0, graphicsUbo, graphicsUboValid, uboBoundStages, graphicsSsbo, graphicsSsboValid, ssboBoundStages);
         graphicsBuffersDirty = true;  // banjo-nx (2026-10-23, batch 6)
     }
@@ -1382,7 +1419,13 @@ namespace plume {
         if (!set)
             return;
         bindSetTables(*this, set);
-        bindSetBuffers(graphicsLayout, setIndex, set, dynamicOffsets, dynamicOffsetsCount, graphicsUbo, graphicsUboValid, uboBoundStages, graphicsSsbo, graphicsSsboValid, ssboBoundStages);
+        if (setIndex==4 && dynamicOffsetsCount==3 && dynamicOffsets && set->buffers.size()>=3 &&
+            graphicsLayout && graphicsLayout==stage12Layout.load(std::memory_order_acquire)) {
+            const bool changed=stage12Bind(set,dynamicOffsets,graphicsUbo,graphicsUboValid,uboBoundStages);
+            if (!changed) return; // Preserve dirty state from prior binds or a pipeline change.
+            if (!stage12Used.load(std::memory_order_relaxed)) stage12Used.store(true,std::memory_order_relaxed);
+        } else
+            bindSetBuffers(graphicsLayout, setIndex, set, dynamicOffsets, dynamicOffsetsCount, graphicsUbo, graphicsUboValid, uboBoundStages, graphicsSsbo, graphicsSsboValid, ssboBoundStages);
         graphicsBuffersDirty = true;  // banjo-nx (2026-10-23, batch 6)
     }
 

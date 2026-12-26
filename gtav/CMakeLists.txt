@@ -36,7 +36,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
     set(GTAV_IOS TRUE)
     find_package(rexglue 0.10.0 REQUIRED CONFIG)
     if(NOT TARGET rex::rexglue)
-        set(GTAV_HOST_REXGLUE "${CMAKE_CURRENT_SOURCE_DIR}/../rexglue-sdk/out/install/mac-arm64/bin/rexglue"
+        set(GTAV_HOST_REXGLUE "${CMAKE_CURRENT_SOURCE_DIR}/../sdk/out/install/mac-arm64/bin/rexglue"
             CACHE FILEPATH "Host (macOS) rexglue codegen tool")
         add_executable(rex::rexglue IMPORTED)
         set_target_properties(rex::rexglue PROPERTIES IMPORTED_LOCATION "${GTAV_HOST_REXGLUE}")
@@ -61,7 +61,7 @@ endif()
 
 # Cross builds (Android): codegen runs on the build host, with the host SDK's rexglue tool.
 if(ANDROID AND TARGET rex::rexglue)
-    set(GTAV_HOST_REXGLUE "${CMAKE_CURRENT_SOURCE_DIR}/../rexglue-sdk/out/install/linux-amd64/bin/rexglue"
+    set(GTAV_HOST_REXGLUE "${CMAKE_CURRENT_SOURCE_DIR}/../sdk/out/install/linux-amd64/bin/rexglue"
         CACHE FILEPATH "Host rexglue binary used for codegen in cross builds")
     set_target_properties(rex::rexglue PROPERTIES IMPORTED_LOCATION_RELEASE "${GTAV_HOST_REXGLUE}"
                           IMPORTED_LOCATION "${GTAV_HOST_REXGLUE}")
@@ -131,7 +131,7 @@ elseif(ANDROID)
     target_sources(gtav PRIVATE src/android_threads.cpp src/native/adreno_shader_fix.cpp)
     # The int64 lowering (adreno_shader_fix.cpp LowerInt64) needs SPIRV-Tools (static, from the
     # SDK's thirdparty tree), as in the desktop launcher's phone builds.
-    set(_gtav_tp ${CMAKE_CURRENT_SOURCE_DIR}/../rexglue-sdk/thirdparty)
+    set(_gtav_tp ${CMAKE_CURRENT_SOURCE_DIR}/../sdk/thirdparty)
     if(NOT TARGET SPIRV-Tools-static)
         set(SPIRV-Headers_SOURCE_DIR ${_gtav_tp}/spirv-headers)
         set(SPIRV_SKIP_TESTS ON CACHE BOOL "" FORCE)
@@ -157,7 +157,76 @@ else()
 endif()
 
 if(REXGLUE_PLATFORM_SWITCH)
-    target_sources(gtav PRIVATE src/startup_profile.cpp src/startup_ui_switch.cpp src/switch_user_storage.cpp src/story_loading_gate.cpp)
+    enable_language(C)
+    set(_buttons_tp "${REXSDK_DIR}/thirdparty")
+    if(NOT EXISTS "${_buttons_tp}/crypto/rijndael-alg-fst.h")
+        set(_buttons_tp "${CMAKE_CURRENT_SOURCE_DIR}/../sdk/thirdparty")
+    endif()
+    target_sources(gtav PRIVATE src/buttons/gfx_movie.cpp src/buttons/read_patches.cpp
+        src/buttons/rpf.cpp src/buttons/switch_buttons.cpp src/buttons/xmem_lzx.c)
+    set_source_files_properties(src/buttons/xmem_lzx.c PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+    target_include_directories(gtav PRIVATE "${_buttons_tp}" "${_buttons_tp}/libmspack/libmspack/mspack")
+    target_link_libraries(gtav PRIVATE zstd)
+    file(GLOB GTAV_FG_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/native/fg/src/*.cpp")
+    target_sources(gtav PRIVATE ${GTAV_FG_SOURCES})
+    target_include_directories(gtav PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/native/fg/include")
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(LOSSANTOS_LSFG_ROOT "AUTO" CACHE STRING "AUTO for local workspace, OFF for SD only, or an absolute path to prepared caches")
+    set(LSFG_LOCAL_DIR "${CMAKE_CURRENT_BINARY_DIR}/lsfg-private")
+    add_custom_target(gtav_lsfg_local
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/src/native/fg/embed.py"
+                "${LSFG_LOCAL_DIR}/lsfg_local.inc" --root "${LOSSANTOS_LSFG_ROOT}"
+        BYPRODUCTS "${LSFG_LOCAL_DIR}/lsfg_local.inc" VERBATIM)
+    add_dependencies(gtav gtav_lsfg_local)
+    set_property(SOURCE src/native/fg/src/cache_store.cpp APPEND PROPERTY
+        INCLUDE_DIRECTORIES "${LSFG_LOCAL_DIR}")
+    set_property(SOURCE src/native/fg/src/cache_store.cpp APPEND PROPERTY
+        COMPILE_DEFINITIONS LOSSANTOS_LSFG_GENERATED=1)
+    set(VIDEO11_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/native/filters11")
+    file(GLOB VIDEO11_SHADERS CONFIGURE_DEPENDS "${VIDEO11_DIR}/*.frag" "${VIDEO11_DIR}/*.comp")
+    add_custom_command(OUTPUT "${VIDEO11_DIR}/generated.h"
+       COMMAND "${Python3_EXECUTABLE}" "${VIDEO11_DIR}/compile.py"
+       DEPENDS "${VIDEO11_DIR}/compile.py" ${VIDEO11_SHADERS} VERBATIM)
+    target_sources(gtav PRIVATE "${VIDEO11_DIR}/generated.h")
+    target_sources(gtav PRIVATE src/startup_profile.cpp src/startup_ui_switch.cpp src/pause_menu_models.cpp src/gtav_cheats.cpp src/pause_native_labels.cpp src/pause_switch_mount.cpp src/pause_switch_restart.cpp src/switch_user_storage.cpp)
+    target_sources(gtav PRIVATE src/scene.cpp src/script.cpp src/budgets.cpp
+        src/archive_zstd.cpp src/fast.cpp src/opt12/native_expression.cpp
+        src/opt12/native_tree.cpp src/opt12/native_rates.cpp)
+    target_include_directories(gtav PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/native")
+    if(LSNX_PORTLIBS)
+        target_include_directories(gtav PRIVATE "${LSNX_PORTLIBS}/include")
+        target_link_directories(gtav PRIVATE "${LSNX_PORTLIBS}/lib")
+    endif()
+    target_link_libraries(gtav PRIVATE z)
+    set(_overrides "${CMAKE_CURRENT_SOURCE_DIR}/.local/units")
+    if(NOT EXISTS "${_overrides}/sources.cmake")
+        message(FATAL_ERROR "Run python3 tools/prepare.py first")
+    endif()
+    include("${_overrides}/sources.cmake")
+    foreach(_unit IN LISTS LSNX_REPLACEMENTS)
+        set(_source "${REXGLUE_ENTRYPOINT_INCLUDE_DIR}/${_unit}")
+        list(FIND REXGLUE_ENTRYPOINT_GENERATED_SOURCES "${_source}" _index)
+        if(_index LESS 0)
+            message(FATAL_ERROR "Unknown TU27 unit ${_unit}")
+        endif()
+        list(REMOVE_AT REXGLUE_ENTRYPOINT_GENERATED_SOURCES ${_index})
+        list(INSERT REXGLUE_ENTRYPOINT_GENERATED_SOURCES ${_index} "${_overrides}/${_unit}")
+    endforeach()
+    target_link_options(gtav PRIVATE
+        -Wl,--wrap=__fast_sub_8378FC28
+        -Wl,--wrap=__fast_sub_8378FBA8
+        -Wl,--wrap=__fast_sub_8378FBD8
+        -Wl,--wrap=__fast_sub_8378FB58
+        -Wl,--wrap=__fast_sub_8378FB80
+        -Wl,--wrap=threadCreate,--wrap=threadClose
+        -Wl,--wrap=nvFenceWait,--wrap=nvGpuChannelKickoff,--wrap=nvMapCreate,--wrap=nvMapClose
+        -Wl,--wrap=nvAddressSpaceAllocFixed,--wrap=nvioctlNvhostAsGpu_MapBufferEx
+        -Wl,--wrap=armDCacheClean,--wrap=nwindowQueueBuffer,--wrap=bqDequeueBuffer
+        -Wl,--wrap=nwindowCancelBuffer,--wrap=nwindowReleaseBuffers,--wrap=nwindowConfigureBuffer
+        -Wl,--wrap=bqRequestBuffer,--wrap=bqCancelBuffer
+        -Wl,--wrap=svcSleepThread
+        -Wl,--wrap=_malloc_r,--wrap=_free_r,--wrap=_memalign_r,--wrap=_realloc_r
+        -Wl,--wrap=nvioctlChannel_KickoffPb)
 endif()
 
 if(GTAV_GAME_DLL)
@@ -358,7 +427,7 @@ target_link_libraries(gtav PRIVATE plume)
 # the xenos GPU plugin library.
 # On Windows the plugin DLL exports only its factory, so those sources are compiled in instead.
 if(WIN32)
-    set(REX_SDK_SRC "${CMAKE_CURRENT_SOURCE_DIR}/../rexglue-sdk/src" CACHE PATH "ReXGlue SDK source tree")
+    set(REX_SDK_SRC "${CMAKE_CURRENT_SOURCE_DIR}/../sdk/src" CACHE PATH "ReXGlue SDK source tree")
     target_sources(gtav PRIVATE
         ${REX_SDK_SRC}/graphics/pipeline/texture/info.cpp
         ${REX_SDK_SRC}/graphics/pipeline/texture/info_formats.cpp
@@ -472,7 +541,7 @@ endif()
 add_dependencies(gtav gtav_native_shaders)
 endif()
 target_include_directories(gtav PRIVATE ${GTAV_NATIVE_SHADER_DIR}
-                           ${CMAKE_CURRENT_SOURCE_DIR}/../rexglue-sdk/src/ui/shaders/vulkan_spirv)
+                           ${CMAKE_CURRENT_SOURCE_DIR}/../sdk/src/ui/shaders/vulkan_spirv)
 
 # Background shader compiler tools (shader_compiler.cpp; build.cmd copies them on Windows):
 # <exe>/tools/XenosRecomp, dxc (a wrapper that sets the library path) and shader_common.h.
@@ -605,13 +674,17 @@ if(REXGLUE_PLATFORM_SWITCH)
         target_link_options(gtav PRIVATE "LINKER:--section-ordering-file=${_gtav_section_order}")
         set_property(TARGET gtav APPEND PROPERTY LINK_DEPENDS "${_gtav_section_order}")
     endif()
-    set(_gtav_icon_args)
+    set_target_properties(gtav PROPERTIES OUTPUT_NAME "lossantos-nx")
+    set(_lsnx_icon)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/gtav_icon.jpg")
-        list(APPEND _gtav_icon_args ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/gtav_icon.jpg")
+        set(_lsnx_icon ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/gtav_icon.jpg")
     endif()
     rexglue_switch_add_nro(gtav
-        NAME "GTA V"
-        AUTHOR "JJ (João); based on GTAV-NX"
-        VERSION "1.0.0"
-        ${_gtav_icon_args})
+        NAME "lossantos-nx"
+        AUTHOR "JJ (João)" # based on GTAV-NX
+        VERSION "2.0.0"
+        ${_lsnx_icon})
+    add_custom_command(TARGET gtav POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E rename "$<TARGET_FILE_DIR:gtav>/gtav.nro"
+                "$<TARGET_FILE_DIR:gtav>/lossantos-nx.nro" VERBATIM)
 endif()

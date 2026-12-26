@@ -27,6 +27,7 @@
 #include <rex/string.h>
 #include <rex/kernel/xboxkrnl/threading.h>
 #include <rex/system/kernel_module.h>
+#include <algorithm>
 #include <rex/system/kernel_state.h>
 #include <rex/system/function_dispatcher.h>
 #include <chrono>
@@ -267,7 +268,20 @@ AchievementListenerHandle KernelState::RegisterAchievementUnlockCallback(
       [cb = std::move(cb)](const AchievementEvent& event) { cb(event.achievement); });
 }
 
+#ifdef __SWITCH__
+extern "C" void gtav_story_ready(KernelState*,unsigned) __attribute__((weak));
+extern "C" bool gtav_story_handles(uint32_t) __attribute__((weak));
+extern "C" void gtav_story_earned(uint32_t,uint64_t) __attribute__((weak));
+#endif
 void KernelState::UnlockAchievement(uint32_t id) {
+#ifdef __SWITCH__
+  if(gtav_story_handles && gtav_story_earned && gtav_story_handles(id)){
+    const auto result=achievement_manager_.UnlockAchievement(id,AchievementNotification::kSuppress);
+    if(result==AchievementUnlockResult::kUnlocked)
+      gtav_story_earned(id,achievement_manager_.GetUnlockTime(id));
+    return;
+  }
+#endif
   (void)achievement_manager_.UnlockAchievement(id, AchievementNotification::kShow);
 }
 
@@ -690,6 +704,9 @@ void KernelState::SetExecutableModule(object_ref<UserModule> module) {
   }
 
   LoadAchievementsData();
+#ifdef __SWITCH__
+  if(gtav_story_ready)gtav_story_ready(this,REXCVAR_GET(user_language));
+#endif
 }
 
 void KernelState::LoadKernelModule(object_ref<KernelModule> kernel_module) {

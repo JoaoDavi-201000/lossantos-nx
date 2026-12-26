@@ -1,3 +1,4 @@
+#include <rex/gtav_port_version.h>
 #include "switch_diag_metrics.h"
 /**
  * @file        switch_perf.cpp
@@ -404,7 +405,7 @@ inline void Note(unsigned id, u64 from, u64 bytes = 0) {
   }
 }
 
-// The destructive GPU test lap is removed from GTA V-Port 0.0.2.
+// The destructive GPU test lap is removed in 0.0.2.
 extern "C" void RexSwitchPerfUseModes(const u32*, const char* const*, size_t) {}
 extern "C" void RexSwitchPerfToggleAb(void) {}
 
@@ -645,7 +646,7 @@ void Report(u64 elapsed_ticks, u64 tick_freq, u64 counters_last[kCounterCount],
 
   // CPU of each thread over the interval, as % of one core.
   std::vector<size_t> order;
-  const bool diag_port=(std::strstr(RexSwitchLogDir(),"/GTA-V-Port/logs/rex/") || std::strstr(RexSwitchLogDir(),"/GTA V-Port/logs/rex/"));
+  const bool diag_port=(std::strstr(RexSwitchLogDir(), LOSSANTOS_NX_LOG_SUFFIX));
   u64 core_deltas[4]={};unsigned core_measured[4]={};unsigned core_rejected=0;
   for (size_t i = 0; i < kMaxThreads; ++i) {
     Slot& s = g_slots[i];
@@ -723,7 +724,7 @@ void Report(u64 elapsed_ticks, u64 tick_freq, u64 counters_last[kCounterCount],
   // more, 23 maximum peak of the interval in ten-thousandths) and the console mode, for the crackling
   // in handheld mode.
   const u64 audio_peak = g_counters[23].exchange(0, std::memory_order_relaxed);
-  if((std::strstr(RexSwitchLogDir(),"/GTA-V-Port/logs/rex/") || std::strstr(RexSwitchLogDir(),"/GTA V-Port/logs/rex/"))) {
+  if((std::strstr(RexSwitchLogDir(), LOSSANTOS_NX_LOG_SUFFIX))) {
     DiagLog("[diag:AUDIO] tick=%llu seconds=%.3f mixed=%.0f no_data=%.0f nonzero_pcm=%.0f audout=%.0f clipped_samples=%.0f peak=%.4f xma_blocks=%.0f xma_stalls=%.0f",
       U(armGetSystemTick()),seconds,delta(24),delta(25),delta(26),delta(27),delta(21),double(audio_peak)/10000.0,delta(58),delta(57));
     char cpu[48]="unavailable";
@@ -825,7 +826,7 @@ void Report(u64 elapsed_ticks, u64 tick_freq, u64 counters_last[kCounterCount],
   }
   // Reuse the one-second sampler; the legacy report does not open another service session.
   {
-    if(!(std::strstr(RexSwitchLogDir(),"/GTA-V-Port/logs/rex/") || std::strstr(RexSwitchLogDir(),"/GTA V-Port/logs/rex/")))g_hardware.Sample(armGetSystemTick(),tick_freq);
+    if(!(std::strstr(RexSwitchLogDir(), LOSSANTOS_NX_LOG_SUFFIX)))g_hardware.Sample(armGetSystemTick(),tick_freq);
     const auto& h=g_hardware.last;
     const auto cpu=HardwareSampler::Clock(h.clock_rc[0],h.hz[0]);
     const auto gpu=HardwareSampler::Clock(h.clock_rc[1],h.hz[1]);
@@ -1191,7 +1192,7 @@ struct TicOverlay {
      * does not even do that.
      */
     RexSwitchApmWatch();
-    if ((std::strstr(RexSwitchLogDir(),"/GTA-V-Port/logs/rex/") || std::strstr(RexSwitchLogDir(),"/GTA V-Port/logs/rex/"))) {
+    if ((std::strstr(RexSwitchLogDir(), LOSSANTOS_NX_LOG_SUFFIX))) {
       const u64 id=g_diag_capture_request.load(std::memory_order_acquire);
       const bool capture=id!=g_diag_capture_ack.load(std::memory_order_relaxed);
       const u64 frame=capture?g_diag_capture_frame.load(std::memory_order_relaxed):0;

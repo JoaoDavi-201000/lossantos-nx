@@ -1,0 +1,92 @@
+#pragma once
+#include <array>
+#include <cstdint>
+#include <string_view>
+
+namespace gtav::pause {
+enum class NpcGroup : uint8_t { Service, Gangs, Civilians, Special };
+struct NpcModel { NpcGroup group; std::string_view asset_id; };
+// Model identifiers only, from the NX v0.2.0 roster (LoLrD/gtav-nx@1fe678f).
+// UI labels and game-thread dispatch are independent. Never inject arbitrary IDs.
+inline constexpr std::array<NpcModel, 75> kNpcModels{{
+    {NpcGroup::Service, "s_f_y_cop_01"},
+    {NpcGroup::Service, "s_f_y_sheriff_01"},
+    {NpcGroup::Service, "s_m_m_ciasec_01"},
+    {NpcGroup::Service, "s_m_m_fiboffice_01"},
+    {NpcGroup::Service, "s_m_m_paramedic_01"},
+    {NpcGroup::Service, "s_m_m_pilot_02"},
+    {NpcGroup::Service, "s_m_m_prisguard_01"},
+    {NpcGroup::Service, "s_m_m_security_01"},
+    {NpcGroup::Service, "s_m_y_armymech_01"},
+    {NpcGroup::Service, "s_m_y_baywatch_01"},
+    {NpcGroup::Service, "s_m_y_blackops_01"},
+    {NpcGroup::Service, "s_m_y_cop_01"},
+    {NpcGroup::Service, "s_m_y_fireman_01"},
+    {NpcGroup::Service, "s_m_y_hwaycop_01"},
+    {NpcGroup::Service, "s_m_y_marine_03"},
+    {NpcGroup::Service, "s_m_y_ranger_01"},
+    {NpcGroup::Service, "s_m_y_sheriff_01"},
+    {NpcGroup::Service, "s_m_y_swat_01"},
+    {NpcGroup::Service, "s_m_y_uscg_01"},
+    {NpcGroup::Gangs, "g_f_y_ballas_01"},
+    {NpcGroup::Gangs, "g_f_y_vagos_01"},
+    {NpcGroup::Gangs, "g_m_m_armgoon_01"},
+    {NpcGroup::Gangs, "g_m_m_chigoon_01"},
+    {NpcGroup::Gangs, "g_m_y_azteca_01"},
+    {NpcGroup::Gangs, "g_m_y_ballaorig_01"},
+    {NpcGroup::Gangs, "g_m_y_famca_01"},
+    {NpcGroup::Gangs, "g_m_y_korean_01"},
+    {NpcGroup::Gangs, "g_m_y_lost_01"},
+    {NpcGroup::Gangs, "g_m_y_mexgoon_01"},
+    {NpcGroup::Gangs, "g_m_y_salvagoon_01"},
+    {NpcGroup::Gangs, "s_m_y_prisoner_01"},
+    {NpcGroup::Gangs, "s_m_y_robber_01"},
+    {NpcGroup::Civilians, "a_f_y_beach_01"},
+    {NpcGroup::Civilians, "a_f_y_business_01"},
+    {NpcGroup::Civilians, "a_f_y_fitness_01"},
+    {NpcGroup::Civilians, "a_f_y_hipster_01"},
+    {NpcGroup::Civilians, "a_f_y_tourist_01"},
+    {NpcGroup::Civilians, "a_m_m_business_01"},
+    {NpcGroup::Civilians, "a_m_m_farmer_01"},
+    {NpcGroup::Civilians, "a_m_m_hillbilly_01"},
+    {NpcGroup::Civilians, "a_m_m_tourist_01"},
+    {NpcGroup::Civilians, "a_m_o_tramp_01"},
+    {NpcGroup::Civilians, "a_m_y_beach_01"},
+    {NpcGroup::Civilians, "a_m_y_golfer_01"},
+    {NpcGroup::Civilians, "a_m_y_hipster_01"},
+    {NpcGroup::Civilians, "a_m_y_musclbeac_01"},
+    {NpcGroup::Civilians, "a_m_y_runner_01"},
+    {NpcGroup::Civilians, "a_m_y_skater_01"},
+    {NpcGroup::Civilians, "a_m_y_surfer_01"},
+    {NpcGroup::Civilians, "s_m_m_doctor_01"},
+    {NpcGroup::Civilians, "s_m_m_strperf_01"},
+    {NpcGroup::Civilians, "s_m_y_chef_01"},
+    {NpcGroup::Civilians, "s_m_y_construct_01"},
+    {NpcGroup::Civilians, "s_m_y_dockwork_01"},
+    {NpcGroup::Special, "a_m_y_epsilon_01"},
+    {NpcGroup::Special, "ig_amandatownley"},
+    {NpcGroup::Special, "ig_chef"},
+    {NpcGroup::Special, "ig_davenorton"},
+    {NpcGroup::Special, "ig_jimmydisanto"},
+    {NpcGroup::Special, "ig_lamardavis"},
+    {NpcGroup::Special, "ig_lestercrest"},
+    {NpcGroup::Special, "ig_nervousron"},
+    {NpcGroup::Special, "ig_stevehains"},
+    {NpcGroup::Special, "ig_stretch"},
+    {NpcGroup::Special, "ig_tracydisanto"},
+    {NpcGroup::Special, "ig_wade"},
+    {NpcGroup::Special, "s_m_m_movalien_01"},
+    {NpcGroup::Special, "s_m_m_movspace_01"},
+    {NpcGroup::Special, "s_m_y_clown_01"},
+    {NpcGroup::Special, "s_m_y_mime"},
+    {NpcGroup::Special, "u_m_m_jesus_01"},
+    {NpcGroup::Special, "u_m_y_imporage"},
+    {NpcGroup::Special, "u_m_y_mani"},
+    {NpcGroup::Special, "u_m_y_pogo_01"},
+    {NpcGroup::Special, "u_m_y_zombie_01"},
+}};
+constexpr bool HasNpcModel(std::string_view asset_id) {
+  for(const auto& model:kNpcModels) if(model.asset_id==asset_id)return true;
+  return false;
+}
+}  // namespace gtav::pause

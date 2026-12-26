@@ -70,9 +70,6 @@ static uint64_t MetalAllocatedBytes() {
 #include <thread>
 #include <string>
 
-#if defined(__SWITCH__)
-extern "C" void GtavObserveStoryLoading(uint32_t);
-#endif
 REXCVAR_DECLARE(std::string, gtav_native);
 #if defined(__SWITCH__)
 REXCVAR_DEFINE_INT32(gtav_native_arena_growth_pct,25,"GTAV","Restart: legacy contiguous arena growth percent; retained for TOML compatibility (Switch uses segments); 0..50");
@@ -602,6 +599,9 @@ static bool ReleaseMode() {
 }
 static bool FenceWaitMode() { return REXCVAR_GET(gtav_native_fence_wait) || ReleaseMode(); }
 
+struct Range15 { uintptr_t addr; uint64_t frame; uint32_t fence,size; };
+static Range15 ranges15[256]{};
+static uint64_t repeat15=0,bytes15=0,seen15=0;
 static void FenceReached(uint32_t value) {
   std::lock_guard serial(g_emergency_mutex);
   std::unique_lock lock(g_copy_mutex);
@@ -707,6 +707,13 @@ static void FenceReached(uint32_t value) {
       try {
       SnapshotDrawData(c.d, [&](const uint8_t* data, uint32_t size) {
         uint32_t at = uint32_t(arena.size());
+        const uintptr_t addr=reinterpret_cast<uintptr_t>(data);
+        auto &r=ranges15[((addr>>4)^(addr>>13)^size)&255];
+        ++seen15;
+        if(size && r.frame==p.frame && r.fence==p.fence && r.addr==addr && r.size==size){
+          ++repeat15;bytes15+=size;
+        }
+        r={addr,p.frame,p.fence,size};
         std::memcpy(arena.Grow(size), data, size);
         return at;
       },[&](size_t bytes){
@@ -816,6 +823,8 @@ void FenceCopiesRecorded(uint64_t frame) {
     }
 #endif
     if (frame % 300 == 0) {
+      REXLOG_INFO("[diag:MEMORY] stage15_fence frame={} ranges={} repeat_ranges={} repeat_bytes={}",frame,seen15,repeat15,bytes15);
+      repeat15=bytes15=seen15=0;
       auto& st = g_copy_stats;
       REXLOG_INFO("[native] fence copies per 300 frames: {} draws ({} KB), GPU waited for the renderer {} times "
                   "({:.1f} ms, {} timeouts), {} queued; packet arenas grew {} times ({} MB moved), {} arenas hold "
@@ -1074,6 +1083,24 @@ static DrawCommand* RecordDraw(uint32_t device, bool indexed, uint32_t primitive
       d.streams[s].endian = word1 & 3;
       d.streams[s].offset = g_bound.streams[s][1];
       d.streams[s].stride = g_bound.streams[s][2];
+    }
+  }
+  if(d.count==5523 && d.vs_hash==0xBC8CC712E1FF9E09ull && d.streams[0].size==58124 && d.streams[1].size==3120){
+    static std::atomic<unsigned> notes17{};
+    if(notes17.fetch_add(1,std::memory_order_relaxed)<3){
+      // Capture candidates before PushFetch's texture-only copy is used by the backend.
+      for(unsigned st=0;st<2;st++){
+        const auto& sb=d.streams[st];
+        unsigned matches=0,slot=~0u,w0=0,w1=0;
+        for(unsigned k=0;k<96;k++){
+          const auto* ptr=dev+d3d::kDevFetchConstants+8*k;
+          const auto w=be32(ptr);
+          if((w&3)==3 && (w&0x1ffffffcu)==((sb.address+sb.offset)&0x1ffffffcu)){
+            ++matches;slot=k;w0=w;w1=be32(ptr+4);
+          }
+        }
+        REXLOG_INFO("[diag:GRAPHICS] event=GEOMETRY17_FETCH ib={:08X} stream={} addr={:08X} bytes={} stride={} matches={} slot={} w0={:08X} w1={:08X} fetch_bytes={}",d.index_address,st,sb.address,sb.size,sb.stride,matches,slot,w0,w1,w1&0x03fffffcu);
+      }
     }
   }
   for (int i = 0; i < 4; i++) d.render_targets[i] = be32(dev + d3d::kDevRenderTargets + 4 * i);
@@ -1628,9 +1655,6 @@ void OnCaptureSwap(uint32_t device, uint32_t front_buffer) {
     g_collapse.frame_bad = g_collapse.frame_good = false;
   }
   if (!Active()) return;
-#if defined(__SWITCH__)
-  GtavObserveStoryLoading(be32(Guest(0x839F6490u)));
-#endif
   g_packet.index = frame;
   g_packet.front_buffer = front_buffer;
   g_packet.end_fence = device ? be32(Guest(device) + kDevFence) : 0;

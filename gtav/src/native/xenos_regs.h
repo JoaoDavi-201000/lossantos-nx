@@ -79,6 +79,7 @@ enum : uint32_t {
   PA_SU_SC_MODE_CNTL = 0x2205,
   PA_CL_VTE_CNTL = 0x2206,
   PA_SU_VTX_CNTL = 0x2302,
+  PA_SC_AA_MASK = 0x2312,
   RB_MODECONTROL = 0x2208,
   RB_BLENDCONTROL1 = 0x2209,
   PA_SU_POLY_OFFSET_FRONT_SCALE = 0x2380,
@@ -112,6 +113,7 @@ constexpr Span kRendererReads[] = {
     RegSpan(RB_STENCILREFMASK_BF, PA_CL_VPORT_ZOFFSET),
     RegSpan(RB_DEPTHCONTROL, RB_BLENDCONTROL1 + 2),
     RegSpan(PA_SU_VTX_CNTL, PA_SU_VTX_CNTL),
+    RegSpan(PA_SC_AA_MASK, PA_SC_AA_MASK),
     RegSpan(PA_SU_POLY_OFFSET_FRONT_SCALE, PA_SU_POLY_OFFSET_BACK_OFFSET),
 };
 
@@ -146,6 +148,21 @@ inline SurfaceInfo Surface(const uint8_t* shadow) {
   uint32_t msaa = (v >> 16) & 3;
   if (msaa == 1 && g_single_sample_2x) msaa = 0;
   return {v & 0x3FFF, msaa};
+}
+
+// PA_SC_AA_MASK has four bits per pixel of the 2x2 quad. Decode the
+// guest attachment's sample count before any host MSAA redirection.
+struct SampleMask {
+  uint32_t raw, samples, live, effective;
+  bool Empty() const { return samples && !effective; }
+  bool Partial() const { return effective != 0 && effective != live; }
+};
+
+inline SampleMask ReadSampleMask(const uint8_t* shadow) {
+  const uint32_t raw = Read(shadow, PA_SC_AA_MASK);
+  const uint32_t mode = (Read(shadow, RB_SURFACE_INFO) >> 16) & 3u;
+  constexpr uint32_t live[] = {0x1111u, 0x3333u, 0xFFFFu, 0u};
+  return {raw, mode < 3 ? 1u << mode : 0u, live[mode], raw & live[mode]};
 }
 
 struct ColorTarget {

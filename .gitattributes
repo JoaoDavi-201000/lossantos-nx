@@ -1,0 +1,6 @@
+# Keep exact bytes from the source archive, including LF in shell scripts.
+* -text
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf

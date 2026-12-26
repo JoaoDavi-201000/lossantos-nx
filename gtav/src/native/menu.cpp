@@ -1,9 +1,13 @@
 #include "menu.h"
+#include "../graphics11.h"
+#include "../controls_view.h"
 
 #if defined(__APPLE__)
 #include <TargetConditionals.h>
 #endif
+#if !defined(__SWITCH__)
 #include "touch_controls.h"
+#endif
 #include "controls.h"
 #include "../bug_report.h"
 #include "shader_compiler.h"
@@ -13,11 +17,6 @@
 #include <imgui.h>
 #include <rex/cvar.h>
 #include <rex/logging.h>
-#if defined(__SWITCH__)
-#include <rex/input/switch/switch_input_driver.h>
-#include <rex/ui/keybinds.h>
-#endif
-
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -28,6 +27,11 @@
 #include <mutex>
 #include <string>
 #include <vector>
+#include "pause_canvas.inl"
+#if defined(__SWITCH__)
+#include "fps_hud.h"
+REXCVAR_DECLARE(bool, gtav_native_fps);
+#endif
 
 REXCVAR_DECLARE(std::string, gtav_bench_script);
 REXCVAR_DEFINE_BOOL(gtav_native_review_toml_only, false, "GTAV",
@@ -70,13 +74,14 @@ constexpr const char* kSettings[] = {
     "gtav_vehicle_30fps",
     "gtav_native_vsync",
     "gtav_native_fps",
-    "gtav_native_tile_penumbra_all",
     "gtav_native_async_pipelines",
     "gpu_skip_rendering_lag_ms",
     "gtav_native_exact_cache",
     "gtav_native_texture_recheck_frames",
     "gtav_native_record_workers",
+#if !defined(__SWITCH__)
     "gtav_touch_controls",
+#endif
 #if !GTAV_MENU_PHONE
     "gtav_fullscreen",
     "gtav_native_render_scale",
@@ -127,13 +132,6 @@ constexpr const char* kSafeGpuLag = "6";
 constexpr const char* kFastGpuLag = "4";
 
 void ApplyPreset(bool best) {
-#ifdef __ANDROID__
-  // Phones: the per-pixel sun tiles cost no measurable fps (same-run A/B on an Adreno 730), and
-  // without them the game's per-tile shortcut shows gray 16x16 blocks at object edges.
-  SetBool("gtav_native_tile_penumbra_all", true);
-#else
-  SetBool("gtav_native_tile_penumbra_all", best);
-#endif
   SetBool("gtav_native_async_pipelines", !best);
   rex::cvar::SetFlagByName("gpu_skip_rendering_lag_ms", best ? kSafeGpuLag : kFastGpuLag);
 #ifdef __ANDROID__
@@ -167,6 +165,9 @@ void EnsureContext(uint32_t h) {
   ImFontConfig font;
   font.SizePixels = 15.0f * g_scale;
   io.Fonts->AddFontDefault(&font);
+  gtav::pause::RegisterContentFont(io);
+  gtav::pause::RegisterStoryIcons(io);
+  gtav::pause::RegisterModIcons(io);
   ImGui::StyleColorsDark();
   ImGuiStyle& style = ImGui::GetStyle();
   style.WindowRounding = 6.0f;
@@ -266,9 +267,6 @@ void Build(uint32_t fps, double frame_ms) {
   check("FPS counter", "gtav_native_fps", "Frames per second in the top-left corner.");
   ImGui::Separator();
   ImGui::TextUnformatted("Accuracy");
-  check("Per-pixel sun shadows", "gtav_native_tile_penumbra_all",
-        "On: every screen tile computes sun shadows per pixel (no blocky shadows or car reflections).\n"
-        "Off: the game's own per-tile shortcut, which goes blocky on this renderer (gray 16x16 blocks).");
   check("Compile new effects in the background", "gtav_native_async_pipelines",
         "On: no hitch when a new effect first appears; it is skipped for a frame or two instead.\n"
         "Off: it is drawn from its first frame, with a short hitch while it is built.");
@@ -393,7 +391,9 @@ void Build(uint32_t fps, double frame_ms) {
                       "Attach it to an issue on github.com/andrewnakas/gtav-recomp/issues.");
   if (!g_last_report.empty()) ImGui::TextWrapped("Saved: %s", g_last_report.c_str());
   ImGui::Separator();
+#if !defined(__SWITCH__)
   check("Touch controls", "gtav_touch_controls", "The on-screen gamepad (hidden while a controller is connected).");
+#endif
   ImGui::TextDisabled("Controller: RB + Back opens/closes this menu; D-pad + A to change, B to close.");
   if (changed) SaveSettings();
   ImGui::End();
@@ -403,173 +403,16 @@ void Build(uint32_t fps, double frame_ms) {
   if (!open) g_open = false;
 }
 
-#if defined(__SWITCH__)
-constexpr double kSwitchScales[] = {1.0, 0.8, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35};
-constexpr const char* kSwitchResolutions[] = {"1280x720", "1024x576", "896x504", "832x468", "768x432", "704x396", "640x360", "576x324 (test)", "512x288 (test)", "448x252 (test)"};
-static_assert(std::size(kSwitchScales) == std::size(kSwitchResolutions));
-
-struct Population {
-  const char* name;
-  double density;
-  int budget;
-  double range;
-  bool traffic;
-};
-constexpr Population kPopulations[] = {
-    {"30 %", 0.3, 1, 0.8, false}, {"50 %", 0.5, 3, 1.0, true}, {"70 %", 0.7, 3, 1.0, true}, {"100 %", 1.0, 3, 1.0, true}};
-
-struct SwitchChoices {
-  int resolution = 4;
-  int population = 0;
-  bool sharpen = false;
-  bool reflections = false;
-  bool lamp_shadows = false;
-  bool world_details = false;
-  bool msaa = false;
-};
-
-constexpr int kSwitchRows = 7;
-SwitchChoices g_switch;
-SwitchChoices g_switch_initial;
-int g_switch_row = 0;
-bool g_switch_shown = false;
-
-double GetDouble(const char* name) { return std::atof(rex::cvar::GetFlagByName(name).c_str()); }
-
-template <size_t N>
-int Nearest(const double (&values)[N], double value) {
-  int best = 0;
-  for (int i = 1; i < int(N); ++i)
-    if (std::abs(values[i] - value) < std::abs(values[best] - value)) best = i;
-  return best;
-}
-
-SwitchChoices CurrentSwitch() {
-  SwitchChoices c;
-  c.resolution = Nearest(kSwitchScales, GetDouble("gtav_native_render_scale"));
-  double densities[std::size(kPopulations)];
-  for (size_t i = 0; i < std::size(kPopulations); ++i) densities[i] = kPopulations[i].density;
-  c.population = Nearest(densities, GetDouble("gtav_density"));
-  c.sharpen = GetDouble("gtav_native_fsr_sharpness") >= 0.0;
-  c.reflections = GetBool("gtav_reflection_draws");
-  c.lamp_shadows = GetBool("gtav_light_shadows") && GetBool("gtav_light_shadow_draws");
-  c.world_details = GetBool("gtav_procobj") && GetBool("gtav_grass") && GetBool("gtav_distant_cars");
-  c.msaa = GetBool("gtav_native_msaa_2x");
-  return c;
-}
-
-void ApplySwitch(const SwitchChoices& c) {
-  // Preserve custom TOML values for rows the user did not change.
-  if (c.resolution != g_switch_initial.resolution)
-    rex::cvar::SetFlagByName("gtav_native_render_scale", std::to_string(kSwitchScales[c.resolution]));
-  if (c.sharpen != g_switch_initial.sharpen)
-    rex::cvar::SetFlagByName("gtav_native_fsr_sharpness", c.sharpen ? "0.25" : "-1");
-  if (c.population != g_switch_initial.population) {
-    const Population& p = kPopulations[c.population];
-    rex::cvar::SetFlagByName("gtav_density", std::to_string(p.density));
-    rex::cvar::SetFlagByName("gtav_pop_budget", std::to_string(p.budget));
-    rex::cvar::SetFlagByName("gtav_pop_range", std::to_string(p.range));
-    SetBool("gtav_ambient_traffic", p.traffic);
-  }
-  if (c.reflections != g_switch_initial.reflections) SetBool("gtav_reflection_draws", c.reflections);
-  if (c.lamp_shadows != g_switch_initial.lamp_shadows) {
-    SetBool("gtav_light_shadows", c.lamp_shadows);
-    SetBool("gtav_light_shadow_draws", c.lamp_shadows);
-  }
-  if (c.world_details != g_switch_initial.world_details) {
-    SetBool("gtav_procobj", c.world_details);
-    SetBool("gtav_grass", c.world_details);
-    SetBool("gtav_distant_cars", c.world_details);
-  }
-  if (c.msaa != g_switch_initial.msaa) SetBool("gtav_native_msaa_2x", c.msaa);
-}
-
-bool SwitchMenuInput(uint32_t pressed) {
-  if (!g_open) return false;
-  using namespace rex::input::nx;
-  auto tap = [](Key key) {
-    OnKey(key, true);
-    OnKey(key, false);
-  };
-  if (pressed & kAppMenuUp) tap(Key::kUp);
-  if (pressed & kAppMenuDown) tap(Key::kDown);
-  if (pressed & kAppMenuLeft) tap(Key::kLeft);
-  if (pressed & kAppMenuRight) tap(Key::kRight);
-  if (pressed & kAppMenuAccept) tap(Key::kEnter);
-  if (pressed & kAppMenuBack) g_open = false;
-  return true;
-}
-
-int Wrapped(int value, int count) { return (value % count + count) % count; }
-
-void BuildSwitch() {
-  if (!g_switch_shown) {
-    g_switch = CurrentSwitch();
-    g_switch_initial = g_switch;
-    g_switch_row = 0;
-    g_switch_shown = true;
-  }
-  if (ImGui::IsKeyPressed(ImGuiKey_UpArrow, true)) g_switch_row = Wrapped(g_switch_row - 1, kSwitchRows);
-  if (ImGui::IsKeyPressed(ImGuiKey_DownArrow, true)) g_switch_row = Wrapped(g_switch_row + 1, kSwitchRows);
-  const int step = ImGui::IsKeyPressed(ImGuiKey_LeftArrow, true) ? -1 : ImGui::IsKeyPressed(ImGuiKey_RightArrow, true) ? 1 : 0;
-  SwitchChoices& c = g_switch;
-  if (step) {
-    switch (g_switch_row) {
-      case 0: c.resolution = Wrapped(c.resolution + step, int(std::size(kSwitchScales))); break;
-      case 1: c.sharpen = !c.sharpen; break;
-      case 2: c.population = Wrapped(c.population + step, int(std::size(kPopulations))); break;
-      case 3: c.reflections = !c.reflections; break;
-      case 4: c.lamp_shadows = !c.lamp_shadows; break;
-      case 5: c.world_details = !c.world_details; break;
-      default: c.msaa = !c.msaa; break;
-    }
-  }
-  auto on_off = [](bool v) { return v ? "On" : "Off"; };
-  const char* labels[kSwitchRows] = {"Scene resolution *", "FSR sharpening", "Population", "Reflections",
-                                     "Lamp shadows",       "World details *", "MSAA 2x *"};
-  const char* values[kSwitchRows] = {kSwitchResolutions[c.resolution], on_off(c.sharpen),
-                                     kPopulations[c.population].name,  on_off(c.reflections),
-                                     on_off(c.lamp_shadows),           on_off(c.world_details),
-                                     on_off(c.msaa)};
-  constexpr float kFontScale = 1.4f;
-  const ImVec2 display = ImGui::GetIO().DisplaySize;
-  ImGui::SetNextWindowPos(ImVec2(display.x * 0.5f, display.y * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-  ImGui::SetNextWindowSize(ImVec2(560.0f * kFontScale * g_scale, 0.0f));
-  ImGui::Begin("GTA V settings", nullptr,
-               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse |
-                   ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoNav);
-  ImGui::SetWindowFontScale(kFontScale);
-  for (int i = 0; i < kSwitchRows; ++i) {
-    const bool selected = i == g_switch_row;
-    ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(selected ? ImGuiCol_Text : ImGuiCol_TextDisabled));
-    ImGui::TextUnformatted(selected ? ">" : " ");
-    ImGui::SameLine(26.0f * kFontScale * g_scale);
-    ImGui::TextUnformatted(labels[i]);
-    ImGui::SameLine(300.0f * kFontScale * g_scale);
-    ImGui::Text("< %s >", values[i]);
-    ImGui::PopStyleColor();
-  }
-  ImGui::Separator();
-  ImGui::TextWrapped("* applies at the next start.");
-  ImGui::Separator();
-  ImGui::TextUnformatted("Up/Down choose   Left/Right change   A save   B close");
-  ImGui::End();
-  if (ImGui::IsKeyPressed(ImGuiKey_Enter, false)) {
-    ApplySwitch(c);
-    SaveSettings();
-    g_open = false;
-  }
-}
-#endif
-
 }  // namespace
 
 void OnEscape() {
+#if !defined(__SWITCH__)
   bool was_open = g_open.exchange(!g_open.load());
   if (!was_open) {
     std::lock_guard lock(g_input_mutex);
     g_input.clear();
   }
+#endif
 }
 bool IsOpen() { return g_open.load(); }
 void ToggleFullscreen() {
@@ -606,14 +449,6 @@ static void LogEffectiveSettings(bool ini_ignored) {
 }
 
 void LoadSettings() {
-#if defined(__SWITCH__)
-  static bool registered = false;
-  if (!registered) {
-    registered = true;
-    rex::input::nx::SetAppMenuInput(&SwitchMenuInput);
-    rex::ui::RegisterBind("bind_gtav_menu", "F8", "Toggle the settings menu", [] { OnEscape(); });
-  }
-#endif
   // GTAV_IGNORE_SETTINGS=1: command-line settings only (benchmark runs).
   if (REXCVAR_GET(gtav_native_review_toml_only)) {
     REXLOG_INFO("[diag:GRAPHICS] review profile: TOML only; existing user INI not loaded or modified");
@@ -649,7 +484,11 @@ void SetNotice(const std::string& text, double seconds) {
 }
 
 ImDrawData* Frame(uint32_t w, uint32_t h, uint32_t fps, double frame_ms, uint32_t pending_shaders) {
+#if defined(__SWITCH__)
+  constexpr bool touch_overlay = false;
+#else
   const bool touch_overlay = touch::Visible();
+#endif
   std::string notice;
   {
     std::lock_guard lock(g_notice_mutex);
@@ -661,11 +500,40 @@ ImDrawData* Frame(uint32_t w, uint32_t h, uint32_t fps, double frame_ms, uint32_
     }
     if (now < g_notice_until) notice = g_notice;
   }
-  if (!g_open && !touch_overlay && !pending_shaders && notice.empty()) return nullptr;
+  const unsigned layoutLang=pause2::controlsLanguage.load();
+  const auto rows=pause2::visibleRows();
+  const bool drawLayout=layoutLang&&rows&&gtav::layout::policy.paused.load();
+#if defined(__SWITCH__)
+  const bool showFps = REXCVAR_GET(gtav_native_fps);
+#else
+  constexpr bool showFps = false;
+#endif
+  const bool pauseVisible = gtav::pause::visible.load();
+  const bool otherUi = drawLayout || g_open || touch_overlay || pending_shaders ||
+                       !notice.empty() || pauseVisible;
+  if (!showFps && !otherUi) return nullptr;
   EnsureContext(h);
   ImGuiContext* previous = ImGui::GetCurrentContext();
   ImGui::SetCurrentContext(g_context);
   ImGuiIO& io = ImGui::GetIO();
+#if defined(__SWITCH__)
+  // Reuse only an isolated, unchanged HUD. ImGui owns the data until NewFrame.
+  static bool wasHudOnly = false;
+  static hud::Readout lastReading{};
+  const bool generated=gtav::video::activeFG.load()!=0 && !gtav::video::paused.load();
+  const hud::Readout reading{fps,generated?gtav::video::presentedRate.load():0u,generated};
+  hud::drawnRows=showFps?(generated?2u:1u):0u;
+  const bool hudOnly = showFps && !otherUi;
+  if (hudOnly && wasHudOnly && g_font_uploaded && reading == lastReading &&
+      io.DisplaySize.x == float(w) && io.DisplaySize.y == float(h)) {
+    if (auto* cached = ImGui::GetDrawData()) {
+      ImGui::SetCurrentContext(previous);
+      return cached;
+    }
+  }
+  wasHudOnly = hudOnly;
+  lastReading = reading;
+#endif
   io.DisplaySize = ImVec2(float(w), float(h));
   io.DeltaTime = 1.0f / 60.0f;
   {
@@ -686,13 +554,12 @@ ImDrawData* Frame(uint32_t w, uint32_t h, uint32_t fps, double frame_ms, uint32_
     io.Fonts->GetTexDataAsRGBA32(&pixels, &fw, &fh);
   }
   ImGui::NewFrame();
-#if defined(__SWITCH__)
-  if (g_open) BuildSwitch();
-  g_switch_shown = g_switch_shown && g_open;
-#else
+#if !defined(__SWITCH__)
   if (g_open) Build(fps, frame_ms);
 #endif
+#if !defined(__SWITCH__)
   if (touch_overlay) touch::Draw(ImGui::GetForegroundDrawList(), float(w), float(h));
+#endif
   if (!notice.empty()) {
     ImDrawList* dl = ImGui::GetForegroundDrawList();
     const float pad = 10.0f * g_scale;
@@ -715,8 +582,56 @@ ImDrawData* Frame(uint32_t w, uint32_t h, uint32_t fps, double frame_ms, uint32_
                       IM_COL32(0, 0, 0, 170), 4.0f * g_scale);
     dl->AddText(at, IM_COL32(255, 255, 255, 255), text);
   }
+  if(drawLayout&&!g_open&&!pauseVisible&&pause2::paintRows(rows)){
+    gtav::pause::PauseCanvas c{ImGui::GetForegroundDrawList(),w/1280.f,h/720.f};
+    const auto label=gtav::layout::Label(layoutLang,gtav::layout::policy.inverted.load());
+    const unsigned state=(rows&2)?((rows&4)?2u:1u):0u;
+    c.layer(state!=0||pause2::bodyBright.load(),[&]{
+      const unsigned top=(rows>>8)&255u;
+      auto* clip=c.dl;
+      clip->PushClipRect(c.pt(882,390),c.pt(1075,605),true);
+      if(!top)c.text(1066,403.5f,std::string_view(label).substr(label.rfind(": ")+2),13,180,1,state==2);
+      const auto prefs=gtav::gyro::Settings::unpack(gtav::gyro::settings.load());
+      const auto& words=gtav::gyro::words(layoutLang);
+      for(unsigned row=1;row<=4;row++){
+       if(row<top)continue;
+       float y=403.5f+27.f*(row-top);
+       bool sel=state&&((rows>>3)&31u)==row;
+       if(row==2){
+        auto* dl=c.dl;
+        dl->AddRectFilled(c.pt(942,y-3),c.pt(1067,y+3),sel?IM_COL32(160,160,160,255):IM_COL32(64,84,68,255));
+        dl->AddRectFilled(c.pt(942,y-3),c.pt(942+12.5f*prefs.sensitivity,y+3),IM_COL32(167,230,171,255));
+       }else{
+        const unsigned value=row==1?4+prefs.mode:((row==3?prefs.flipX:prefs.flipY)?7:4);
+        auto word=words[value];
+        if(sel){
+         auto* font=gtav::pause::contentFont?gtav::pause::contentFont:ImGui::GetFont();
+         float width=std::min(164.f,font->CalcTextSizeA(13*c.sy,1e6f,0,word.data(),word.data()+word.size()).x/c.sx);
+         auto* dl=c.dl;
+         for(int side:{-1,1}){
+          float x=side<0?1050-width:1066;
+          dl->AddTriangleFilled(c.pt(x+3*side,y),c.pt(x-3*side,y-4),c.pt(x-3*side,y+4),c.ink(true));
+         }
+        }
+        c.text(sel?1058:1066,y,word,13,164,1,sel);
+       }
+      }
+      clip->PopClipRect();
+    });
+  }
+  if(pauseVisible && !g_open){
+    gtav::pause::PauseCanvas c{ImGui::GetForegroundDrawList(),w/1280.f,h/720.f};
+    c.panel(gtav::pause::Snapshot());
+  }
+#if defined(__SWITCH__)
+  if(showFps){
+    auto* dl=ImGui::GetForegroundDrawList();
+    hud::DrawFps(*dl,reading,w,h);
+  }
+#endif
   ImGui::Render();
   ImDrawData* data = ImGui::GetDrawData();
+  static int lastPage=-1; int currentPage=pauseVisible?int(gtav::pause::Snapshot().page):0; if(currentPage!=lastPage){lastPage=currentPage;REXLOG_INFO("[pause] overlay page={} vertices={}",currentPage,data?data->TotalVtxCount:0);}
   if (previous && previous != g_context) ImGui::SetCurrentContext(previous);
   return data;
 }

@@ -1,59 +1,84 @@
 <div align="center">
 
-<img src="Los_Santos_NX.png" alt="Los Santos NX " width="240" />
+<img src="https://raw.githubusercontent.com/JoaoDavi-201000/lossantos-nx/v1.0.0/Los_Santos_NX.png" alt="Los Santos NX" width="240" />
 
-# Grand Theft Auto V
+# Los Santos NX
 
-### NINTENDO SWITCH · UNOFFICIAL PORT
+### Grand Theft Auto V · Nintendo Switch · Unofficial Port
 
+![Version](https://img.shields.io/badge/version-2.0.0-238636?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Nintendo_Switch-E60012?style=for-the-badge)
+![License](https://img.shields.io/badge/license-GPL--3.0-343A46?style=for-the-badge)
 
-[![Animated project introduction](https://readme-typing-svg.demolab.com/?font=Cinzel&weight=700&size=24&duration=3200&pause=1000&color=66B861&center=true&vCenter=true&width=700&height=65&lines=Grand+Theft+Auto+V+on+Nintendo+Switch%3BAn+unofficial+homebrew+project%3BSource+code+available)](https://github.com/DenverCoder1/readme-typing-svg)
+**Maintained by JJ (João)**
 
-**Project maintained by JJ(João)**
+*An independent homebrew project adapting the Xbox 360 version of Grand Theft Auto V for the original Nintendo Switch.*
 
-[![Build guide](https://img.shields.io/badge/BUILD-GUIDE-238636?style=for-the-badge&logo=github&logoColor=white)](BUILD_SWITCH.md)
-[![Hardware testing](https://img.shields.io/badge/HARDWARE-TESTING-343A46?style=for-the-badge)](#source-and-hardware-testing)
-
-![Platform Nintendo Switch](https://img.shields.io/badge/platform-Nintendo_Switch-E60012?style=flat-square)
-![Project type Homebrew](https://img.shields.io/badge/project-homebrew-4C566A?style=flat-square)
-![Hardware tested Internal EXT1](https://img.shields.io/badge/hardware_test-internal_EXT1-238636?style=flat-square)
-
-*An unofficial Nintendo Switch port project focused on performance and handheld play.*
-
-[Overview](#about) · [Project focus](#project-focus) · [Source and hardware testing](#source-and-hardware-testing) · [Credits](#credits)
+[Features](#whats-new-in-200) · [Mods](#world-modifiers) · [Profiles](#graphics-profiles) · [Source & build](#building-from-source) · [Credits](#credits)
 
 </div>
 
 ---
 
-## About
+## What's new in 2.0.0
 
-**GTA V Port** is an unofficial project to bring *Grand Theft Auto V* to the Nintendo Switch homebrew environment. This repository hosts the port source code and documentation.
+Los Santos NX 2.0.0 expands the experience beyond the original port. Graphics settings, cheats, achievements and world modifiers are integrated into the game's pause menu, alongside controls designed for Nintendo Switch.
 
-## Project focus
+| Feature | What's included |
+| --- | --- |
+| Graphics | 20 configurable settings, including handheld and TV resolution, image filters, dynamic resolution, anti-aliasing and frame limit |
+| Controls | Normal/inverted layouts, gyro aiming, sensitivity and separate axis inversion |
+| Cheats | 35 options, including a selector with 75 character models and five money amounts |
+| Achievements | 32 story-mode achievements with progress and filters |
+| Mods | 14 selectable world modifiers developed for Los Santos NX |
+| Startup | Three official profiles, 12 languages and an optional remembered selection |
+| Frame generation | Optional local setup, with Performance and Quality modes |
+| Monitoring | Toggle the FPS display using **+ and −** together |
 
-- Test gameplay and performance on Nintendo Switch hardware, with an emphasis on handheld mode.
-- Improve frame pacing and stability, and document known limitations for the public build.
+## World modifiers
 
-## Source and hardware testing
+| **World & environment** | **Gameplay & abilities** |
+| --- | --- |
+| Permanent Winter | Superhuman |
+| Lunar Gravity | Bodyguard |
+| Blackout | Telekinesis |
+| Meteor Shower | Possession |
+| Civil War | Bounty |
+| Tsunami | Corrupt Police |
+| Vehicle Rain | Explosive Vehicles |
 
-The source for **1.0.0 (internal revision EXT1)** is provided here for developers. See the [build guide](BUILD_SWITCH.md), [profile manual](MANUAL_TOML_GTA-V-Port_1.0.0.md), [source package notes](SOURCE_PACKAGE_README.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
+Choose a modifier from the pause menu and restart the port to apply it. One modifier can be active per session. Modifiers are designed for free roam and are suspended during missions and story scenes.
 
-The internal EXT1 build was tested on a **physical Nintendo Switch**. Development testing covered startup, profile and language selection, open-world gameplay, manual and automatic saves, and the FPS display. Known issues include underwater rendering and inconsistent direct sunlight and shadows. Not every mission or profile was validated under the same conditions.
+See the [complete Portuguese guide](santosnx.md#mods) for descriptions and controls.
+
+## Graphics profiles
+
+| Profile | Handheld internal resolution | TV reference | Base FPS limit |
+| --- | ---: | ---: | ---: |
+| Performance | 448 × 252 | 504p | 30 |
+| Balanced | 896 × 504 | 648p | 30 |
+| Quality | 1152 × 648 | 720p | 25 |
+
+Balanced is the recommended starting point. Actual frame rate varies with the scene, clocks, graphics settings, active mods and hardware conditions. Displayed FPS with optional frame generation is separate from the base simulation rate. The documented observations are not controlled benchmarks or guaranteed performance.
+
+- [Graphics profiles and configuration](docs/PERFIS.md)
+- [Complete feature and usage guide (Português)](santosnx.md)
+
+## Building from source
 
 > [!IMPORTANT]
-> **Source only; not a ready-to-play download.** A clean build from this public source, including equivalent shaders, has not been verified on hardware. The original game, updates, DLC, compiled NRO, and game-derived shader pack are not included. Use files from your own lawfully obtained copy as described in the build guide.
+> This is a source-only repository, not a ready-to-play game download. The original game, proprietary updates and assets, compiled NRO, game-derived shader resources and private frame-generation inputs are not included. Use your own lawfully obtained copy of GTA V for Xbox 360 with the compatible TU27 update. Optional frame generation requires your own copy of Lossless Scaling.
 
-## Availability
+The build guide covers Linux/WSL2, devkitPro, dependencies, private inputs and generating the Switch build.
 
-This repository provides source code, configuration profiles, and build documentation. It does not host a prebuilt download.
-
-
----
+- [Build guide (Português)](docs/COMPILACAO.md)
+- [Public source integrity check](tools/check_public.py) and [SHA-256 inventory](SHA256SUMS)
+- [Historical release 1.0.0 (EXT1)](https://github.com/JoaoDavi-201000/lossantos-nx/releases/tag/v1.0.0)
 
 ## Credits
 
-- **JJ(João):** Maintainer of this repository and contributor to the port project.
-- **Rockstar Games and the original development teams:** Creators of *Grand Theft Auto V*.
+**JJ (João)** — project maintainer, Switch adaptations and development of the 14 world modifiers.
 
-This is an independent, unofficial project. It is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, or Nintendo.
+Based on [LoLrD/gtav-nx](https://github.com/LoLrD/gtav-nx), [gtav-recomp](https://github.com/andrewnakas/gtav-recomp), ReXGlue and other open-source contributions. See the [third-party notices](THIRD_PARTY_NOTICES.md), [adaptation record](licencas/NOTICE-NX.txt) and [license](LICENSE) for attribution and applicable terms.
+
+Grand Theft Auto V and its original assets belong to Rockstar Games and their respective rights holders. Los Santos NX is an independent, unofficial homebrew project and is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Nintendo.

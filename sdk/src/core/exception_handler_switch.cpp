@@ -1,3 +1,4 @@
+#include <rex/gtav_port_version.h>
 /**
  * @file        rex/core/exception_handler_switch.cpp
  * @brief       ExceptionHandler for Horizon, on top of a single __libnx_exception_handler
@@ -523,7 +524,7 @@ void WriteCrashFile(const char* data, size_t len) {
     AppendCrashPath("sdmc:/switch/rex_crash.log", data, len);
   const size_t n = std::strlen(dir);
   if (n >= 4 && std::strcmp(dir+n-4,"rex/")==0 &&
-      (std::strstr(dir,"/GTA-V-Port/logs/rex/") || std::strstr(dir,"/GTA V-Port/logs/rex/"))) {
+      (std::strstr(dir, LOSSANTOS_NX_LOG_SUFFIX))) {
     std::snprintf(file_path, sizeof(file_path), "%.*sFATAL.log", int(n-4), dir);
     AppendCrashPath(file_path, data, len);
   }

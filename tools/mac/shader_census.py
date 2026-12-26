@@ -76,7 +76,7 @@ def main():
     os.makedirs(work, exist_ok=True)
     names = sorted(f[:-4] for f in os.listdir(cache) if f.endswith('.bin') and f[:3] in ('ps_', 'vs_'))
     failed = []
-    with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as ex:
+    with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('JOBS','2'))) as ex:
         for i, (name, err) in enumerate(ex.map(one, names), 1):
             if err:
                 failed.append(name)

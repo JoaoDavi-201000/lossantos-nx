@@ -1,3 +1,4 @@
+#include <rex/gtav_port_version.h>
 /**
  * @file        core/logging.cpp
  * @brief       Logging infrastructure implementation
@@ -431,10 +432,8 @@ void InitLogging(const LogConfig& config) {
     opts.session_reset = !g_session_paths.contains(resolved_path);
 #ifdef __SWITCH__
     if (fixed_session && opts.session_reset &&
-        (resolved_path == "sdmc:/switch/GTA-V-Port/logs/gtav.log" ||
-         resolved_path == "/switch/GTA-V-Port/logs/gtav.log" ||
-         resolved_path == "sdmc:/switch/GTA V-Port/logs/gtav.log" ||
-         resolved_path == "/switch/GTA V-Port/logs/gtav.log"))
+        (resolved_path == "sdmc:" LOSSANTOS_NX_ROOT "/logs/gtav.log" ||
+         resolved_path == LOSSANTOS_NX_ROOT "/logs/gtav.log"))
       opts.early_reset_mask = ::RexSwitchFixedLogsMask();
 #endif
     opts.synchronous = !REXCVAR_GET(log_nonblocking);

@@ -1,14 +1,31 @@
+#ifdef __SWITCH__
+#include "../buttons/diagram_rows.h"
+#include "../switch_layout.h"
+#endif
 // gtav - native renderer: render thread, Plume device and the shadow window.
 
 #include "renderer.h"
+#include "../pause_route.h"
+#include "core5.h"
 #include "../linux_threads.h"
 
 #include "backend.h"
+#include "dynamic_resolution.h"
+#include "cost4.h"
+#include "stall12.h"
+#include "../opt12/profile_capture.h"
+#ifdef __SWITCH__
+#include "cost5.h"
+#include "fps_region.h"
+#include "diag_shot_worker.h"
+#endif
+#include "fps_window.h"
 #include "deferred_list.h"
 #include "capture.h"
 #include "frame.h"
 #include "xenos_regs.h"
 #include "frame_pacing.h"
+#include "../stage1_perf.h"
 #include "diag_history.h"
 #include "diag_capture_budget.h"
 #if defined(__SWITCH__) && defined(GTAV_TEST_SCREENSHOTS)
@@ -74,6 +91,14 @@ extern "C" uint32_t RexSwitchDiagTakeExternalAnomalies();
 #include <pthread/qos.h>
 #endif
 
+#include "../graphics11.h"
+#ifdef __SWITCH__
+#include <rex/ui/switch_saltynx.h>
+#include "generation11.inl"
+REXCVAR_DECLARE(int32_t, gtav_fps_limit);
+REXCVAR_DECLARE(bool,gtav_native_shader_opt_vs_outputs);
+REXCVAR_DEFINE_BOOL(gtav_deko3d_async_variants,false,"GTAV","Compile optional shader variants on the existing UAM worker");
+#endif
 REXCVAR_DEFINE_STRING(gtav_native, "off", "GTAV", "Native renderer: off | shadow | on");
 #ifdef __SWITCH__
 REXCVAR_DEFINE_BOOL(gtav_diag_auto, true, "GTAV", "Bounded automatic diagnostic capture");
@@ -136,10 +161,7 @@ REXCVAR_DEFINE_STRING(gtav_native_ab_sweep, "", "GTAV",
 REXCVAR_DEFINE_STRING(gtav_mesa_env, "", "GTAV",
                       "Environment set before the Vulkan device is created (driver knobs): NAME=VALUE;NAME2=VALUE2");
 REXCVAR_DEFINE_BOOL(gtav_native_probe_now, false, "GTAV",
-                    "With --gtav_native_probe_front: start the capture now, as a touch of the screen does (bench scripts)");
-REXCVAR_DEFINE_BOOL(gtav_native_touch_sweep, false, "GTAV",
-                    "Switch: a touch on the screen runs one round of gtav_native_ab_sweep; the number of the setting "
-                    "being flipped is drawn under the frame counter");
+                    "With --gtav_native_probe_front: start the capture now (bench scripts)");
 REXCVAR_DEFINE_INT32(gtav_native_ab_sweep_seconds, 12, "GTAV",
                      "Native renderer: seconds each gtav_native_ab_sweep setting is flipped");
 REXCVAR_DEFINE_BOOL(gtav_native_flicker_catch, false, "GTAV",
@@ -197,6 +219,7 @@ REXCVAR_DEFINE_BOOL(gtav_deko3d_precise_depth_resolve, false, "GTAV",
                     "Switch: with depth compression, decompress only written depth surfaces; startup setting.");
 REXCVAR_DEFINE_BOOL(gtav_deko3d_tiled_cache, false, "GTAV",
                     "Switch experimental Maxwell tiled cache; startup setting.");
+REXCVAR_DEFINE_INT32(gtav_core3_device_features, 1, "GTAV","Boot-only additions: 1 merge barriers, 2 compressed precise depth, 4 Zcull");
 REXCVAR_DEFINE_BOOL(gtav_deko3d_depth_compression, false, "GTAV",
                     "deko3d: compressed depth targets, decompressed before they are sampled (read when the device is made)");
 REXCVAR_DEFINE_BOOL(gtav_deko3d_zcull, false, "GTAV",
@@ -251,6 +274,9 @@ static void PinToCores(int) {}
 #endif
 
 extern "C" void RexDiagIoSnapshot(uint64_t out[5]);
+#ifdef __SWITCH__
+extern "C" uint64_t RexDiagIoSlowReads();
+#endif
 namespace gtav::native {
 
 std::atomic<bool> g_sweep_gated{false}, g_sweep_restart{false};
@@ -806,6 +832,10 @@ class Renderer {
     std::setvbuf(stderr, nullptr, _IONBF, 0);
 #endif
 #if defined(__SWITCH__)
+    trial_.cancel();
+    try { trialEnabled_=cost5::enabled(LogPath("trial.enabled")); }
+    catch(...) { trialEnabled_=false; }
+    if(trialEnabled_)REXLOG_INFO("[diag:NX5] enabled, pause and resume for one trial");
     render_window_ = nwindowGetDefault();
     if (!render_window_) return false;
 #elif defined(_WIN32)
@@ -965,12 +995,20 @@ class Renderer {
       plume::SetDeko3DLogCallback([](const char* message) { REXLOG_INFO("[deko3d] {}", message); });
       plume::Deko3DSetGpuRegion(false);
       deko_options_.swapInterval = 0;
-      deko_options_.depthCompression = REXCVAR_GET(gtav_deko3d_depth_compression);
+#ifndef CORE3_GPU_CONTROL
+      const int requested=REXCVAR_GET(gtav_core3_device_features);
+      core3_features_=(requested>=0&&requested<=7)?requested:0;
+#endif
+      const core5::Options opts(core3_features_,REXCVAR_GET(gtav_deko3d_merge_barriers),
+          REXCVAR_GET(gtav_deko3d_depth_compression),REXCVAR_GET(gtav_deko3d_precise_depth_resolve),REXCVAR_GET(gtav_deko3d_zcull));
+      deko_options_.depthCompression = opts.compression;
       deko_options_.depthResolve = deko_options_.depthCompression;
       deko_options_.depthResolveLazy = deko_options_.depthCompression;
-      deko_options_.preciseDepthResolve = deko_options_.depthCompression && REXCVAR_GET(gtav_deko3d_precise_depth_resolve);
+      deko_options_.preciseDepthResolve = opts.precise;
       deko_options_.tiledCache = REXCVAR_GET(gtav_deko3d_tiled_cache);
-      deko_options_.zcull = REXCVAR_GET(gtav_deko3d_zcull);
+      deko_options_.zcull = opts.zcull;
+      deko_options_.asyncVariants = REXCVAR_GET(gtav_deko3d_async_variants);
+      deko_options_.vsOutputs = REXCVAR_GET(gtav_native_shader_opt_vs_outputs);
       deko_options_.trackedImageInvalidate = REXCVAR_GET(gtav_deko3d_tracked_image_invalidate);
       deko_options_.trackedTargetWait = REXCVAR_GET(gtav_deko3d_tracked_target_wait) && REXCVAR_GET(gtav_deko3d_lean_barriers);
       deko_options_.trackedReadWait = REXCVAR_GET(gtav_deko3d_tracked_read_wait) && deko_options_.trackedImageInvalidate;
@@ -979,7 +1017,11 @@ class Renderer {
                   deko_options_.trackedImageInvalidate, deko_options_.trackedTargetWait, deko_options_.trackedReadWait);
       REXLOG_INFO("[diag:GRAPHICS] v003_gpu_profile depth_compression={} precise_depth_resolve={} zcull={} tiled_cache={}",
           deko_options_.depthCompression,deko_options_.preciseDepthResolve,deko_options_.zcull,deko_options_.tiledCache);
-      plume::Deko3DSetSwapChainSize(1280, 720);
+      const bool systemTV=appletGetOperationMode()==AppletOperationMode_Console;
+      const bool tv=rex::ui::switch_saltynx::BaseMode(systemTV);
+      REXLOG_INFO("[diag:GRAPHICS] startup system_tv={} effective_tv={} output={}x{}",systemTV,tv,tv?1920:1280,tv?1080:720);
+      gtav::video::dock=tv;
+      plume::Deko3DSetSwapChainSize(tv?1920:1280,tv?1080:720);
       interface_ = plume::CreateDeko3DInterface();
     }
 #else
@@ -1207,12 +1249,15 @@ class Renderer {
     if (!in_flight_[slot]) return;
     queue_cmd_->waitForCommandFence(fences_[slot].get());
     in_flight_[slot] = false;
+    auto& completed=drs::slots<Backend::kFramesInFlight>[slot];
+    completed.ms=0;
     if (gpu_times_[slot] && gpu_timed_[slot]) {
       // GPU time of the slot's frame (first to last command of its main list) and the GPU idle
       // gap since the previous frame ended.
       gpu_times_[slot]->queryResults();
       const uint64_t* t = gpu_times_[slot]->getResults();
       if (t[0] && t[1] > t[0] && t[1] - t[0] < 1000000000ull) {
+        completed.retire(t[1]-t[0]);
         timing_.gpu_frame_sum += (t[1] - t[0]) / 1e6;
         if (last_gpu_end_ && t[0] >= last_gpu_end_ && t[0] - last_gpu_end_ < 1000000000ull){
           timing_.gpu_gap_sum += (t[0] - last_gpu_end_) / 1e6;
@@ -1223,8 +1268,36 @@ class Renderer {
         if (ab_slot_phase_[slot] >= 0) ab_[ab_slot_phase_[slot]].gpu += (t[1] - t[0]) / 1e6, ab_[ab_slot_phase_[slot]].gpu_n++;
       }
     }
+#ifdef __SWITCH__
+    stalls_.retire(slot,completed.ms,DiagFreq(),[]()->uint64_t{
+      u64 used=0;
+      return R_SUCCEEDED(svcGetInfo(&used,InfoType_UsedMemorySize,CUR_PROCESS_HANDLE,0))?used:0;
+    },[this](std::shared_ptr<const stall12::Trace> t){
+      bool posted=false;
+      try{
+       auto path=LogPath(fmt::format("stall_{:016X}_{:016X}.csv",RexSwitchSessionId(),t->cause));
+       posted=diag_detail_worker_.TryPost([t,path]{
+        const bool ok=t->save(path.c_str());
+        REXLOG_INFO("[stall12] saved={} frames={} path={}",ok,t->count,path);
+       });
+      }catch(...){}
+      if(!posted)REXLOG_WARN("[stall12] writer busy tick={}",t->cause);
+    },[](const stall12::Sample& a){
+     REXLOG_INFO("[stall12] base={} tick={} gap_ms={:.2f} cpu_ms={:.2f} gpu_ms={:.2f} slot_ms={:.2f} fg={} pgo_seq={}",
+      a.f.index,a.f.tick,a.dt,a.f.cpu,a.gpu,a.f.slot,a.f.fg,a.dump);
+    });
+    costs_.retire(slot,completed.ms,DiagFreq(),[](const cost4::Summary& a,const cost4::Frame& f){
+      REXLOG_INFO("[diag:COST4] frames={}-{} n={} target={}x{} tv={} fg={} world_ms_p50_p95_p99_peak={:.2f}/{:.2f}/{:.2f}/{:.2f} low1_fps={:.2f} record_wall_ms={:.2f} record_cpu_ms={:.2f} cpu_n={} main_gpu_ms={:.2f} gpu_n={} slot_ms={:.2f} acquire_ms={:.2f} over50={} with_reads={} with_slow_reads={} process_reads={} bytes={} read_us={} reads_ge100ms={}",
+        a.first,a.last,a.n,f.width,f.height,f.tv,f.fg,a.p50,a.p95,a.p99,a.peak,a.low,
+        a.wall,a.cpu,a.cpuN,a.gpu,a.gpuN,a.wait,a.acquire,a.over50,a.ioGaps,a.slowReadGaps,
+        a.reads,a.bytes,a.readUs,a.slowReads);
+    });
+#endif
     if (backend_ok_) {
       backend_.FrameComplete(slot);
+#ifdef __SWITCH__
+      diagram_.finish(slot);
+#endif
       double groups[Backend::kPassGroups];
       if (backend_.LastPassGroups(groups) && ab_slot_phase_[slot] >= 0) {
         auto& a = ab_[ab_slot_phase_[slot]];
@@ -1800,6 +1873,11 @@ class Renderer {
 #endif
     if (swapchain_->needsResize()) {
       RetireAll();  // also drains the submit thread
+#ifdef __SWITCH__
+      stalls_.clear();costs_.clear();
+      if(trial_.cancel())REXLOG_WARN("[diag:NX5] rejected reason=resize");
+      if(g_deko3d)generator_.beforeResize();
+#endif
       if (!swapchain_->resize()) {
         framebuffers_.clear();
 #ifdef __ANDROID__
@@ -1958,6 +2036,7 @@ class Renderer {
 #if defined(__SWITCH__) && defined(GTAV_TEST_SCREENSHOTS)
     if(backend_ok_&&!no_backend&&diag_manual_pending_)backend_.RequestBindingTrace();
 #endif
+    gtav::video::worldImage=nullptr;
     plume::RenderTexture* front = backend_ok_ && !no_backend
                                       ? backend_.Execute(frame, record_list, &front_descriptor,
                                                          workers ? deferred_.get() : nullptr)
@@ -2007,7 +2086,11 @@ class Renderer {
       std::promise<bool> done;
       submitter_.Push([&] {
         std::lock_guard lock(present_mutex_);
-        done.set_value(swapchain_->acquireTexture(acquires_[slot].get(), &image));
+        const bool ok=swapchain_->acquireTexture(acquires_[slot].get(), &image);
+#ifdef __SWITCH__
+        if(!ok)generator_.missedFrame(static_cast<plume::Deko3DSwapChain*>(swapchain_.get()));
+#endif
+        done.set_value(ok);
       });
       acquired = done.get_future().get();
     } else {
@@ -2018,6 +2101,10 @@ class Renderer {
     if (!acquired) surface_lost_ = true;  // (VK_ERROR_SURFACE_LOST_KHR): SurfaceReady rebuilds it
 #endif
     if (!acquired) {
+#ifdef __SWITCH__
+      stalls_.skip(slot);costs_.skip(slot);
+      if(trial_.cancel())REXLOG_WARN("[diag:NX5] rejected reason=acquire");
+#endif
       ++diag_acquire_fail_;++diag_acquire_fail_total_;
       if(diag_acquire_fail_==1||diag_acquire_fail_%60==0)
         REXLOG_WARN("[diag:PERFORMANCE] event=acquire_failed frame={} failures_since_window={}",frame.index,diag_acquire_fail_);
@@ -2103,13 +2190,16 @@ class Renderer {
       }
 #endif
       backend_.Blit(list_, front_descriptor, kSwapchainFormat);
+#ifdef __SWITCH__
+      DiagramRows(slot,image,target,w,h);
+#endif
 #if defined(__ANDROID__) || (defined(__APPLE__) && TARGET_OS_IPHONE)
       list_->setViewports(plume::RenderViewport(0, 0, float(w), float(h)));
 #endif
     } else {
       list_->clearColor(0, plume::RenderColor(0.12f, 0.0f, 0.12f, 1.0f));
     }
-    // Frames presented over the last second, drawn in the top-left corner (--gtav_native_fps).
+    // Sample the HUD on every present, independently of the one-second diagnostic reports.
     auto now = std::chrono::steady_clock::now();
     // A long inactive gap is not a measured slow frame. Focus is sampled, not inferred as a crash.
     const bool diag_first=diag_last_present_.time_since_epoch().count()==0;
@@ -2125,7 +2215,7 @@ class Renderer {
       REXLOG_INFO("[diag:PERFORMANCE] event=discontinuity frame={} gap_s={:.3f} focus={} previous_focus={} cause=unclassified",
                   frame.index, diag_gap_s, focused, diag_focused_);
       diag_queued_pacing_.Reset(); diag_new_pacing_.Reset();
-      fps_since_=now; fps_frames_=0; fps_value_=fresh_fps_=complete_fps_=queued_fps_=0;
+      fps_since_=now; fps_frames_=0; hud_fps_.Reset();
       diag_fresh_=diag_complete_=0;
       diag_new_=diag_held_=diag_no_front_=diag_acquire_fail_=0;
       diag_draws_=diag_skipped_=diag_vs_=diag_ps_=diag_pending_=0;
@@ -2135,13 +2225,16 @@ class Renderer {
     fps_frames_++;
     const double pacing_ms = std::chrono::duration<double,std::milli>(now.time_since_epoch()).count();
     diag_queued_pacing_.Add(pacing_ms);
+    bool hud_fresh = false, hud_complete = false;
     if (backend_ok_ && !no_backend) {
       const auto st = backend_.LastStats();
       diag_held_ += front && st.held;
       diag_no_front_ += !front;
       diag_new_ += front && !st.held;
-      diag_fresh_ += front && !st.held && st.fresh;
-      diag_complete_ += front && !st.held && st.complete;
+      hud_fresh = front && !st.held && st.fresh;
+      hud_complete = front && !st.held && st.complete;
+      diag_fresh_ += hud_fresh;
+      diag_complete_ += hud_complete;
       if (front && !st.held) diag_new_pacing_.Add(pacing_ms);
       diag_draws_ += st.draws; diag_skipped_ += st.skipped;
       diag_vs_ += st.missing_vs; diag_ps_ += st.missing_ps; diag_pending_ += st.pending_shader;
@@ -2149,10 +2242,7 @@ class Renderer {
       diag_rewritten_ += st.rewritten;
     } else { ++diag_no_front_; }
     double fps_elapsed = std::chrono::duration<double>(now - fps_since_).count();
-    if (fps_elapsed >= 1.0) {
-      queued_fps_ = uint32_t(fps_frames_ / fps_elapsed + 0.5);
-      fresh_fps_ = uint32_t(diag_fresh_ / fps_elapsed + 0.5);
-      complete_fps_ = uint32_t(diag_complete_ / fps_elapsed + 0.5);
+    if (stage1::SummaryDue(stage1::active.load(std::memory_order_relaxed) && !StatsEnabled(), fps_elapsed, fps_frames_)) {
       REXLOG_INFO("[diag:PERFORMANCE] frame={} seconds={:.3f} present_queued={} new_front={} held={} no_front={} acquire_failed={} acquire_failed_total={} queued_fps={:.2f} new_front_fps={:.2f}",
                   frame.index, fps_elapsed, fps_frames_, diag_new_, diag_held_, diag_no_front_, diag_acquire_fail_,diag_acquire_fail_total_,
                   fps_frames_ / fps_elapsed, diag_new_ / fps_elapsed);
@@ -2208,15 +2298,16 @@ class Renderer {
     const auto reason=diag_trigger_.Update(dh,DiagFreq(),manual,focused&&diag_gap_s<=2.0&&backend_ok_&&!no_backend&&REXCVAR_GET(gtav_diag_auto));
     const uint64_t capture_id=reason!=DiagReason::None?BeginDiag(frame,dh,reason):0;
     const int fps_mode=REXCVAR_GET(gtav_native_fps_counter_mode);
-    fps_value_=fps_mode==1?fresh_fps_:fps_mode==2?complete_fps_:queued_fps_;
+    const uint32_t fps_value = hud_fps_.Update(now, hud_fresh, hud_complete, fps_mode);
+#if !defined(__SWITCH__)
     if (backend_ok_ && REXCVAR_GET(gtav_native_fps))
-      backend_.DrawCounter(list_, fps_value_, 8, 8, std::max(1u, h / 720), kSwapchainFormat);
-    if (backend_ok_ && REXCVAR_GET(gtav_native_touch_sweep) && AbSweepRunning() && !ab_name_.empty())
-      backend_.DrawCounter(list_, uint32_t(sweep_at_) + 1, 8, 8 + 40 * int32_t(std::max(1u, h / 720)),
-                           2 * std::max(1u, h / 720), kSwapchainFormat);
+      backend_.DrawCounter(list_, fps_value, 8, 8, std::max(1u, h / 720), kSwapchainFormat);
+#else
+    hud::drawnRows=0;
+#endif
     if (backend_ok_) {
-      double frame_ms = fps_value_ ? 1000.0 / fps_value_ : 0.0;
-      if (ImDrawData* menu_data = menu::Frame(w, h, fps_value_, frame_ms, PendingShaders()))
+      double frame_ms = fps_value ? 1000.0 / fps_value : 0.0;
+      if (ImDrawData* menu_data = menu::Frame(w, h, fps_value, frame_ms, PendingShaders()))
         backend_.DrawMenu(list_, menu_data, kSwapchainFormat);
     }
 #if defined(__SWITCH__) && defined(GTAV_TEST_SCREENSHOTS)
@@ -2233,13 +2324,43 @@ class Renderer {
     plume::RenderCommandSemaphore* wait = acquires_[slot].get();
     plume::RenderCommandSemaphore* signal = release_[image].get();
     plume::RenderCommandFence* fence = fences_[slot].get();
-    submitter_.Push([this, lists, wait, signal, fence, image] {
+    const bool world11=front&&hud_complete&&hud_fresh&&std::any_of(frame.commands.begin(),frame.commands.end(),
+       [](const auto& c){return c.draw_list==0x07;});
+    const auto* scene11=gtav::video::worldImage;
+#ifdef __SWITCH__
+    const unsigned fpsRows=hud::drawnRows;
+#else
+    constexpr unsigned fpsRows=0;
+#endif
+    submitter_.Push([this, lists, wait, signal, fence, image,world11,scene11,fpsRows] {
       plume::RenderCommandSemaphore* w = wait;
       plume::RenderCommandSemaphore* sg = signal;
       const plume::RenderCommandList* l = lists;
-      queue_cmd_->executeCommandLists(&l, 1, &w, 1, &sg, 1, fence);
+      // LSFG may still read the clean scene from the frame slot after the
+      // renderer list ends. Cover that read with the slot's existing fence.
+#ifdef __SWITCH__
+      const unsigned fgMode=unsigned(REXCVAR_GET(gtav_lsfg_mode));
+      const bool extend = g_deko3d && world11 && scene11 && fgMode &&
+          !gtav::video::paused.load() && gtav::video::available(fgMode);
+      auto* sceneFence=extend ? static_cast<plume::Deko3DCommandFence*>(fence) : nullptr;
+#else
+      constexpr bool extend = false;
+#endif
+      queue_cmd_->executeCommandLists(&l, 1, &w, 1, &sg, 1, extend ? nullptr : fence);
       std::lock_guard lock(present_mutex_);
+#ifdef __SWITCH__
+      const bool handled = g_deko3d && generator_.present(
+          static_cast<plume::Deko3DSwapChain*>(swapchain_.get()),image,world11,
+          extend ? static_cast<const DkImage*>(scene11) : nullptr,sceneFence,fpsRows);
+      // Only a skipped / failed chain needs a separate signal.
+      if(sceneFence && !sceneFence->pending)
+        queue_cmd_->executeCommandLists(nullptr,0,nullptr,0,nullptr,0,fence);
+      if(handled)return;
+#endif
       swapchain_->present(image, &sg, 1);
+#ifdef __SWITCH__
+      if(g_deko3d)generator_.didPresent(); // warm-up or single-image fallback
+#endif
     });
     auto submit_end = std::chrono::steady_clock::now();
     auto present_end = submit_end;
@@ -2249,6 +2370,59 @@ class Renderer {
     timing_.Add(ms(record_end - record_start), ms(wait_end - wait_start));
     last_record_ms_ = ms(record_end - record_start);
     last_record_cpu_ms_ = record_cpu_end - record_cpu_start;
+#ifdef __SWITCH__
+    cost4::Frame observation;
+    const bool paused5=gtav::video::paused.load();
+    observation.cut=!focused || diag_gap_s>2. || paused5 ||
+      shot || (backend_ok_ && backend_.Dumping());
+    if(world11 && focused && !paused5 && !shot && backend_ok_ && !no_backend && !backend_.Dumping()){
+      observation.index=frame.index; observation.tick=diag_tick;
+      observation.world=true;
+      observation.record=last_record_ms_;observation.cpu=last_record_cpu_ms_;
+      observation.slot=ms(wait_end-wait_start);
+      observation.acquire=ms(acquire_end-main_submit_end);
+      observation.width=w;observation.height=h;
+      observation.tv=gtav::video::dock.load();
+      observation.fg=gtav::video::activeFG.load();
+      RexDiagIoSnapshot(observation.io);
+      observation.slow=RexDiagIoSlowReads();
+    }
+    stall12::Sample sample{};
+    sample.f=observation;
+    sample.f.cut=!focused||paused5||shot||!backend_ok_||no_backend||backend_.Dumping();
+    sample.limit=REXCVAR_GET(gtav_fps_limit);
+    sample.dump=gtav::pgo::DumpSequence();
+    sample.output=gtav::video::presentedRate.load();
+    sample.pipes=dstat.pipelines_created;sample.draws=dstat.draws;sample.textures=dstat.textures;
+    sample.shader=dstat.shader_ms;sample.pipeline=dstat.pipeline_ms;sample.texture=dstat.texture_ms;
+    stalls_.put(slot,sample);
+    costs_.put(slot,observation);
+    if(trialEnabled_){
+      using cost5::Result;
+      auto memory=[]()->uint64_t {
+        u64 used=0;
+        return R_SUCCEEDED(svcGetInfo(&used,InfoType_UsedMemorySize,CUR_PROCESS_HANDLE,0))?used:0;
+      };
+      auto save=[this](std::shared_ptr<const cost5::Trial> t){
+        bool posted=false;
+        try {
+          auto path=LogPath(fmt::format("trial_{:016X}_{:016X}.csv",RexSwitchSessionId(),t->start));
+          posted=diag_detail_worker_.TryPost([t,path]{
+            bool saved=false;
+            try { saved=t->write(path); } catch(...) {}
+            REXLOG_INFO("[diag:NX5] saved={} frames={} file={}",saved,t->n-1,path);
+          });
+        }catch(...){}
+        if(!posted)REXLOG_WARN("[diag:NX5] rejected reason=writer_unavailable");
+      };
+      auto result=focused && paused5 ? trial_.pause() :
+        trial_.observe(observation,DiagFreq(),REXCVAR_GET(gtav_fps_limit),
+                        unsigned(REXCVAR_GET(gtav_lsfg_mode)),memory,save);
+      if(result==Result::aborted||result==Result::noMemory)
+        REXLOG_WARN("[diag:NX5] rejected frame={} reason={}",frame.index,
+                    result==Result::noMemory?"allocation":"interrupted_or_invalid");
+    }
+#endif
     ab_slot_phase_[slot] = ab_phase_;
     // Hitch log: a present more than 25 ms after the previous one (50 ms on phones, where 30 fps
     // frames are 33 ms: every frame was a "hitch" and the log grew by megabytes a minute), with what
@@ -2278,11 +2452,17 @@ class Renderer {
       // Plume's waitForCommandFence also resets the fence: wait exactly once per submit.
       // deko3d: a fence the submit thread has not signalled yet is not waited for.
       if (g_deko3d) submitter_.Drain();
+#ifdef __SWITCH__
+      stalls_.clear();costs_.clear(); // dump bypasses Retire
+#endif
       queue_cmd_->waitForCommandFence(fences_[slot].get());
       in_flight_[slot] = false;
       if (backend_ok_) {
         backend_.WriteDump();
         backend_.FrameComplete(slot);
+#ifdef __SWITCH__
+      diagram_.finish(slot);
+#endif
       }
       if (shot) WriteShot(frame.index, ab_slot_phase_[slot]);
 #if defined(__SWITCH__) && defined(GTAV_TEST_SCREENSHOTS)
@@ -2299,24 +2479,16 @@ class Renderer {
     return dir && *dir ? dir : LogPath("shots");
   }
 
-  bool ProbeTouched() {
-#ifdef __SWITCH__
-    if (!probe_touch_ready_) {
-      hidInitializeTouchScreen();
-      probe_touch_ready_ = true;
-    }
-    HidTouchScreenState state = {};
-    if (hidGetTouchScreenStates(&state, 1) && state.count > 0) probe_touched_ = true;
-#endif
-    if (REXCVAR_GET(gtav_native_probe_now)) probe_touched_ = true;
-    return probe_touched_;
+  bool ProbeStarted() {
+    if (REXCVAR_GET(gtav_native_probe_now)) probe_started_ = true;
+    return probe_started_;
   }
 
   bool WantShot(uint64_t index) {
     probe_shot_ = false;
     const bool front = REXCVAR_GET(gtav_native_probe_front);
     if (const int32_t probe = REXCVAR_GET(gtav_native_probe_frame);
-        probe > 0 && index >= uint64_t(probe) && (front ? ProbeTouched() : index % 4 == 0) && probe_count_ < 160) {
+        probe > 0 && index >= uint64_t(probe) && (front ? ProbeStarted() : index % 4 == 0) && probe_count_ < 160) {
       std::error_code ec;
       std::filesystem::create_directories(ShotDir(), ec);
       probe_shot_ = true;
@@ -2644,20 +2816,7 @@ class Renderer {
     }
     return sweep_[sweep_at_];
   }
-  void TouchSweep() {
-#ifdef __SWITCH__
-    if (!REXCVAR_GET(gtav_native_touch_sweep)) return;
-    GateAbSweep();
-    if (!probe_touch_ready_) {
-      hidInitializeTouchScreen();
-      probe_touch_ready_ = true;
-    }
-    HidTouchScreenState state = {};
-    if (!AbSweepRunning() && hidGetTouchScreenStates(&state, 1) && state.count > 0) StartAbSweep(1);
-#endif
-  }
   void AbStep(uint64_t presented) {
-    TouchSweep();
     std::string spec = REXCVAR_GET(gtav_native_ab);
     ab_from_sweep_ = spec.empty();
     if (ab_from_sweep_) spec = SweepSpec();
@@ -2774,7 +2933,8 @@ class Renderer {
   } swap_wait_stats_;  // command processor thread only
   std::atomic<uint64_t> dropped_{0};
   std::chrono::steady_clock::time_point fps_since_ = std::chrono::steady_clock::now();
-  uint32_t fps_frames_ = 0, fps_value_ = 0, queued_fps_=0, fresh_fps_=0, complete_fps_=0;
+  uint32_t fps_frames_ = 0;
+  HudFpsWindow hud_fps_;
   uint64_t diag_fresh_=0, diag_complete_=0;
   uint64_t diag_new_=0, diag_held_=0, diag_no_front_=0, diag_acquire_fail_=0,diag_acquire_fail_total_=0;
   FramePacing diag_queued_pacing_, diag_new_pacing_;
@@ -2803,7 +2963,7 @@ class Renderer {
   uint64_t diag_draws_=0, diag_skipped_=0, diag_vs_=0, diag_ps_=0, diag_pending_=0;
   uint64_t diag_pipelines_=0, diag_textures_=0, diag_rewritten_=0;
   uint32_t probe_count_ = 0;
-  bool probe_touch_ready_ = false, probe_touched_ = false;
+  bool probe_started_ = false;
   bool probe_shot_ = false;
   bool vsync_ = true;  // the swap chain's current setting (the menu changes the cvar)
   struct Timing {  // render thread, per 300 presented frames
@@ -2837,6 +2997,9 @@ class Renderer {
 #endif
   std::unique_ptr<plume::RenderInterface> interface_;
   std::unique_ptr<plume::RenderDevice> device_;
+#ifdef __SWITCH__
+  renut::gpu::lsfg_present::Presenter generator_;
+#endif
   std::unique_ptr<plume::RenderCommandQueue> queue_cmd_;
   std::unique_ptr<plume::RenderSwapChain> swapchain_;
   // Two list pairs per slot, used in turn: when a slot's fence has passed, the pair its frame used
@@ -2882,6 +3045,15 @@ class Renderer {
   std::unique_ptr<plume::RenderCommandFence> fences_[Backend::kFramesInFlight];
   std::unique_ptr<plume::RenderQueryPool> gpu_times_[Backend::kFramesInFlight];  // main list start / end
   bool gpu_timed_[Backend::kFramesInFlight] = {};
+#ifdef __SWITCH__
+  stall12::Recorder<Backend::kFramesInFlight> stalls_;
+  cost4::Window<Backend::kFramesInFlight> costs_;
+  bool trialEnabled_=false;
+  cost5::Capture trial_;
+#ifndef GTAV_TEST_SCREENSHOTS
+  DiagShotWorker diag_detail_worker_;
+#endif
+#endif
   uint64_t last_gpu_end_ = 0;
   std::unique_ptr<plume::RenderCommandSemaphore> acquires_[Backend::kFramesInFlight];
   bool in_flight_[Backend::kFramesInFlight] = {};
@@ -2891,10 +3063,14 @@ class Renderer {
   std::vector<std::unique_ptr<plume::RenderFramebuffer>> framebuffers_;
 
   Backend backend_;
+#ifdef __SWITCH__
+#include "diagram_rows.inl"
+#endif
 #ifdef PLUME_DEKO3D
   plume::Deko3DOptions deko_options_;
+  int core3_features_=0;
   void ApplyDeko3DOptions(bool first) {
-    const bool merge = REXCVAR_GET(gtav_deko3d_merge_barriers), lean = REXCVAR_GET(gtav_deko3d_lean_barriers),
+    const bool merge = (core3_features_&1)||REXCVAR_GET(gtav_deko3d_merge_barriers), lean = REXCVAR_GET(gtav_deko3d_lean_barriers),
                skip = REXCVAR_GET(gtav_deko3d_lean_barrier_skip), data = REXCVAR_GET(gtav_deko3d_data_only_invalidate),
                kept = REXCVAR_GET(gtav_deko3d_same_targets_kept),
                safe_color = REXCVAR_GET(gtav_deko3d_safe_color_rebind),

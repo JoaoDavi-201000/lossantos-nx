@@ -18,5 +18,7 @@ BootGesture DetectBootGesture();
 bool ShowScreen(const std::vector<Option>& options,Choice& choice,std::string notice,
                 const std::function<bool(Choice)>& save_default);
 bool SelectAndApply();
+// Reuse the active startup choice after the old title has fully stopped.
+bool ReapplyCurrentProfileForReload();
 void LogSelection();
 }

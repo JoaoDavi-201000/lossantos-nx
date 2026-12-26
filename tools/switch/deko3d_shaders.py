@@ -214,13 +214,13 @@ def main():
         for name, error in pool.map(game_shader, names):
             if error:
                 errors[re.sub(r'[0-9A-Fa-f]{6,}|\d+', 'N', error)[:120]] += 1
-    for item in BUILTINS:
+    for item in ([] if os.environ.get('LSNX_GAME_ONLY') else BUILTINS):
         if not item[0].startswith(ONLY):
             continue
         name, error = builtin_shader(item)
         if error:
             errors[name + ': ' + error[:100]] += 1
-    for item in SDK_SHADERS:
+    for item in ([] if os.environ.get('LSNX_GAME_ONLY') else SDK_SHADERS):
         if not item[0].startswith(ONLY):
             continue
         name, error = sdk_shader(item)
@@ -231,6 +231,8 @@ def main():
     print(f'{len(names)} shaders, {made} packed')
     for k, v in (errors + fails).most_common(10):
         print(f'  {v} {k}')
+    if os.environ.get('LSNX_GAME_ONLY') and (not names or errors or fails):
+        raise SystemExit('Incomplete game shader collection. Review the shader logs before packaging.')
 
 
 if __name__ == '__main__':

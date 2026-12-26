@@ -7,6 +7,7 @@
 // the only limit: with the emulated GPU's vblank at 60 Hz (--vsync=true) other waits still
 // tie it to the display, so uncapped play also wants --vsync=false.
 
+#include "graphics11.h"
 #include "linux_threads.h"
 #include "frame_limit_policy.h"
 #include <rex/logging.h>
@@ -130,9 +131,15 @@ void NudgeTimestep(uint8_t* base) {
 
 }  // namespace
 
+#ifdef __SWITCH__
+extern "C" void gtav_pause_tick(PPCContext&,uint8_t*);
+#endif
 REX_EXTERN(__imp__sub_827B5878);
 REX_HOOK_RAW(sub_827B5878) {
   gtav::linux_threads::Note(gtav::linux_threads::kMain);
+#ifdef __SWITCH__
+  gtav_pause_tick(ctx,base);
+#endif
   ApplyPowerThrottling();
   int32_t limit = REXCVAR_GET(gtav_fps_limit);
   if (REXCVAR_GET(gtav_vehicle_30fps)) {
@@ -148,6 +155,7 @@ REX_HOOK_RAW(sub_827B5878) {
       default: break;
     }
   }
+  limit=gtav::video::realLimit(limit);
   static thread_local gtav::StrictFramePacer strict_pacer;
   static thread_local int reported_limit=-1;
   static thread_local int reported_mode=-1;

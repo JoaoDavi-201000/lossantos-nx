@@ -50,7 +50,7 @@ const char* RexSwitchLogDir(void) {
 
 const char* RexSwitchNroPath(void) {
     if (__system_argc < 1 || !__system_argv || !__system_argv[0] || !__system_argv[0][0]) {
-        return "sdmc:/switch/GTA-V-Port/GTA-V-Port.nro";
+        return LOSSANTOS_NX_NRO;
     }
     return __system_argv[0];
 }
@@ -102,7 +102,7 @@ static void RexSwitchCrashHooksInit(void) {
     RexSwitchInitLogDir();
     char path[FS_MAX_PATH];
     g_session_id = armGetSystemTick();
-    if (strstr(g_rex_log_dir, "/GTA-V-Port/logs/rex/") || strstr(g_rex_log_dir, "/GTA V-Port/logs/rex/")) {
+    if (strstr(g_rex_log_dir, LOSSANTOS_NX_LOG_SUFFIX)) {
         const char* categories[] = {REX_SESSION_CATEGORY_NAMES};
         for (unsigned i = 0; i <= sizeof(categories)/sizeof(categories[0]); ++i) {
             if(i==0)snprintf(path,sizeof(path),"%.*sgtav.log",(int)strlen(g_rex_log_dir)-4,g_rex_log_dir);

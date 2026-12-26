@@ -1,3 +1,4 @@
+#include "graphics_lock.h"
 #include "render_cuts.h"
 
 #include <rex/cvar.h>
@@ -28,14 +29,9 @@
 #include "native/shaders.h"
 #include "native/xenos_regs.h"
 
-REXCVAR_DEFINE_INT32(gtav_reflection_every, 1, "GTAV",
-                     "Render the paraboloid reflection map (cars, glass, wet surfaces) every Nth frame (1 = game)");
-REXCVAR_DEFINE_INT32(gtav_sun_shadow_every, 1, "GTAV",
-                     "Render the sun's cascaded shadow map (the shadow draw list with the 640x640 cascades) every "
-                     "Nth frame; the frames between keep the previous map and its matrices (1 = game; live)");
-REXCVAR_DEFINE_INT32(gtav_light_shadow_every, 1, "GTAV",
-                     "Render a local light's shadow map at most every Nth frame, the lights in turn (1 = game, "
-                     "0 = never)");
+GTAV_FIXED_OPTION(gtav_reflection_every, int32_t, Int32, 1, "1");
+GTAV_FIXED_OPTION(gtav_sun_shadow_every, int32_t, Int32, 1, "1");
+GTAV_FIXED_OPTION(gtav_light_shadow_every, int32_t, Int32, 1, "1");
 REXCVAR_DEFINE_BOOL(gtav_light_shadow_draws, true, "GTAV",
                     "Draw objects into the local light shadow maps (off: the maps are still cleared, lights unshadowed)");
 REXCVAR_DEFINE_BOOL(gtav_reflection_draws, true, "GTAV",
@@ -168,11 +164,11 @@ bool SkipDrawList(uint32_t type) {
   }
   const uint32_t instance = g_dl_instances[type]++;
   if (type == kDlParaboloidReflection) {
-    const int32_t every = REXCVAR_GET(gtav_reflection_every);
+    const int32_t every = gtav_reflection_every;
     if (every > 1 && Cut() && g_dl_frame % uint32_t(every)) return true;
   }
   if (type == kDlShadows && instance == g_cascade_instance) {
-    const int32_t every = REXCVAR_GET(gtav_sun_shadow_every);
+    const int32_t every = gtav_sun_shadow_every;
     if (every > 1 && Cut() && g_dl_frame % uint32_t(every)) return true;
   }
   for (const auto& r : g_skip_rules)
@@ -315,7 +311,7 @@ REX_HOOK_RAW(sub_835F7E68) {
 }
 
 REX_HOOK_RAW(sub_82740D58) {
-  const int32_t every = REXCVAR_GET(gtav_light_shadow_every);
+  const int32_t every = gtav_light_shadow_every;
   if (every != 1 && gtav::Cut()) {
     const uint32_t light = gtav::Be32(base + ctx.r3.u32 + gtav::kParaboloidShadowIndex);
     if (every <= 0 || (gtav::native::GuestFrame() + light) % uint32_t(every)) return;

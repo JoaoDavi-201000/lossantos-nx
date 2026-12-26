@@ -3,6 +3,9 @@
 // Customize your app by overriding virtual hooks from rex::ReXApp.
 
 #pragma once
+#ifdef LSNX_PGO_GENERATE
+#include "opt12/profile_capture.h"
+#endif
 
 #include <rex/filesystem.h>
 #include <rex/input/input_system.h>
@@ -14,7 +17,9 @@
 #include "native/controls.h"
 #include "pc_controls.h"
 #include "bug_report.h"
+#if !defined(__SWITCH__)
 #include "native/touch_controls.h"
+#endif
 #include <rex/system/kernel_state.h>
 #include <rex/ui/presenter.h>
 #include <rex/runtime.h>
@@ -23,6 +28,9 @@
 #if defined(__SWITCH__)
 #include "switch_compat.h"
 #include "startup_profile.h"
+#include "pause_switch_mount.h"
+#include "buttons/switch_buttons.h"
+#include "pause_menu_models.h"
 #include "switch_user_storage.h"
 #endif
 #if defined(__APPLE__)
@@ -53,13 +61,15 @@ class GtavApp : public rex::ReXApp {
 
   // Override virtual hooks for customization:
   void OnPostInitLogging() override {
+#ifdef LSNX_PGO_GENERATE
+    gtav::pgo::Start();
+#endif
     REXLOG_INFO("[diag:BOOT] " GTA_V_PORT_LOG_ID " | JJ (João) | base c880e6c | TU27");
 #if defined(__SWITCH__)
     gtav::startup::LogSelection();
     gtav::startup::LogSessionUser();
 #endif
   }
-  // Adds the on-screen gamepad (gtav_touch_controls) next to the SDK's pad and keyboard drivers.
   void OnPreSetup(rex::RuntimeConfig& config) override {
     // gtav_settings.ini (Esc menu) before the runtime starts: the language (read by the game at
     // boot) and the stereo mix (audio device opened at setup) apply from it. The renderer loads
@@ -68,9 +78,11 @@ class GtavApp : public rex::ReXApp {
     gtav::native::controls::Load();  // key bindings, mouse options, controller remap (controls.ini)
     config.input_factory = [](bool tool_mode) -> std::unique_ptr<rex::system::IInputSystem> {
       auto input = rex::input::CreateDefaultInputSystem(tool_mode);
+#if !defined(__SWITCH__)
       if (!tool_mode) {
         if (auto touch = gtav::native::touch::CreateDriver()) input->AddDriver(std::move(touch));
       }
+#endif
       return input;
     };
   }
@@ -78,6 +90,14 @@ class GtavApp : public rex::ReXApp {
   // GTAV_DUMP_IMAGE=<path>: write the loaded (title-update patched) guest image and exit.
   // Used to rescan the patched code for entry points the analyzer misses.
   void OnPostLoadXexImage() override {
+#if defined(__SWITCH__)
+    gtav::menu::InstallSwitchButtons();
+    // Opt in only when the completed native menu XML was staged before launch.
+    const bool use_native_menu = runtime() && gtav::pause::RedirectVerifiedPauseMenu(*runtime());
+    gtav::pause::SetNativePauseLabelsEnabled(use_native_menu);
+    if (use_native_menu)
+      REXLOG_INFO("[pause] native TU27 menu path switched to the loose XML");
+#endif
     const char* path = std::getenv("GTAV_DUMP_IMAGE");
     if (!path) return;
     auto* image = REX_KERNEL_MEMORY()->TranslateVirtual(0x82000000);
@@ -136,7 +156,16 @@ class GtavApp : public rex::ReXApp {
       }
     }).detach();
   }
-  void OnShutdown() override { shutting_down_ = true; }
+#ifdef LSNX_PGO_GENERATE
+  void OnWindowFocusChanged(bool focused) override {
+    if(!focused)gtav::pgo::DumpNow();
+  }
+#endif
+  void OnShutdown() override { shutting_down_ = true;
+#ifdef LSNX_PGO_GENERATE
+    gtav::pgo::Stop();
+#endif
+  }
 #if defined(__APPLE__) && TARGET_OS_IPHONE
   // iPhone release: the game data is installed on the phone by the setup screen (ios_setup.h) into
   // Documents/data, the Mac install's layout. A dev build passes its own roots in args.txt.

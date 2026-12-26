@@ -1,0 +1,14 @@
+#version 460
+// Preserve still UI where the original display differs from the pre-HUD image.
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba8,binding=0) uniform readonly image2D clean;
+layout(rgba8,binding=1) uniform readonly image2D realFrame;
+layout(rgba8,binding=2) uniform image2D generated;
+void main(){
+ ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+ if(any(greaterThanEqual(p,imageSize(generated))))return;
+ vec4 original=imageLoad(realFrame,p);
+ vec3 d=abs(original.rgb-imageLoad(clean,p).rgb);
+ float a=smoothstep(.020,.075,max(max(d.r,d.g),d.b));
+ if(a>0.)imageStore(generated,p,mix(imageLoad(generated,p),original,a));
+}

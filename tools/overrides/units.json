@@ -1,0 +1,6760 @@
+{
+ "gtav_recomp.0.cpp": {
+  "input": "85334161479bf38546d419d07a1d8f244acfa34b7aca38a26e2325a7379d110e",
+  "output": "85334161479bf38546d419d07a1d8f244acfa34b7aca38a26e2325a7379d110e"
+ },
+ "gtav_recomp.1.cpp": {
+  "input": "39f36edb6a5801a472f888519a54384a1484cc6833912fef180600c47b834d07",
+  "output": "39f36edb6a5801a472f888519a54384a1484cc6833912fef180600c47b834d07"
+ },
+ "gtav_recomp.2.cpp": {
+  "input": "0750c78dc19e7b1b1005e0420919cc5e01970bb1545bc6458599b6bb3d763905",
+  "output": "0750c78dc19e7b1b1005e0420919cc5e01970bb1545bc6458599b6bb3d763905"
+ },
+ "gtav_recomp.3.cpp": {
+  "input": "109edbabd1028ca02544fc5fe30534698ead8000a6c4d03917de5ca2e696029e",
+  "output": "109edbabd1028ca02544fc5fe30534698ead8000a6c4d03917de5ca2e696029e"
+ },
+ "gtav_recomp.4.cpp": {
+  "input": "6a5b5467d2feda17a902d7f70f2eb191b1c868b3b1e37756b6d70758571fe057",
+  "output": "6a5b5467d2feda17a902d7f70f2eb191b1c868b3b1e37756b6d70758571fe057"
+ },
+ "gtav_recomp.5.cpp": {
+  "input": "9ba6f3ac39e33f22eacc9b1f89657185ddcb9831d1ec041f9f16f1631173a46d",
+  "output": "9ba6f3ac39e33f22eacc9b1f89657185ddcb9831d1ec041f9f16f1631173a46d"
+ },
+ "gtav_recomp.6.cpp": {
+  "input": "266a8d7f0e6edea6e7854573a6464f7f13e52c3cc2e7735c4fe9d51c7ff0afbe",
+  "output": "ca6f5a48c334ece6a252c802c668f9dcda3129cb0669beec709e0a687f9044fe",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "lod_interface",
+      4
+     ]
+    ]
+   ],
+   [
+    10404,
+    0,
+    [
+     "    const uint32_t before_flags = REX_LOAD_D_U32(uint32_t(p_r3),84);\n"
+    ]
+   ],
+   [
+    10570,
+    0,
+    [
+     "    LodRecordState(base+r31.u32,before_flags);\n"
+    ]
+   ],
+   [
+    30258,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    30340,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r10.u32 -= std::min<uint32_t>(r10.u32,gtav::audio2::window-15); }\n"
+    ]
+   ],
+   [
+    32010,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_832C54F8(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r6, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    32013,
+    1,
+    [
+     [
+      32013,
+      16,
+      "core2_orig",
+      80
+     ]
+    ]
+   ],
+   [
+    32017,
+    1,
+    [
+     [
+      32017,
+      22,
+      "core2_orig",
+      130
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.7.cpp": {
+  "input": "7cf3a9e417bab9407522b28a8ac0ceb32ae607a266a084b7036278fd0e42a213",
+  "output": "7cf3a9e417bab9407522b28a8ac0ceb32ae607a266a084b7036278fd0e42a213"
+ },
+ "gtav_recomp.8.cpp": {
+  "input": "4439735ebb0aec367216778e08d85719eea4a2e1e306ee5db4ce31540b040b9d",
+  "output": "4439735ebb0aec367216778e08d85719eea4a2e1e306ee5db4ce31540b040b9d"
+ },
+ "gtav_recomp.9.cpp": {
+  "input": "bc22bbe135c1bee1222dbabaf2bb771c489e09adc234927c2f7ad2c96705a790",
+  "output": "30efd59813c1ea29db4bb49f3802e43cb4d5310d9c143eca16a06063e453464f",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_8352D180)\n",
+     "#define CORE3_sub_8352D180 __fast_sub_8352D180\n",
+     "#else\n",
+     "#define CORE3_sub_8352D180 core3::leaf_8352D180\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    8297,
+    1,
+    [
+     [
+      8297,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8329,
+    1,
+    [
+     [
+      8329,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8363,
+    1,
+    [
+     [
+      8363,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8397,
+    1,
+    [
+     [
+      8397,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8431,
+    1,
+    [
+     [
+      8431,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8465,
+    1,
+    [
+     [
+      8465,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8499,
+    1,
+    [
+     [
+      8499,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8533,
+    1,
+    [
+     [
+      8533,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8567,
+    1,
+    [
+     [
+      8567,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8601,
+    1,
+    [
+     [
+      8601,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8635,
+    1,
+    [
+     [
+      8635,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    8669,
+    1,
+    [
+     [
+      8669,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.10.cpp": {
+  "input": "c9e5fed80769acea7628fe8d2044ae1e990f0e2861d989269d93e147ea63d7ce",
+  "output": "c9e5fed80769acea7628fe8d2044ae1e990f0e2861d989269d93e147ea63d7ce"
+ },
+ "gtav_recomp.11.cpp": {
+  "input": "f1fbf90da012203b99cb9bfd8c8e563d47ae3b313bfad66627a15f4edf08c0bd",
+  "output": "9c69170fbdf82767e9bc753ca80147141eca226b2e52107716fc47efa405f362",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82F35DE8)\n",
+     "#define CORE3_sub_82F35DE8 __fast_sub_82F35DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82F35DE8 core3::leaf_82F35DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    30128,
+    1,
+    [
+     [
+      30128,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.12.cpp": {
+  "input": "d627edcf84071fef28907b06cd1894299237a3f479674cb5ac16f6222fb31dcb",
+  "output": "91ebf21c450042fced02fb3dd3b22cb413e4a83157b47a20e502b38edba780da",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    9101,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9234,
+    1,
+    [
+     [
+      9234,
+      11,
+      "sea ? sea+4928 : (r11.s64 + 22792)",
+      2
+     ]
+    ]
+   ],
+   [
+    9236,
+    1,
+    [
+     [
+      9236,
+      11,
+      "sea ? sea : (r10.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    9350,
+    1,
+    [
+     [
+      9350,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.13.cpp": {
+  "input": "82077344cedc5e8270e4e11b26e73b6d21d7d97dbe29935427676ab5559d983e",
+  "output": "82077344cedc5e8270e4e11b26e73b6d21d7d97dbe29935427676ab5559d983e"
+ },
+ "gtav_recomp.14.cpp": {
+  "input": "3460b39c28e834d19170617c0a6bffb5e8e05bc0b463132d58af4be1297d40d8",
+  "output": "3460b39c28e834d19170617c0a6bffb5e8e05bc0b463132d58af4be1297d40d8"
+ },
+ "gtav_recomp.15.cpp": {
+  "input": "6d728ebbe10a2fe2f29936cb8701fc11de20493ca9263c9e5320e350ae35898e",
+  "output": "bf86a501887c34da667c9a20658b868981162b19f971a4fce008e3bebf81eeab",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_8352D180)\n",
+     "#define CORE3_sub_8352D180 __fast_sub_8352D180\n",
+     "#else\n",
+     "#define CORE3_sub_8352D180 core3::leaf_8352D180\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    23902,
+    1,
+    [
+     [
+      23902,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    23918,
+    1,
+    [
+     [
+      23918,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24053,
+    1,
+    [
+     [
+      24053,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24095,
+    1,
+    [
+     [
+      24095,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24134,
+    1,
+    [
+     [
+      24134,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24160,
+    1,
+    [
+     [
+      24160,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24196,
+    1,
+    [
+     [
+      24196,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24233,
+    1,
+    [
+     [
+      24233,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24268,
+    1,
+    [
+     [
+      24268,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24304,
+    1,
+    [
+     [
+      24304,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24341,
+    1,
+    [
+     [
+      24341,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24376,
+    1,
+    [
+     [
+      24376,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24412,
+    1,
+    [
+     [
+      24412,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24449,
+    1,
+    [
+     [
+      24449,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24484,
+    1,
+    [
+     [
+      24484,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24520,
+    1,
+    [
+     [
+      24520,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    24557,
+    1,
+    [
+     [
+      24557,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.16.cpp": {
+  "input": "2c473fd26c73ff14cfb5ec855149e44f6971654fa49472d7654c9cfe695125a6",
+  "output": "2c473fd26c73ff14cfb5ec855149e44f6971654fa49472d7654c9cfe695125a6"
+ },
+ "gtav_recomp.17.cpp": {
+  "input": "ec8a317d26d4700d55c527fa0fd7c3a17a0381fc47ff9147937705c46c62318b",
+  "output": "ec8a317d26d4700d55c527fa0fd7c3a17a0381fc47ff9147937705c46c62318b"
+ },
+ "gtav_recomp.18.cpp": {
+  "input": "188718009df50a9a0add19afc99826911dd23117e7f5698deca463c111332fb0",
+  "output": "188718009df50a9a0add19afc99826911dd23117e7f5698deca463c111332fb0"
+ },
+ "gtav_recomp.19.cpp": {
+  "input": "d6976242e89cc34a920584ee5eb8c805ad41f70f463dc18da05726df5dfe68ce",
+  "output": "d6976242e89cc34a920584ee5eb8c805ad41f70f463dc18da05726df5dfe68ce"
+ },
+ "gtav_recomp.20.cpp": {
+  "input": "aaabdf26ef6a5bdd4ecda5eb6c60ae2c8c834c33b6e63600710f2ee31931c86c",
+  "output": "ec87062379e6adf70335d5b6faf756cf2b2438076af58fb5a5c5acefbbad4598",
+  "edits": [
+   [
+    27113,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    27216,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r11.u32 = gtav::audio2::Align(r11.u32,r10.u32); }\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.21.cpp": {
+  "input": "54879879dfef4ff6a0fb91e5fd826b5ef02f7c70feae21a8147bf8fbb4bb78b6",
+  "output": "d64ab98ba92bef38213dd935e6a807294708d3b1a1a3684352bb585156bd2e4d",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_837750C0(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.142.cpp",
+      "start": 40001,
+      "count": 73
+     },
+     43856,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_837750C0)\n",
+     "#define CORE3_sub_837750C0 __fast_sub_837750C0\n",
+     "#else\n",
+     "#define CORE3_sub_837750C0 core3::leaf_837750C0\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    31440,
+    1,
+    [
+     [
+      31440,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.22.cpp": {
+  "input": "60e0e4760adf70d620052cce43aaae1a5414db6ef69006d6b1f283e210473635",
+  "output": "60e0e4760adf70d620052cce43aaae1a5414db6ef69006d6b1f283e210473635"
+ },
+ "gtav_recomp.23.cpp": {
+  "input": "dfe0da05820b07ec1256b3b01b3e4050417ba1f71e7c3aae1aa71da0aca71d65",
+  "output": "dfe0da05820b07ec1256b3b01b3e4050417ba1f71e7c3aae1aa71da0aca71d65"
+ },
+ "gtav_recomp.24.cpp": {
+  "input": "a9df959c3e54035316cc619ca0c35a81906f7863cf8bc0894d9cf186fa222eaf",
+  "output": "a9df959c3e54035316cc619ca0c35a81906f7863cf8bc0894d9cf186fa222eaf"
+ },
+ "gtav_recomp.25.cpp": {
+  "input": "f3bf83b67df417a8e2e903156306f1571a702eeb86d220851aa5d1a5ddec96d8",
+  "output": "f3bf83b67df417a8e2e903156306f1571a702eeb86d220851aa5d1a5ddec96d8"
+ },
+ "gtav_recomp.26.cpp": {
+  "input": "47205c7ad8fbbd1792afcbc64f8e6295e65444d495969447bfc9f124d5416f92",
+  "output": "47205c7ad8fbbd1792afcbc64f8e6295e65444d495969447bfc9f124d5416f92"
+ },
+ "gtav_recomp.27.cpp": {
+  "input": "612f4d63495eb724344a9d10dcbbdeaae681a46f8cab27c4fe5914ac7c1ae167",
+  "output": "612f4d63495eb724344a9d10dcbbdeaae681a46f8cab27c4fe5914ac7c1ae167"
+ },
+ "gtav_recomp.28.cpp": {
+  "input": "d1c2177ba34683e5454497aaacfa199b68d2f808e70c76172fb4b1f495f66ba5",
+  "output": "d1c2177ba34683e5454497aaacfa199b68d2f808e70c76172fb4b1f495f66ba5"
+ },
+ "gtav_recomp.29.cpp": {
+  "input": "3a23e6effcc4c9a39490b855efbef0595e8d2fc28731cc7b1ed04c0c4a8aa82e",
+  "output": "3a23e6effcc4c9a39490b855efbef0595e8d2fc28731cc7b1ed04c0c4a8aa82e"
+ },
+ "gtav_recomp.30.cpp": {
+  "input": "1bf6da0992a5eb0964c22cc3378c81afc781d27ed8bcf988fc8e412b8d55f679",
+  "output": "1bf6da0992a5eb0964c22cc3378c81afc781d27ed8bcf988fc8e412b8d55f679"
+ },
+ "gtav_recomp.31.cpp": {
+  "input": "6d11235aa4858ec3e1e885a15dc0c846c61c3c32bfb35b11cac47ad7aef316ec",
+  "output": "6d11235aa4858ec3e1e885a15dc0c846c61c3c32bfb35b11cac47ad7aef316ec"
+ },
+ "gtav_recomp.32.cpp": {
+  "input": "7e8b5f4c9b64d197c47b57a5f8b473c1843b975f50e75f600ec5a0ed29ca8893",
+  "output": "ad2a7e1b84656289c7d0ea23053c52fb96d13ca39a52070bd88eb56ee1fd72f7",
+  "edits": [
+   [
+    2,
+    3,
+    []
+   ],
+   [
+    1340,
+    3,
+    []
+   ],
+   [
+    1353,
+    3,
+    []
+   ]
+  ]
+ },
+ "gtav_recomp.33.cpp": {
+  "input": "0964af61dfadbb9575f7f900a1bbd76cec493f52152ad4c509c766d0582453f4",
+  "output": "0964af61dfadbb9575f7f900a1bbd76cec493f52152ad4c509c766d0582453f4"
+ },
+ "gtav_recomp.34.cpp": {
+  "input": "21574a5ce9a820069304027d2cb3473a2db8e7d8bb8d524b18c7ccdbd62a58a3",
+  "output": "21574a5ce9a820069304027d2cb3473a2db8e7d8bb8d524b18c7ccdbd62a58a3"
+ },
+ "gtav_recomp.35.cpp": {
+  "input": "e9f918da336b60abde7a707d422dbd76c7f7c6bf0efa61d6e03fe08c0953787c",
+  "output": "93558f119a3150d856a7d5339bc57ed2764fd05eb418914328d241bb061ec810",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_82223720(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.305.cpp",
+      "start": 28,
+      "count": 105
+     },
+     43589,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_82223720)\n",
+     "#define CORE3_sub_82223720 __fast_sub_82223720\n",
+     "#else\n",
+     "#define CORE3_sub_82223720 core3::leaf_82223720\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    18385,
+    1,
+    [
+     [
+      18385,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.36.cpp": {
+  "input": "5a7bf59d6ed537dfaf12931dc5bdb804601a550391b92eba24e3bf540878ce16",
+  "output": "554852ec0922da0989596d9f8bbfa0db4d9519643c34bcd574ca2511e2f23fba",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    6650,
+    1,
+    [
+     [
+      6650,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    7324,
+    1,
+    [
+     [
+      7324,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.37.cpp": {
+  "input": "b89a6e795bc2de2f487d72bbd036b6b02c11c52c4d4b748020a163c75fd67678",
+  "output": "6dc042e24af2cc77e4d40ecf93d1dbda9d666909e7b04722ade2d8122c703984",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_83547030)\n",
+     "#define CORE3_sub_83547030 __fast_sub_83547030\n",
+     "#else\n",
+     "#define CORE3_sub_83547030 core3::leaf_83547030\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    10143,
+    1,
+    [
+     [
+      10143,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10353,
+    1,
+    [
+     [
+      10353,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10383,
+    1,
+    [
+     [
+      10383,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10425,
+    1,
+    [
+     [
+      10425,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10510,
+    1,
+    [
+     [
+      10510,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10821,
+    1,
+    [
+     [
+      10821,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10855,
+    1,
+    [
+     [
+      10855,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10897,
+    1,
+    [
+     [
+      10897,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10920,
+    1,
+    [
+     [
+      10920,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.38.cpp": {
+  "input": "7655a47c9ef34d52cb213bd77c12f26b0324b7c7d540bb8a62904fe9f7c85443",
+  "output": "c37b93bb06e736b918dc4e60e7ca36018e944182dd51022d7a616185b93fff0b",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n",
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_83234E90(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.352.cpp",
+      "start": 28553,
+      "count": 250
+     },
+     43374,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_83234E90)\n",
+     "#define CORE3_sub_83234E90 __fast_sub_83234E90\n",
+     "#else\n",
+     "#define CORE3_sub_83234E90 core3::leaf_83234E90\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    10475,
+    1,
+    [
+     [
+      10475,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    19252,
+    1,
+    [
+     [
+      19252,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.39.cpp": {
+  "input": "ce96e0c960fa781bb222f4bc7c8312cdaec72620c856b3e26f2296ec5f7342df",
+  "output": "ce96e0c960fa781bb222f4bc7c8312cdaec72620c856b3e26f2296ec5f7342df"
+ },
+ "gtav_recomp.40.cpp": {
+  "input": "0e71a9c95ecf7c1b7fe02ac3e54b8b517ddeecfca6f027ae03c7a8086082e68b",
+  "output": "0e71a9c95ecf7c1b7fe02ac3e54b8b517ddeecfca6f027ae03c7a8086082e68b"
+ },
+ "gtav_recomp.41.cpp": {
+  "input": "75b7f068bc0c06e32e4ee04286163483ce65829b7040ee03149906a60f89c6c4",
+  "output": "4a2787787bf2a4175cf73fe4dd1319e5efc9a9a389346ff06e6defdf596deb9b",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    9020,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9242,
+    1,
+    [
+     [
+      9242,
+      10,
+      "sea ? sea : (r9.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    9290,
+    1,
+    [
+     [
+      9290,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.42.cpp": {
+  "input": "59f401b74e2c86ffb1e35323bb72a2064e20ea59dc45cf246f432aeb3d623032",
+  "output": "59f401b74e2c86ffb1e35323bb72a2064e20ea59dc45cf246f432aeb3d623032"
+ },
+ "gtav_recomp.43.cpp": {
+  "input": "ae26ba1ed1ee451c3a7e8d639b29ed91cfa746011a41a755efd14cb435d09655",
+  "output": "ae26ba1ed1ee451c3a7e8d639b29ed91cfa746011a41a755efd14cb435d09655"
+ },
+ "gtav_recomp.44.cpp": {
+  "input": "0a131506c863ba5b6ef5eb39f7593dc9ce892c30805b1284d233f3c533d23fda",
+  "output": "0a131506c863ba5b6ef5eb39f7593dc9ce892c30805b1284d233f3c533d23fda"
+ },
+ "gtav_recomp.45.cpp": {
+  "input": "9b0458309b32d9c52bc93d9a3f5c8b41ca8902a3cde320b60017ec92ee44d937",
+  "output": "9b0458309b32d9c52bc93d9a3f5c8b41ca8902a3cde320b60017ec92ee44d937"
+ },
+ "gtav_recomp.46.cpp": {
+  "input": "1355c835e67b862cd6eb77b1539a0456d9e19a60c8798e1efb9350595a360357",
+  "output": "52bd30552d3c69df74c8ea0d3ad8f6493a9a22a401cd795ca0c71b4aee4f7523",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_83234E90(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.352.cpp",
+      "start": 28553,
+      "count": 250
+     },
+     43728,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_83234E90)\n",
+     "#define CORE3_sub_83234E90 __fast_sub_83234E90\n",
+     "#else\n",
+     "#define CORE3_sub_83234E90 core3::leaf_83234E90\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    3227,
+    1,
+    [
+     [
+      3227,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    3632,
+    1,
+    [
+     [
+      3632,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.47.cpp": {
+  "input": "f54b5cdd8b95c755a40c62dd4f1aa459ce22c83d614a673102ad3a3aac2a380f",
+  "output": "f54b5cdd8b95c755a40c62dd4f1aa459ce22c83d614a673102ad3a3aac2a380f"
+ },
+ "gtav_recomp.48.cpp": {
+  "input": "8946746f9050c82c64bbe5a4bed8f5b08055914419364e0d16bf4d17aa89b435",
+  "output": "8946746f9050c82c64bbe5a4bed8f5b08055914419364e0d16bf4d17aa89b435"
+ },
+ "gtav_recomp.49.cpp": {
+  "input": "997c9f3ef06bdff5685a7ceee3bb6fad0d8f2f87e95972376fd9f761f4938a7f",
+  "output": "997c9f3ef06bdff5685a7ceee3bb6fad0d8f2f87e95972376fd9f761f4938a7f"
+ },
+ "gtav_recomp.50.cpp": {
+  "input": "a23ae764152d5a7bedf636d0f11e11624ad695f65657e1b20e863b8f9602be67",
+  "output": "d28387a2cf5265f3d9ffb864d7af4511bceb562af86f87c981cbb1207b5025e3",
+  "edits": [
+   [
+    1945,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    2050,
+    1,
+    [
+     [
+      2050,
+      21,
+      "U32(gtav::audio2::AircraftRange(base,r9.u32-12964u)",
+      3
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.51.cpp": {
+  "input": "02a7858e3b9e69863786a38fd09783b7d4ad98f06d106c6ab3d6d95d02666a79",
+  "output": "02a7858e3b9e69863786a38fd09783b7d4ad98f06d106c6ab3d6d95d02666a79"
+ },
+ "gtav_recomp.52.cpp": {
+  "input": "b63adac30f965da3db1a9311e763bc1607255f2ccdb8d7f3a6a95cb365681a0e",
+  "output": "76efac74487463e242e9eaca8702b25e85dd2c77ddc6876fbde0a7516a5a3b7a",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    9104,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9242,
+    1,
+    [
+     [
+      9242,
+      11,
+      "sea ? sea : (r11.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    9448,
+    1,
+    [
+     [
+      9448,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ],
+   [
+    9557,
+    1,
+    [
+     [
+      9557,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.53.cpp": {
+  "input": "101fb63c849371d4fe09adfb983fe208931bdd9a890f3cdb9e693e26ba76511e",
+  "output": "a5208fdda1b1efc49c0b2c22ed0917decd456559fef00c0888d3ad345c3f6bef",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    9751,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9967,
+    1,
+    [
+     [
+      9967,
+      11,
+      "sea ? sea : (r11.s64 + -28992)",
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.54.cpp": {
+  "input": "670f4cc75505b34065a5f2ae7bf424af6eee865b8247f8d5eeb7a830c6cc0202",
+  "output": "670f4cc75505b34065a5f2ae7bf424af6eee865b8247f8d5eeb7a830c6cc0202"
+ },
+ "gtav_recomp.55.cpp": {
+  "input": "9a35574339fb5b5c50da71945eea1537b8dcf55a6935418dc770b3a94755739e",
+  "output": "10f4507ebcc3ffd100c2d52e143cf5bf4501c2198e5476457629a3e28e160e12",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_83643D70)\n",
+     "#define CORE3_sub_83643D70 __fast_sub_83643D70\n",
+     "#else\n",
+     "#define CORE3_sub_83643D70 core3::shared_83643D70\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    40911,
+    1,
+    [
+     [
+      40911,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    40996,
+    1,
+    [
+     [
+      40996,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    41036,
+    1,
+    [
+     [
+      41036,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    41135,
+    1,
+    [
+     [
+      41135,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.56.cpp": {
+  "input": "35e050ac05871b1902b20f7372ff5a7dcfd75c06f78af15f9eb719b8e82d6b91",
+  "output": "35e050ac05871b1902b20f7372ff5a7dcfd75c06f78af15f9eb719b8e82d6b91"
+ },
+ "gtav_recomp.57.cpp": {
+  "input": "192c455e3e77eb628dda872ea6c6d31c8085542fa349ffac9103dd4b7e0d8244",
+  "output": "5cf208f50c55ec1499cfe467e09d2b1d41ae9c69c6f3b4bed9ce6c3684ee3784",
+  "edits": [
+   [
+    41015,
+    0,
+    [
+     [
+      41015,
+      11,
+      "void gtav_zstd_fast_reset(uint32_t);",
+      1
+     ],
+     [
+      41015,
+      11,
+      "bool gtav_zstd_try_fast(PPCContext&, uint8_t*, uint64_t, uint64_t*);",
+      1
+     ],
+     [
+      41015,
+      11,
+      "void gtav_zstd_fast_created(uint8_t*, uint32_t, uint64_t);",
+      1
+     ]
+    ]
+   ],
+   [
+    41017,
+    0,
+    [
+     "\tgtav_zstd_fast_reset(static_cast<uint32_t>(p_r6));\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.58.cpp": {
+  "input": "7aca549c0ea78aa02230b0e4937680f44cb97d4f65aa3386ad51d9bea4add4ac",
+  "output": "7aca549c0ea78aa02230b0e4937680f44cb97d4f65aa3386ad51d9bea4add4ac"
+ },
+ "gtav_recomp.59.cpp": {
+  "input": "55e75adb24fd2731671a56257bd4b7fa311ae19a98dabbd39ad43243e33d5bbe",
+  "output": "55e75adb24fd2731671a56257bd4b7fa311ae19a98dabbd39ad43243e33d5bbe"
+ },
+ "gtav_recomp.60.cpp": {
+  "input": "1683fa94caff05e7dbe9c1a6dfe199a19a7512268d3f74fd09447548c43be767",
+  "output": "1683fa94caff05e7dbe9c1a6dfe199a19a7512268d3f74fd09447548c43be767"
+ },
+ "gtav_recomp.61.cpp": {
+  "input": "ecddb97afde51229b8b5f621ccbacd56b7b38b15c2df3251fa8971074e76a032",
+  "output": "ecddb97afde51229b8b5f621ccbacd56b7b38b15c2df3251fa8971074e76a032"
+ },
+ "gtav_recomp.62.cpp": {
+  "input": "068bb57c1af93fcd21e13489df1c7e9c4cf4a2f2482095269a7e4cd948db19f9",
+  "output": "068bb57c1af93fcd21e13489df1c7e9c4cf4a2f2482095269a7e4cd948db19f9"
+ },
+ "gtav_recomp.63.cpp": {
+  "input": "9092e1378f6fe4261b41cc29fdc6a68b22453c5d64ac46fc724456cbe90de6fa",
+  "output": "9092e1378f6fe4261b41cc29fdc6a68b22453c5d64ac46fc724456cbe90de6fa"
+ },
+ "gtav_recomp.64.cpp": {
+  "input": "be1765396fbe2a8d2bfeee812187f09942fe97bbd52208488b8d67c1c7dbdfc4",
+  "output": "143f75f281e555a4ba378b2f0e50a555ce0aee7802fa2bd12d343a95266950b1",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    9894,
+    0,
+    [
+     "static uint64_t full82719C48(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r5, uint64_t p_r6, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    9895,
+    0,
+    [
+     "  if(gtav::rates::SkipMap(uint32_t(p_r3)))return p_r3;\n",
+     "  return full82719C48(ctx, base, p_r3, p_r5, p_r6, p_r1);\n",
+     44622,
+     [
+      9894,
+      0,
+      "static uint64_t full",
+      114
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.65.cpp": {
+  "input": "09c59ff7af8059abb4749277ca18e20ae0d881e2a302402aa8f83d23e78b9af3",
+  "output": "f7db7f14722ac06d9ca58eb8fe60c3f73ecf61ab0e57251f9016041bc4c1678a",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    9450,
+    0,
+    [
+     "static void full82748ED8(PPCContext& ctx,uint8_t* base);\n"
+    ]
+   ],
+   [
+    9451,
+    0,
+    [
+     "  gtav::rates::Cascade(ctx,base,full82748ED8);\n",
+     44554,
+     "static void full82748ED8(PPCContext& ctx,uint8_t* base) {\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.66.cpp": {
+  "input": "383b0a0967c0a187cdf6cc12706978f7263c0538ed5a21f00fb7eb50a1abec85",
+  "output": "383b0a0967c0a187cdf6cc12706978f7263c0538ed5a21f00fb7eb50a1abec85"
+ },
+ "gtav_recomp.67.cpp": {
+  "input": "b39c606eebd8aaddad210629ff2f3e61ddb222833653b53b734a48f81543be9a",
+  "output": "b39c606eebd8aaddad210629ff2f3e61ddb222833653b53b734a48f81543be9a"
+ },
+ "gtav_recomp.68.cpp": {
+  "input": "4e9cc858d01865878ae54fcd052ce4b0460b2d8cb67a24eebbd90a93c3fdb999",
+  "output": "d5471c2998bce1eaba0e8d137d895942dd62a5a4cd60015c5bacd40b81e2d5be",
+  "edits": [
+   [
+    42543,
+    0,
+    [
+     [
+      42543,
+      11,
+      "void gtav_zstd_fast_reset(uint32_t);",
+      1
+     ],
+     [
+      42543,
+      11,
+      "bool gtav_zstd_try_fast(PPCContext&, uint8_t*, uint64_t, uint64_t*);",
+      1
+     ],
+     [
+      42543,
+      11,
+      "void gtav_zstd_fast_created(uint8_t*, uint32_t, uint64_t);",
+      1
+     ]
+    ]
+   ],
+   [
+    42545,
+    0,
+    [
+     "\tgtav_zstd_fast_reset(static_cast<uint32_t>(p_r3));\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.69.cpp": {
+  "input": "4c5544be3ef55a69fbafa0af3ff88b2b4bc30dc0bcc15303b475c9f3b3356c53",
+  "output": "4c5544be3ef55a69fbafa0af3ff88b2b4bc30dc0bcc15303b475c9f3b3356c53"
+ },
+ "gtav_recomp.70.cpp": {
+  "input": "1490ce15bb60ceba11161696e641805829dcb29c6e02f4f78d28a61580bd7d28",
+  "output": "359def4fa9de1174f990f44903908915533645ab535a71ca9978e435819a5b3c",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_8352D180)\n",
+     "#define CORE3_sub_8352D180 __fast_sub_8352D180\n",
+     "#else\n",
+     "#define CORE3_sub_8352D180 core3::leaf_8352D180\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    34952,
+    1,
+    [
+     [
+      34952,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    34968,
+    1,
+    [
+     [
+      34968,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    34986,
+    1,
+    [
+     [
+      34986,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    35002,
+    1,
+    [
+     [
+      35002,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.71.cpp": {
+  "input": "0b63f295ddfab90a9b0731d559b8f0ddb87bf00a701e837f4ba72eec8226c6ac",
+  "output": "0b63f295ddfab90a9b0731d559b8f0ddb87bf00a701e837f4ba72eec8226c6ac"
+ },
+ "gtav_recomp.72.cpp": {
+  "input": "b76d0f9cc5491e9c597fbb20534c57049e06951ccb54c8ebf3b224ff2ba4cf65",
+  "output": "c3b5fe7507b9a9de56a432748ce32e19b79bc9081f44098276dcdf022109dbc1",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    8922,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9275,
+    1,
+    [
+     [
+      9275,
+      11,
+      "sea ? sea : (r11.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    9343,
+    1,
+    [
+     [
+      9343,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.73.cpp": {
+  "input": "72207b7d9b00e1de764f543cf88e75eb8faa7d0c74b876e7be5f8617367c78e6",
+  "output": "72207b7d9b00e1de764f543cf88e75eb8faa7d0c74b876e7be5f8617367c78e6"
+ },
+ "gtav_recomp.74.cpp": {
+  "input": "f83e1177814c311c148bc05481a37e6c67e5179857244b00d0a9c44e043f32fe",
+  "output": "f83e1177814c311c148bc05481a37e6c67e5179857244b00d0a9c44e043f32fe"
+ },
+ "gtav_recomp.75.cpp": {
+  "input": "72920574465e4bf5c1d5adffb34e44e8a6cdb9c637e16a2cb660f3443b9a4bb3",
+  "output": "72920574465e4bf5c1d5adffb34e44e8a6cdb9c637e16a2cb660f3443b9a4bb3"
+ },
+ "gtav_recomp.76.cpp": {
+  "input": "e8bf6b89a4519b160f70a2abad8824e906c1f91bef3e7bcfc0127103a52f13e1",
+  "output": "e8bf6b89a4519b160f70a2abad8824e906c1f91bef3e7bcfc0127103a52f13e1"
+ },
+ "gtav_recomp.77.cpp": {
+  "input": "05a287e6bd54b41a7f35d077f5345ef83bba8071702c9393fe8183dfbcb278ec",
+  "output": "05a287e6bd54b41a7f35d077f5345ef83bba8071702c9393fe8183dfbcb278ec"
+ },
+ "gtav_recomp.78.cpp": {
+  "input": "1baa1520fbc56c7d0a4772bb766c5ec30265d7020010cec49e63a557ecf5fc7d",
+  "output": "1baa1520fbc56c7d0a4772bb766c5ec30265d7020010cec49e63a557ecf5fc7d"
+ },
+ "gtav_recomp.79.cpp": {
+  "input": "9ea3e5321fa13e22c448874be834a8004b970927061388f640d4946e3dad6584",
+  "output": "9ea3e5321fa13e22c448874be834a8004b970927061388f640d4946e3dad6584"
+ },
+ "gtav_recomp.80.cpp": {
+  "input": "4ae68c038f1630d007f724c310c837b121e4a7bec951f63701c543e10a3051b9",
+  "output": "4ae68c038f1630d007f724c310c837b121e4a7bec951f63701c543e10a3051b9"
+ },
+ "gtav_recomp.81.cpp": {
+  "input": "40fecd6ce4f7baa50a24817f20641dfb45a85b824e7696ef2055869e527b2777",
+  "output": "40fecd6ce4f7baa50a24817f20641dfb45a85b824e7696ef2055869e527b2777"
+ },
+ "gtav_recomp.82.cpp": {
+  "input": "7a4061ae1cecc80563ca15f72b26cd862c59098ce2a4e20d36d40daf396c6265",
+  "output": "7a4061ae1cecc80563ca15f72b26cd862c59098ce2a4e20d36d40daf396c6265"
+ },
+ "gtav_recomp.83.cpp": {
+  "input": "de1d89c0b05b6326d95aa64c7439c2f6b30deba7b308d5db3df24c8bd52562ac",
+  "output": "de1d89c0b05b6326d95aa64c7439c2f6b30deba7b308d5db3df24c8bd52562ac"
+ },
+ "gtav_recomp.84.cpp": {
+  "input": "4c9c633f293af27c4f5c18c62b1feafa693a4aaeb3d467f79e4c45bed409c625",
+  "output": "4c9c633f293af27c4f5c18c62b1feafa693a4aaeb3d467f79e4c45bed409c625"
+ },
+ "gtav_recomp.85.cpp": {
+  "input": "cc8fe988ac7e42e8b4ec4a5ec0f23369f3b487a3be616619d30253e9b512bffe",
+  "output": "cc8fe988ac7e42e8b4ec4a5ec0f23369f3b487a3be616619d30253e9b512bffe"
+ },
+ "gtav_recomp.86.cpp": {
+  "input": "9ef3a89192cdd1a2bb8f4bf7d6821c04c21f2cb91f6f08bd958aed3fdf0c966a",
+  "output": "9ef3a89192cdd1a2bb8f4bf7d6821c04c21f2cb91f6f08bd958aed3fdf0c966a"
+ },
+ "gtav_recomp.87.cpp": {
+  "input": "d45c309e663cee699ea8662be1858d338803df05e24a89dcd4dd4736b0fbb7ce",
+  "output": "d45c309e663cee699ea8662be1858d338803df05e24a89dcd4dd4736b0fbb7ce"
+ },
+ "gtav_recomp.88.cpp": {
+  "input": "16071e86623b8f33e0d4e3e9af3e34eeae0ddfaa30921c5f150aa642a88c859a",
+  "output": "5e1d10ac0e27b1a67c861875c7e67611846f53dcd2ef44cd962beeeda0d02225",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    9902,
+    1,
+    [
+     [
+      9902,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.89.cpp": {
+  "input": "e86bc1b4ef3f81351242478c24791d82979a5b29a24836d49d691b3eb97ad310",
+  "output": "f4a8e3aefc0c2355436902f73cc2cacf49e8e4bf38193aba0cba6c9375505459",
+  "edits": [
+   [
+    22708,
+    0,
+    [
+     [
+      22708,
+      15,
+      "32_t gtav_native_pause_label(uint32_t hash) noexcept;",
+      1
+     ]
+    ]
+   ],
+   [
+    22709,
+    0,
+    [
+     "    if (const auto label = gtav_native_pause_label(static_cast<uint32_t>(p_r4))) return label;\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.90.cpp": {
+  "input": "291d9171d71bbda6109c28b397bb1c873d933b17fcdc6c4696d5507966cb0d28",
+  "output": "291d9171d71bbda6109c28b397bb1c873d933b17fcdc6c4696d5507966cb0d28"
+ },
+ "gtav_recomp.91.cpp": {
+  "input": "e577c40c1c000630d23945df3f4ae4054f378418dde80a1f41840206e9e1eb95",
+  "output": "4119c532d1f39819c53fbc61218fb378e7302795dd6dd85105c800ae279c6945",
+  "edits": [
+   [
+    35274,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_833E8FC0(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    35276,
+    1,
+    [
+     [
+      35276,
+      16,
+      "core2_orig",
+      70
+     ]
+    ]
+   ],
+   [
+    35279,
+    1,
+    [
+     [
+      35279,
+      22,
+      "core2_orig",
+      115
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.92.cpp": {
+  "input": "3e13349d84cfe07918f49f01a032f9fae4f3511e5564b6c4b60342b47eb3bb45",
+  "output": "3e13349d84cfe07918f49f01a032f9fae4f3511e5564b6c4b60342b47eb3bb45"
+ },
+ "gtav_recomp.93.cpp": {
+  "input": "7ece5b96d582f27c79096f28ec37833443f5cb29a7fdcaac7502c55106ff76c5",
+  "output": "7ece5b96d582f27c79096f28ec37833443f5cb29a7fdcaac7502c55106ff76c5"
+ },
+ "gtav_recomp.94.cpp": {
+  "input": "9e74cf78992d8fb8c3051269b9cff4f7640ba8d7983fe14b0fc7bbf13f27433b",
+  "output": "35faea93be1dd69c159cd17c5f8e407263b17ec7ff135590a634558ca91204b8",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_8352D180)\n",
+     "#define CORE3_sub_8352D180 __fast_sub_8352D180\n",
+     "#else\n",
+     "#define CORE3_sub_8352D180 core3::leaf_8352D180\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    14205,
+    1,
+    [
+     [
+      14205,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    14219,
+    1,
+    [
+     [
+      14219,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    14233,
+    1,
+    [
+     [
+      14233,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    14460,
+    1,
+    [
+     [
+      14460,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    29498,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    29675,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { if (gtav::audio2::Starts(r11.u32)) goto loc_83209364; }\n"
+    ]
+   ],
+   [
+    29698,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { gtav::audio2::Late(r19.u32,r11.u32); }\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.95.cpp": {
+  "input": "fe19595dbaa870c963e3f331651a97830f1d32432a2a175250e24bf2a04ec88e",
+  "output": "fe19595dbaa870c963e3f331651a97830f1d32432a2a175250e24bf2a04ec88e"
+ },
+ "gtav_recomp.96.cpp": {
+  "input": "f31502870a4a96a40197caa199722f6e6c455451ec54fc34a68ef47c2e727fd0",
+  "output": "f31502870a4a96a40197caa199722f6e6c455451ec54fc34a68ef47c2e727fd0"
+ },
+ "gtav_recomp.97.cpp": {
+  "input": "acd01db9d919c6e0a07dc3b38cbc4036132837476d6c17ca86a77fbf804878a3",
+  "output": "bd0b14eb078d0b976edb0b25666939b43045b4dbc441ba36cd9e89b753c20903",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82F35DE8)\n",
+     "#define CORE3_sub_82F35DE8 __fast_sub_82F35DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82F35DE8 core3::leaf_82F35DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    28776,
+    1,
+    [
+     [
+      28776,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.98.cpp": {
+  "input": "b274e92f95c09deba2f44cbf0c44ad762d3d87c959309475846e70d722655253",
+  "output": "b274e92f95c09deba2f44cbf0c44ad762d3d87c959309475846e70d722655253"
+ },
+ "gtav_recomp.99.cpp": {
+  "input": "061f82a9182c0621adfdd85fce2cf5adb7a7e97c28f929a33a6c0e2fa2be4387",
+  "output": "061f82a9182c0621adfdd85fce2cf5adb7a7e97c28f929a33a6c0e2fa2be4387"
+ },
+ "gtav_recomp.100.cpp": {
+  "input": "b311990729f1670a0febb9103c7e889c73bff1797c16cd1814c0a6fcf7737649",
+  "output": "1177f6261d52f919913151bd3606c38fb49020a895daa24a77b0e19e5560fab6",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_824C7A50(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r6) {\n",
+     {
+      "from": "gtav_recomp.260.cpp",
+      "start": 4281,
+      "count": 86
+     },
+     41521,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_824C7A50)\n",
+     "#define CORE3_sub_824C7A50 __fast_sub_824C7A50\n",
+     "#else\n",
+     "#define CORE3_sub_824C7A50 core3::leaf_824C7A50\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    4808,
+    1,
+    [
+     [
+      4808,
+      10,
+      "CORE3",
+      58
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.101.cpp": {
+  "input": "6dd10ebe1ee0cb33b3660b53e9d22d3387f7195aa8f89a06162742821d6eb9a0",
+  "output": "6dd10ebe1ee0cb33b3660b53e9d22d3387f7195aa8f89a06162742821d6eb9a0"
+ },
+ "gtav_recomp.102.cpp": {
+  "input": "010e4fadad42b1080ec8ab099bc15355e2dd0ea040efb154d1ccc5a8fb8129d3",
+  "output": "010e4fadad42b1080ec8ab099bc15355e2dd0ea040efb154d1ccc5a8fb8129d3"
+ },
+ "gtav_recomp.103.cpp": {
+  "input": "4b24826c7094bc09b08d40008e8eedb81dfa83fda7459f4bcaee75e9dfac2a2a",
+  "output": "4b24826c7094bc09b08d40008e8eedb81dfa83fda7459f4bcaee75e9dfac2a2a"
+ },
+ "gtav_recomp.104.cpp": {
+  "input": "87857265b14265a9e0dc500a389f921bdb337db0808cf8698af4bd66e75ff56b",
+  "output": "87857265b14265a9e0dc500a389f921bdb337db0808cf8698af4bd66e75ff56b"
+ },
+ "gtav_recomp.105.cpp": {
+  "input": "b9de478e52172405d1671647d04b98bd326bbabc9217818c67d9352112cce439",
+  "output": "2563f31001aa351b1897fa39e46b40defa75dd6efd80a64a7f1c8ee7e662a876",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_83643D70)\n",
+     "#define CORE3_sub_83643D70 __fast_sub_83643D70\n",
+     "#else\n",
+     "#define CORE3_sub_83643D70 core3::leaf_83643D70\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    39781,
+    1,
+    [
+     [
+      39781,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    39866,
+    1,
+    [
+     [
+      39866,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.106.cpp": {
+  "input": "cfd597e2db9007e85405ce9acfcf898d7b482a888f4fc858a733df7365e2620b",
+  "output": "47396d076f25738771be5e1ec56e6ee688a418c4911e277a36f3263928d9683a",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    885,
+    1,
+    [
+     [
+      885,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    945,
+    1,
+    [
+     [
+      945,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.107.cpp": {
+  "input": "9d4002e8463d10a13107fdb1099f6efaf347d03b8c34bd2880fa30e202a2e5cf",
+  "output": "eda7fa521eebe4cd06da6445c037590e237ab6559e1d679bd2a0750227de0198",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_83547030)\n",
+     "#define CORE3_sub_83547030 __fast_sub_83547030\n",
+     "#else\n",
+     "#define CORE3_sub_83547030 core3::leaf_83547030\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    5046,
+    1,
+    [
+     [
+      5046,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5071,
+    1,
+    [
+     [
+      5071,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5104,
+    1,
+    [
+     [
+      5104,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5193,
+    1,
+    [
+     [
+      5193,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5324,
+    1,
+    [
+     [
+      5324,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    42295,
+    0,
+    [
+     [
+      42295,
+      11,
+      "void gtav_zstd_fast_reset(uint32_t);",
+      1
+     ],
+     [
+      42295,
+      11,
+      "bool gtav_zstd_try_fast(PPCContext&, uint8_t*, uint64_t, uint64_t*);",
+      1
+     ],
+     [
+      42295,
+      11,
+      "void gtav_zstd_fast_created(uint8_t*, uint32_t, uint64_t);",
+      1
+     ]
+    ]
+   ],
+   [
+    42297,
+    0,
+    [
+     "\tgtav_zstd_fast_reset(static_cast<uint32_t>(p_r3));\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.108.cpp": {
+  "input": "f2547244983d6a5ac781b17d321a59fbe5be06ae9dadc2754ab316769990118c",
+  "output": "f2547244983d6a5ac781b17d321a59fbe5be06ae9dadc2754ab316769990118c"
+ },
+ "gtav_recomp.109.cpp": {
+  "input": "f8d77f0547f908f898b2dca20d05c434eaced848b1ef081995ab18e0be7a0665",
+  "output": "f8d77f0547f908f898b2dca20d05c434eaced848b1ef081995ab18e0be7a0665"
+ },
+ "gtav_recomp.110.cpp": {
+  "input": "bd45a769a3b139752125ead4b9e2480a3257d85dcd28855f4d28c0b70268b455",
+  "output": "bd45a769a3b139752125ead4b9e2480a3257d85dcd28855f4d28c0b70268b455"
+ },
+ "gtav_recomp.111.cpp": {
+  "input": "c2164c39a4b94dd8d39d07b19f8b33538dcdfc3f83f8aa97e9b595583770f399",
+  "output": "b9c06c31364de9b18c2d7a26d689ab4b185b6b0565de26260aab136401f21384",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_822F35F0(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3) {\n",
+     {
+      "from": "gtav_recomp.217.cpp",
+      "start": 1350,
+      "count": 91
+     },
+     44124,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_822F35F0)\n",
+     "#define CORE3_sub_822F35F0 __fast_sub_822F35F0\n",
+     "#else\n",
+     "#define CORE3_sub_822F35F0 core3::leaf_822F35F0\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    1452,
+    1,
+    [
+     [
+      1452,
+      10,
+      "CORE3",
+      34
+     ]
+    ]
+   ],
+   [
+    1464,
+    1,
+    [
+     [
+      1464,
+      10,
+      "CORE3",
+      34
+     ]
+    ]
+   ],
+   [
+    1476,
+    1,
+    [
+     [
+      1476,
+      10,
+      "CORE3",
+      34
+     ]
+    ]
+   ],
+   [
+    1528,
+    1,
+    [
+     [
+      1528,
+      10,
+      "CORE3",
+      34
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.112.cpp": {
+  "input": "a2950c1fb11cd6ede2b6b91d099e6dd06844413c26a009f4c1df346cede01550",
+  "output": "a2950c1fb11cd6ede2b6b91d099e6dd06844413c26a009f4c1df346cede01550"
+ },
+ "gtav_recomp.113.cpp": {
+  "input": "99ea68d2fd64213b7e56f5e707aa20ce853db3b766fa2738e7dec43c70910d8b",
+  "output": "99ea68d2fd64213b7e56f5e707aa20ce853db3b766fa2738e7dec43c70910d8b"
+ },
+ "gtav_recomp.114.cpp": {
+  "input": "ea82e76cfea989c4dd6ad7a40523f1e0f234debf984a996099c586c937c65216",
+  "output": "ea82e76cfea989c4dd6ad7a40523f1e0f234debf984a996099c586c937c65216"
+ },
+ "gtav_recomp.115.cpp": {
+  "input": "82f51f0b35a30da8ac6c214844d806ef6650b54318ae0435786c32748e354fa9",
+  "output": "514bb5372c32214abda43ea93da60717598ee2c0f12cc8756b49989a2c5a0a33",
+  "edits": [
+   [
+    9298,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_82710F08(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r6, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    9301,
+    1,
+    [
+     [
+      9301,
+      16,
+      "core2_orig",
+      80
+     ]
+    ]
+   ],
+   [
+    9305,
+    1,
+    [
+     [
+      9305,
+      22,
+      "core2_orig",
+      130
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.116.cpp": {
+  "input": "7c7a8664b085ca9d52bf14ba074aa9bf8e7d7c073a03d9b03e9da46dcbe23cb1",
+  "output": "9d7b7507f75735015f0dc9296be670829f68f4b29586156c4bea628d100062dd",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    28486,
+    0,
+    [
+     "\tif(gtav::Ramp(ctx,base))return;\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.117.cpp": {
+  "input": "9779124195a4a369b319eba049bda8a4b42d2665d8a85b562029c0424d4a6aad",
+  "output": "4316bd991b4eb122add9bdb55beef58558088b42d4eecdea6442a34dfab0c74b",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    9415,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9658,
+    1,
+    [
+     [
+      9658,
+      11,
+      "sea ? sea+4928 : (r11.s64 + 22792)",
+      2
+     ]
+    ]
+   ],
+   [
+    9660,
+    1,
+    [
+     [
+      9660,
+      11,
+      "sea ? sea : (r10.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    9802,
+    1,
+    [
+     [
+      9802,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.118.cpp": {
+  "input": "a86a78d7a3a921fdf58013469934bace8e0f2bfec67ccf9e75e23773a6fbd49f",
+  "output": "a86a78d7a3a921fdf58013469934bace8e0f2bfec67ccf9e75e23773a6fbd49f"
+ },
+ "gtav_recomp.119.cpp": {
+  "input": "2b86b10de402e0eb3d06f812cf4399d9b59e28976137d3df91e3a6e19f9f2d46",
+  "output": "2b86b10de402e0eb3d06f812cf4399d9b59e28976137d3df91e3a6e19f9f2d46"
+ },
+ "gtav_recomp.120.cpp": {
+  "input": "847d6c284504362d53d836166e22909f6c0ef59d32a4bf9bf16f23a89019fc67",
+  "output": "847d6c284504362d53d836166e22909f6c0ef59d32a4bf9bf16f23a89019fc67"
+ },
+ "gtav_recomp.121.cpp": {
+  "input": "41ffbb98df73972ebe0c30df6dc167c09e39473d036954f915bfe59cecc15d30",
+  "output": "41ffbb98df73972ebe0c30df6dc167c09e39473d036954f915bfe59cecc15d30"
+ },
+ "gtav_recomp.122.cpp": {
+  "input": "db295863ceaa14d966a76ffe94cee88bdd7cae3bd0804fa086d496a55a7270b1",
+  "output": "db295863ceaa14d966a76ffe94cee88bdd7cae3bd0804fa086d496a55a7270b1"
+ },
+ "gtav_recomp.123.cpp": {
+  "input": "437b7c36b90f483beadbb67198dd5e4c68449ab41fb28172e0f48b39fb7288db",
+  "output": "437b7c36b90f483beadbb67198dd5e4c68449ab41fb28172e0f48b39fb7288db"
+ },
+ "gtav_recomp.124.cpp": {
+  "input": "b53b01dc3be6b08e9ff7cc668b6ae36440629c37ff0ecbcdb24294f2c546b868",
+  "output": "b53b01dc3be6b08e9ff7cc668b6ae36440629c37ff0ecbcdb24294f2c546b868"
+ },
+ "gtav_recomp.125.cpp": {
+  "input": "21691490dac4e3e4ea114e316f0fe54f12c317cdd090e912ec01f311c131b988",
+  "output": "21691490dac4e3e4ea114e316f0fe54f12c317cdd090e912ec01f311c131b988"
+ },
+ "gtav_recomp.126.cpp": {
+  "input": "f854f9f32e657851fdc072538b567604320f7e79a1e76508ed38f03326d9aee7",
+  "output": "6ff006a03b986c249f19707e50d0a466aeb18d9dcc06af04c9828e044f59d5e2",
+  "edits": [
+   [
+    1,
+    4,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     [
+      2,
+      12,
+      "CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_83547030",
+      2
+     ],
+     "#define CORE3_sub_83547030 __fast_sub_83547030\n",
+     "#else\n",
+     "#define CORE3_sub_83547030 core3::leaf_83547030\n"
+    ]
+   ],
+   [
+    7,
+    0,
+    [
+     44885
+    ]
+   ],
+   [
+    5369,
+    1,
+    [
+     [
+      5369,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5443,
+    1,
+    [
+     [
+      5443,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5531,
+    1,
+    [
+     [
+      5531,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5563,
+    1,
+    [
+     [
+      5563,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5627,
+    1,
+    [
+     [
+      5627,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    5644,
+    1,
+    [
+     [
+      5644,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    8791,
+    1,
+    [
+     [
+      8791,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9071,
+    1,
+    [
+     [
+      9071,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9189,
+    1,
+    [
+     [
+      9189,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9204,
+    1,
+    [
+     [
+      9204,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9279,
+    1,
+    [
+     [
+      9279,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9295,
+    1,
+    [
+     [
+      9295,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9400,
+    1,
+    [
+     [
+      9400,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9415,
+    1,
+    [
+     [
+      9415,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9430,
+    1,
+    [
+     [
+      9430,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    10201,
+    3,
+    []
+   ],
+   [
+    10580,
+    3,
+    []
+   ]
+  ]
+ },
+ "gtav_recomp.127.cpp": {
+  "input": "331d0026f562f803cdd82fbc1a26e2a4d912195aa9a366a284bf8953bf1eb221",
+  "output": "d7ce5460a60438aecd94777d85f49f7553a8ec3616c289ca6e146d302fe4fb2e",
+  "edits": [
+   [
+    2536,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    2629,
+    1,
+    [
+     [
+      2629,
+      21,
+      "U32(gtav::audio2::AircraftRange(base,r10.u32-12964u)",
+      3
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.128.cpp": {
+  "input": "7b0cfa723ab5579bfbd1b94c133360bf6c5dd8eda915a4672e12430fe3d98bc5",
+  "output": "7b0cfa723ab5579bfbd1b94c133360bf6c5dd8eda915a4672e12430fe3d98bc5"
+ },
+ "gtav_recomp.129.cpp": {
+  "input": "7363430063f7fb2c960b0fda59f090b2b63e0bce92ca52202df5816f9ca5552b",
+  "output": "7363430063f7fb2c960b0fda59f090b2b63e0bce92ca52202df5816f9ca5552b"
+ },
+ "gtav_recomp.130.cpp": {
+  "input": "76458dd5d547f87f9d3814e9f0cb11369452250e1b8719f63dfd27236caeffd2",
+  "output": "a0a44a8fec88da0f130c59127706beda1a2747971e5378407ac939329d9e0f49",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_8356EEA8(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.188.cpp",
+      "start": 34989,
+      "count": 88
+     },
+     42981,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_8356EEA8)\n",
+     "#define CORE3_sub_8356EEA8 __fast_sub_8356EEA8\n",
+     "#else\n",
+     "#define CORE3_sub_8356EEA8 core3::leaf_8356EEA8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    35357,
+    1,
+    [
+     [
+      35357,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.131.cpp": {
+  "input": "10c2aef89d431ba6261a5799d683c1677e55ede7d4e9f3d853396b823045a9ac",
+  "output": "10c2aef89d431ba6261a5799d683c1677e55ede7d4e9f3d853396b823045a9ac"
+ },
+ "gtav_recomp.132.cpp": {
+  "input": "2096882d79477a5b7db6b36b1372c598cbe2002541c6a434b0e09d221d6ed818",
+  "output": "2096882d79477a5b7db6b36b1372c598cbe2002541c6a434b0e09d221d6ed818"
+ },
+ "gtav_recomp.133.cpp": {
+  "input": "0a7ead714bb8766e9e6de14216f22d448ae933e07b76e98f78b5a41838f497d7",
+  "output": "0a7ead714bb8766e9e6de14216f22d448ae933e07b76e98f78b5a41838f497d7"
+ },
+ "gtav_recomp.134.cpp": {
+  "input": "0f28760cd3870c5a45360e83d210f85e6d9363ce1c43095b3f4b2c15d5fd4f25",
+  "output": "e407b3f92167c8a9d1d4ebbed08ccd2500fca2c69fb30e915ddc5d218bf5d443",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" void gtav_prepare_flood(unsigned char*) noexcept;\n"
+    ]
+   ],
+   [
+    9432,
+    0,
+    [
+     "\tgtav_prepare_flood(base);\n"
+    ]
+   ],
+   [
+    31229,
+    0,
+    [
+     "\tctx.r1.u64 = r1.u64; // Preserve the restored guest stack across indirect calls.\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.135.cpp": {
+  "input": "57cc8c191b7fe27e0cafe509148f7f5058056168d58376b7012db07d4ebeab3e",
+  "output": "57cc8c191b7fe27e0cafe509148f7f5058056168d58376b7012db07d4ebeab3e"
+ },
+ "gtav_recomp.136.cpp": {
+  "input": "2b414ca30644a07cf7264a2e17b86318c13da3f9f40818582b878820a34cb7d8",
+  "output": "3d96141b58a62b631955bc8a564d7aebf29358ee352f28f4005a721af3d28cb4",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_83643D70)\n",
+     "#define CORE3_sub_83643D70 __fast_sub_83643D70\n",
+     "#else\n",
+     "#define CORE3_sub_83643D70 core3::shared_83643D70\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    8606,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9270,
+    1,
+    [
+     [
+      9270,
+      11,
+      "sea ? sea+4928 : (r11.s64 + 22792)",
+      2
+     ]
+    ]
+   ],
+   [
+    40417,
+    1,
+    [
+     [
+      40417,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    40502,
+    1,
+    [
+     [
+      40502,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    40542,
+    1,
+    [
+     [
+      40542,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    40641,
+    1,
+    [
+     [
+      40641,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.137.cpp": {
+  "input": "178dc95d9175a04cf963753080312d9dfdc7ccf0dcbbd5e2d18b3eb1c8bb9ce8",
+  "output": "178dc95d9175a04cf963753080312d9dfdc7ccf0dcbbd5e2d18b3eb1c8bb9ce8"
+ },
+ "gtav_recomp.138.cpp": {
+  "input": "d4bdd43bb0dd55ef47e88d21dfa2e0947aa2ebb143f7b2cde1d0185b72b68e3f",
+  "output": "d4bdd43bb0dd55ef47e88d21dfa2e0947aa2ebb143f7b2cde1d0185b72b68e3f"
+ },
+ "gtav_recomp.139.cpp": {
+  "input": "e60de27bf3e448232530feade1f735eeab5e68f8905d2c8f7df84dd4f4db7697",
+  "output": "dec0d1efcc6e3b413e97956bb0b51a75a56084f548931831b1e4f89538fde554",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    9747,
+    0,
+    [
+     "static void full82751A40(PPCContext& ctx,uint8_t* base);\n"
+    ]
+   ],
+   [
+    9748,
+    0,
+    [
+     "  gtav::rates::Reflection(ctx,base,full82751A40);\n",
+     40225,
+     "static void full82751A40(PPCContext& ctx,uint8_t* base) {\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.140.cpp": {
+  "input": "52f1c751f306c05d35ccc8a23c2998cc175534df6c8a18ab568f69a87ac35b4d",
+  "output": "46680fec972ad3e4fbbd1b5944523d2e3fbd5fc1232a175db6df7f67da6d36fc",
+  "edits": [
+   [
+    28712,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_832B0DD0(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r7, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    28715,
+    1,
+    [
+     [
+      28715,
+      16,
+      "core2_orig",
+      80
+     ]
+    ]
+   ],
+   [
+    28719,
+    1,
+    [
+     [
+      28719,
+      22,
+      "core2_orig",
+      130
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.141.cpp": {
+  "input": "2538fe3931db809fee8bb0333c85eb001b1001d60c161a41a387eff9d2353d0c",
+  "output": "2538fe3931db809fee8bb0333c85eb001b1001d60c161a41a387eff9d2353d0c"
+ },
+ "gtav_recomp.142.cpp": {
+  "input": "fd9b6c75f96dccc4015ee6e0b088ee0a5596282fdf2c1f344b33b28ff46796b5",
+  "output": "fd9b6c75f96dccc4015ee6e0b088ee0a5596282fdf2c1f344b33b28ff46796b5"
+ },
+ "gtav_recomp.143.cpp": {
+  "input": "5ee9d5fccf362deebb73d6d19494c9f1004b6f5e54ddee4b4e51c245a8249046",
+  "output": "5ee9d5fccf362deebb73d6d19494c9f1004b6f5e54ddee4b4e51c245a8249046"
+ },
+ "gtav_recomp.144.cpp": {
+  "input": "e6719ad6d2f3cbeb79525fe2735b9055bc5b7afaf11b3012e1abd793ede16821",
+  "output": "efaf53870dc45c64eb4979fdb878f22c62388efa5af86ceb5ab497d43e9cb42b",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    8445,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    8460,
+    1,
+    [
+     [
+      8460,
+      11,
+      "sea ? sea+4928 : (r11.s64 + 22792)",
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.145.cpp": {
+  "input": "bbbc2c0a7466a614627636c90bf0659816130eb4d73aa83bc25888bc71a64b0c",
+  "output": "bbbc2c0a7466a614627636c90bf0659816130eb4d73aa83bc25888bc71a64b0c"
+ },
+ "gtav_recomp.146.cpp": {
+  "input": "5a352fde6fc74ab43adad5b64fa25b9afa9a9892cab6cf96289ee67de7d5ec9d",
+  "output": "5a352fde6fc74ab43adad5b64fa25b9afa9a9892cab6cf96289ee67de7d5ec9d"
+ },
+ "gtav_recomp.147.cpp": {
+  "input": "e6240969fc322b4c3e9e2219fc75b946a2d2bdc0efc4908a70b019bd2d51e0bf",
+  "output": "e6240969fc322b4c3e9e2219fc75b946a2d2bdc0efc4908a70b019bd2d51e0bf"
+ },
+ "gtav_recomp.148.cpp": {
+  "input": "5cdeb062e61201c03a43c2b34b3a8892fa664b8d620565e324a8c46e1647f9ec",
+  "output": "5cdeb062e61201c03a43c2b34b3a8892fa664b8d620565e324a8c46e1647f9ec"
+ },
+ "gtav_recomp.149.cpp": {
+  "input": "93920814d9f9050ac36801f42f26d45105f47de616fa68c49fdb17b84f3dceca",
+  "output": "93920814d9f9050ac36801f42f26d45105f47de616fa68c49fdb17b84f3dceca"
+ },
+ "gtav_recomp.150.cpp": {
+  "input": "6a05dd267d2f26a0d15a7b25a5f6c8deef5b6653f22b1600dda2f00ce942521f",
+  "output": "6a05dd267d2f26a0d15a7b25a5f6c8deef5b6653f22b1600dda2f00ce942521f"
+ },
+ "gtav_recomp.151.cpp": {
+  "input": "49936db093f77a8517da642d1badf66479364911e964bf3f899a366de77d7277",
+  "output": "49936db093f77a8517da642d1badf66479364911e964bf3f899a366de77d7277"
+ },
+ "gtav_recomp.152.cpp": {
+  "input": "e4f48a60afb4aa02b093942281b5ea63de53eb3a34d1d2d2ecb19179ec49036c",
+  "output": "e4f48a60afb4aa02b093942281b5ea63de53eb3a34d1d2d2ecb19179ec49036c"
+ },
+ "gtav_recomp.153.cpp": {
+  "input": "6332a9e724f36be1a39224915e4370910ec25376aba54be3abef9388f64eaeae",
+  "output": "c5d1a7a39df27fd21776e86c8a0cc2c580fb4d626e86aacc7ce0cff3c91da7b9",
+  "edits": [
+   [
+    33539,
+    54,
+    [
+     "    // TU27 broad-phase filter. The exact query path is separate.\n",
+     "    r5.u64 = 1u + ((3u * (r7.u32 & 3u)) >> 1);\n",
+     [
+      33555,
+      0,
+      "    if (!(r5.u32 & r8.u32)",
+      21
+     ],
+     "    r5.u64 = REX_LOAD_D_U32(r10.u32,16) & REX_LOAD_D_U32(r4.u32,104);\n",
+     "    r9.u64 = REX_LOAD_D_U32(r10.u32,20);\n",
+     "    if (!(r5.u32 && (r9.u32 & REX_LOAD_D_U32(r4.u32,96))) ||\n",
+     [
+      33555,
+      0,
+      "        (r9.u32 & REX_LOAD_D_U32(r4.u32,100))",
+      21
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.154.cpp": {
+  "input": "3edd8806c83b76397b4f89425fa49001e881041aca0e92097afe9f7180c9dc79",
+  "output": "3edd8806c83b76397b4f89425fa49001e881041aca0e92097afe9f7180c9dc79"
+ },
+ "gtav_recomp.155.cpp": {
+  "input": "f526cb8cd23e7ecc85874ea5417bf148ed28652f7116e15f7457ebf5ec65410c",
+  "output": "f526cb8cd23e7ecc85874ea5417bf148ed28652f7116e15f7457ebf5ec65410c"
+ },
+ "gtav_recomp.156.cpp": {
+  "input": "6502b03ea5a9a98c6e5ae84ead3aa8406db34bba93bbb1259b4d811492e2ced3",
+  "output": "6502b03ea5a9a98c6e5ae84ead3aa8406db34bba93bbb1259b4d811492e2ced3"
+ },
+ "gtav_recomp.157.cpp": {
+  "input": "d3dc6ac49e1fcb0374725edc65e021bb911a5d583ea3d6ff995147ba2a48f1bb",
+  "output": "d3dc6ac49e1fcb0374725edc65e021bb911a5d583ea3d6ff995147ba2a48f1bb"
+ },
+ "gtav_recomp.158.cpp": {
+  "input": "57d473342adbd786b32753e9968666ed88d064ee08f2e4da5833f8259037227a",
+  "output": "57d473342adbd786b32753e9968666ed88d064ee08f2e4da5833f8259037227a"
+ },
+ "gtav_recomp.159.cpp": {
+  "input": "b374f4866164cc05a278e941b9172e1659ab59be40cea4fbd225424c04d5d28c",
+  "output": "b374f4866164cc05a278e941b9172e1659ab59be40cea4fbd225424c04d5d28c"
+ },
+ "gtav_recomp.160.cpp": {
+  "input": "a0dea509e88713ed367cde1f154ba701a3293063036037a29ff4bb43d931e57d",
+  "output": "a0dea509e88713ed367cde1f154ba701a3293063036037a29ff4bb43d931e57d"
+ },
+ "gtav_recomp.161.cpp": {
+  "input": "fbc07dc7bf1444490180d81183d85005f145dcff68f571179973bc55214ceb86",
+  "output": "fbc07dc7bf1444490180d81183d85005f145dcff68f571179973bc55214ceb86"
+ },
+ "gtav_recomp.162.cpp": {
+  "input": "be092c7c2bb9596a1d9bf9a3b1b6986981289796d614b00f01a05d520b9f4a7e",
+  "output": "be092c7c2bb9596a1d9bf9a3b1b6986981289796d614b00f01a05d520b9f4a7e"
+ },
+ "gtav_recomp.163.cpp": {
+  "input": "a0676345b41e2e87e1e02c30296477652d2953a275b5f1580f58cc32fde1b110",
+  "output": "8c7eeea3e862e60e4a9f895b86519a9673d4a4de1f962dc8b7de3010ca81a7b9",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82F35DE8)\n",
+     "#define CORE3_sub_82F35DE8 __fast_sub_82F35DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82F35DE8 core3::leaf_82F35DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    28575,
+    1,
+    [
+     [
+      28575,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.164.cpp": {
+  "input": "13631c3e97d82ff31cf126071d2c4a20a4a4a794f915c0860f85d4e7f3e53b4c",
+  "output": "13631c3e97d82ff31cf126071d2c4a20a4a4a794f915c0860f85d4e7f3e53b4c"
+ },
+ "gtav_recomp.165.cpp": {
+  "input": "3c2de9459ff01cd09e1d762bfd0c2c5c519e63df337d79ba9fa3c8f85cb5fd21",
+  "output": "3c2de9459ff01cd09e1d762bfd0c2c5c519e63df337d79ba9fa3c8f85cb5fd21"
+ },
+ "gtav_recomp.166.cpp": {
+  "input": "d3dcb424905a7e2ffba41b717daa357031abe0a6d84df47cc473769bedb970ab",
+  "output": "d3dcb424905a7e2ffba41b717daa357031abe0a6d84df47cc473769bedb970ab"
+ },
+ "gtav_recomp.167.cpp": {
+  "input": "8e0dec1a3cdf2bf90ba4d9f67d430214f13fd5c31c6437ce0d3f56a91a742b4d",
+  "output": "8e0dec1a3cdf2bf90ba4d9f67d430214f13fd5c31c6437ce0d3f56a91a742b4d"
+ },
+ "gtav_recomp.168.cpp": {
+  "input": "e2fe70e8662c89184b388e9bc76c2e3bd2d0a49d91c5d04a148163135fcf407f",
+  "output": "e2fe70e8662c89184b388e9bc76c2e3bd2d0a49d91c5d04a148163135fcf407f"
+ },
+ "gtav_recomp.169.cpp": {
+  "input": "377b5aafcbfbf1823af24ee5c0ec667090e9b08d5c7bb5fed2013b0911bf644c",
+  "output": "377b5aafcbfbf1823af24ee5c0ec667090e9b08d5c7bb5fed2013b0911bf644c"
+ },
+ "gtav_recomp.170.cpp": {
+  "input": "11c5b4bc80e6d5877364ce1baf272db6a6da23021c7e24c9a87ab0470a8d0064",
+  "output": "11c5b4bc80e6d5877364ce1baf272db6a6da23021c7e24c9a87ab0470a8d0064"
+ },
+ "gtav_recomp.171.cpp": {
+  "input": "ac2fa9c81bfc7fd3d9b125e3ccbbbb2c92b8fa2f8de97087b669bf2ffad8236b",
+  "output": "ac2fa9c81bfc7fd3d9b125e3ccbbbb2c92b8fa2f8de97087b669bf2ffad8236b"
+ },
+ "gtav_recomp.172.cpp": {
+  "input": "26930907324b51288f5e854319a0882fead38e048c539eb221afb7ca557e54fc",
+  "output": "26930907324b51288f5e854319a0882fead38e048c539eb221afb7ca557e54fc"
+ },
+ "gtav_recomp.173.cpp": {
+  "input": "29f953b1369c3b6fa72d2775fec9ee436175471d05100967e178d42b90cf9056",
+  "output": "29f953b1369c3b6fa72d2775fec9ee436175471d05100967e178d42b90cf9056"
+ },
+ "gtav_recomp.174.cpp": {
+  "input": "1adfe497a735b11ec3a89a70928e492edd0aa2e05ac778b503d1b869ecf86231",
+  "output": "d8350184c716d39d9f9a3c0b94122e4b3b81d3515ee653beed279397a2156829",
+  "edits": [
+   [
+    2,
+    3,
+    []
+   ],
+   [
+    11105,
+    3,
+    []
+   ]
+  ]
+ },
+ "gtav_recomp.175.cpp": {
+  "input": "d5e586190c18e552ab7185c68ac76dba9d57a2f30a96b61eeb0f1195a08fb1f6",
+  "output": "d5e586190c18e552ab7185c68ac76dba9d57a2f30a96b61eeb0f1195a08fb1f6"
+ },
+ "gtav_recomp.176.cpp": {
+  "input": "ff8f6de92389a46e5ceadbb0c48138f87c576c38fbff88527dd46d24d1e86bf1",
+  "output": "ff8f6de92389a46e5ceadbb0c48138f87c576c38fbff88527dd46d24d1e86bf1"
+ },
+ "gtav_recomp.177.cpp": {
+  "input": "c573f3defbfc7c7195090ebfc1a7aea570cc207e2172a599645976d367895c55",
+  "output": "c573f3defbfc7c7195090ebfc1a7aea570cc207e2172a599645976d367895c55"
+ },
+ "gtav_recomp.178.cpp": {
+  "input": "d2ecae1b149ebf8a117a4c96f990f7e06a023079d76fff74c4f747fcb8544e31",
+  "output": "d2ecae1b149ebf8a117a4c96f990f7e06a023079d76fff74c4f747fcb8544e31"
+ },
+ "gtav_recomp.179.cpp": {
+  "input": "fd8b82602881547c5ad8d3d6925a750fb81722e8e89f9530f9657ea928c8833b",
+  "output": "284a40f83039b0a53d0bac52bc042d10cc0804a511ce96466b8af3cce26dc983",
+  "edits": [
+   [
+    29678,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n",
+     "void LsnxCancelSound(PPCContext&,uint8_t*,uint32_t,uint32_t,uint64_t);\n"
+    ]
+   ],
+   [
+    29725,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) LsnxCancelSound(ctx,base,r3.u32,r4.u32,r1.u64);\n"
+    ]
+   ],
+   [
+    29963,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r26.u32 += gtav::audio2::Horizon(gtav::audio2::Read(base,r31.u32+144))-15; }\n"
+    ]
+   ],
+   [
+    30138,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r5.u32 += gtav::audio2::delay-15; }\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.180.cpp": {
+  "input": "a3673165970182ba5de89deb576a20154ba4b46f79466bf433d6d5d8c94775b0",
+  "output": "a3673165970182ba5de89deb576a20154ba4b46f79466bf433d6d5d8c94775b0"
+ },
+ "gtav_recomp.181.cpp": {
+  "input": "4186103d20cf1d95901e86ceff3ad7cdddf85cd0663eb8acb5e41aa154c61af8",
+  "output": "d4f21c6b6bf5575f4483cdc1436a5e5ac41efca5ec228ae763ebbb8fa1660eaf",
+  "edits": [
+   [
+    23220,
+    0,
+    [
+     [
+      23220,
+      11,
+      "uint32_t gtav_switch_glyph(uint32_t) noexcept;",
+      1
+     ]
+    ]
+   ],
+   [
+    23801,
+    1,
+    [
+     [
+      23801,
+      33,
+      "gtav_switch_glyph(r9.u32)",
+      3
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.182.cpp": {
+  "input": "711d5a30ba2d4a21be53873be3be7385bf985a92c79eff9f0b3d6e1518f0f5af",
+  "output": "711d5a30ba2d4a21be53873be3be7385bf985a92c79eff9f0b3d6e1518f0f5af"
+ },
+ "gtav_recomp.183.cpp": {
+  "input": "56d73ea3f73c54f2a882b64b146eb13a45917cae7e1c7b2ab7cca4e6226db1a5",
+  "output": "56d73ea3f73c54f2a882b64b146eb13a45917cae7e1c7b2ab7cca4e6226db1a5"
+ },
+ "gtav_recomp.184.cpp": {
+  "input": "85f88949bf84dc20ca3e85542ac4feb58edfac36e658c9a0c26d9d7ff52a17ab",
+  "output": "e769f06d480657cc05a723fcd12ff33b568a85611df8e5ae86aaf1f2f35a88af",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     "extern \"C\" bool gtav_pause_trigger(uint32_t,uint32_t,uint32_t);\n",
+     "extern \"C\" void gtav_pause_selection(PPCContext&,uint8_t*,uint32_t,uint32_t,uint32_t);\n"
+    ]
+   ],
+   [
+    1629,
+    0,
+    [
+     "\tif(gtav_pause_trigger(r3.u32,r4.u32,r5.u32)) goto loc_822EF550;\n"
+    ]
+   ],
+   [
+    2363,
+    1,
+    [
+     36953,
+     "\t\tconst uint32_t next=r3.u32,old=r4.u32,value=r5.u32;\n",
+     "\t\tconst bool blocked=base[0x839F64DA]||base[0x839F64DB];\n",
+     [
+      2363,
+      1,
+      "\t",
+      89
+     ],
+     "\t\tif(!blocked)gtav_pause_selection(ctx,base,next,old,value);\n",
+     37117
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.185.cpp": {
+  "input": "3f226326f3d74661dbc17e39e8d28992243bf2b20e31eb82994a9fcc6ef10a0d",
+  "output": "3f226326f3d74661dbc17e39e8d28992243bf2b20e31eb82994a9fcc6ef10a0d"
+ },
+ "gtav_recomp.186.cpp": {
+  "input": "a698869930195e2580d92cba547467e9e6d5742e29f31e44051b4052539d3438",
+  "output": "a698869930195e2580d92cba547467e9e6d5742e29f31e44051b4052539d3438"
+ },
+ "gtav_recomp.187.cpp": {
+  "input": "3a925c66c0454a9afe5a978d1669c31ce5ffad2a07412fcc45b4b552b22c8fc2",
+  "output": "3a925c66c0454a9afe5a978d1669c31ce5ffad2a07412fcc45b4b552b22c8fc2"
+ },
+ "gtav_recomp.188.cpp": {
+  "input": "d0990bb732deae403140595dd4aa029c9a78d5b66d6a6eee86fec10e407494ca",
+  "output": "d0990bb732deae403140595dd4aa029c9a78d5b66d6a6eee86fec10e407494ca"
+ },
+ "gtav_recomp.189.cpp": {
+  "input": "ac4ca9519d1bf41e751da40d47c586d92becd6ad079ee4bd34171ad791831b77",
+  "output": "ac4ca9519d1bf41e751da40d47c586d92becd6ad079ee4bd34171ad791831b77"
+ },
+ "gtav_recomp.190.cpp": {
+  "input": "9bc547702bb1718ab4b28077ef137d8cd9433b388412baf503f9a473c442ddc5",
+  "output": "9bc547702bb1718ab4b28077ef137d8cd9433b388412baf503f9a473c442ddc5"
+ },
+ "gtav_recomp.191.cpp": {
+  "input": "7aeea8eb61dc30f336ca4c75488ee85d8f113fc6ce346f00c71bf901add1502f",
+  "output": "7aeea8eb61dc30f336ca4c75488ee85d8f113fc6ce346f00c71bf901add1502f"
+ },
+ "gtav_recomp.192.cpp": {
+  "input": "43b79dbac1ce149a6510af394c234562a0e4f58ade792bda617eb61ade424ca4",
+  "output": "43b79dbac1ce149a6510af394c234562a0e4f58ade792bda617eb61ade424ca4"
+ },
+ "gtav_recomp.193.cpp": {
+  "input": "b8eb9940a4c5b09bae7dcec35f122a5399b8e06f7400921560b471e882b73c50",
+  "output": "b8eb9940a4c5b09bae7dcec35f122a5399b8e06f7400921560b471e882b73c50"
+ },
+ "gtav_recomp.194.cpp": {
+  "input": "9097548b7251d16ccee8bd9982b698773d0aa9ffdc5b309946165508fa8e1e02",
+  "output": "9097548b7251d16ccee8bd9982b698773d0aa9ffdc5b309946165508fa8e1e02"
+ },
+ "gtav_recomp.195.cpp": {
+  "input": "20450db14b395f024c86b819c308a647f1501aee2e30570e3a91d30840b383ae",
+  "output": "20450db14b395f024c86b819c308a647f1501aee2e30570e3a91d30840b383ae"
+ },
+ "gtav_recomp.196.cpp": {
+  "input": "f58ae034d727eba0bba15a950f6d7cfda25e4a02bb18a815fdd0e9f9661b90bf",
+  "output": "4f20d76630462a673b75592812f95f8ac274e899ce5d8da13dd1634ae0feeb52",
+  "edits": [
+   [
+    29605,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    29966,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r30.u32 = gtav::audio2::Align(r30.u32,r10.u32); }\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.197.cpp": {
+  "input": "d6ac2e0988a28264c29f23bbeca9d625665b2d2b2d0cee0dd5c69c981afecb1e",
+  "output": "d6ac2e0988a28264c29f23bbeca9d625665b2d2b2d0cee0dd5c69c981afecb1e"
+ },
+ "gtav_recomp.198.cpp": {
+  "input": "58649636673eb3355b72fedc745145972efec041e68af18342f09edd94a7b487",
+  "output": "58649636673eb3355b72fedc745145972efec041e68af18342f09edd94a7b487"
+ },
+ "gtav_recomp.199.cpp": {
+  "input": "307d3ee0354b9a4f14b4c8f1d48a186fc898880d0a58dd72faaf139229e4c9af",
+  "output": "307d3ee0354b9a4f14b4c8f1d48a186fc898880d0a58dd72faaf139229e4c9af"
+ },
+ "gtav_recomp.200.cpp": {
+  "input": "f36b1896223ddd4effe49671c626ccd3707ddaeca8cb5e691e8d09fdfaa04f5d",
+  "output": "f36b1896223ddd4effe49671c626ccd3707ddaeca8cb5e691e8d09fdfaa04f5d"
+ },
+ "gtav_recomp.201.cpp": {
+  "input": "c6d9751d050eb0681129c9763879e49da13592079f19491d8c2c3a08a118e22c",
+  "output": "c6d9751d050eb0681129c9763879e49da13592079f19491d8c2c3a08a118e22c"
+ },
+ "gtav_recomp.202.cpp": {
+  "input": "4a2a3cf86d968fdc984f34e309cfe3f7e5910b00c0c777b86b9d2f5d1330a9c2",
+  "output": "4a2a3cf86d968fdc984f34e309cfe3f7e5910b00c0c777b86b9d2f5d1330a9c2"
+ },
+ "gtav_recomp.203.cpp": {
+  "input": "2d1bd1521d01df91626b6cce65f0a6f0e35e718824503db9bc8d7093a20fb260",
+  "output": "2d1bd1521d01df91626b6cce65f0a6f0e35e718824503db9bc8d7093a20fb260"
+ },
+ "gtav_recomp.204.cpp": {
+  "input": "6669635226ad16dfefe0d9e6ca3b11d5adf91c9256fa24d1d52f440f4c21b656",
+  "output": "6669635226ad16dfefe0d9e6ca3b11d5adf91c9256fa24d1d52f440f4c21b656"
+ },
+ "gtav_recomp.205.cpp": {
+  "input": "febb7e60d658877024795a6b7c46fe6d9e143d54e89f60b75a419971b90ee547",
+  "output": "febb7e60d658877024795a6b7c46fe6d9e143d54e89f60b75a419971b90ee547"
+ },
+ "gtav_recomp.206.cpp": {
+  "input": "104d4b0a8252b5aab75f745ebb426d0c87cb615ac928b76d3279b9562ef34f86",
+  "output": "104d4b0a8252b5aab75f745ebb426d0c87cb615ac928b76d3279b9562ef34f86"
+ },
+ "gtav_recomp.207.cpp": {
+  "input": "5a71422abbff59b0a5cbcbaa685978fc35d3b649370e72fdfb15a6d094dd9ca4",
+  "output": "5a71422abbff59b0a5cbcbaa685978fc35d3b649370e72fdfb15a6d094dd9ca4"
+ },
+ "gtav_recomp.208.cpp": {
+  "input": "f2e2d70b5bfbf663d1a068c532a268edcf365f9e1e0622ba7e91433b760987ff",
+  "output": "f2e2d70b5bfbf663d1a068c532a268edcf365f9e1e0622ba7e91433b760987ff"
+ },
+ "gtav_recomp.209.cpp": {
+  "input": "edeb3a854773648e2efe93aa5fe423a2c3dbe625b1d6dad9a3d18940696b6634",
+  "output": "5a8e2078cd772c0827403c5cadb69a6f976d3c1a936425c850216d9437a02919",
+  "edits": [
+   [
+    29985,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    30240,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r5.u32 += gtav::audio2::delay-15; }\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.210.cpp": {
+  "input": "55502f24279d7d1e4252e1d07fe7a58bbeab566751117a6993e42da74d0d537e",
+  "output": "55502f24279d7d1e4252e1d07fe7a58bbeab566751117a6993e42da74d0d537e"
+ },
+ "gtav_recomp.211.cpp": {
+  "input": "3383256da741672462f62d3ba94da4fd4d699a0db3a80aedf2a9660f89796c60",
+  "output": "3383256da741672462f62d3ba94da4fd4d699a0db3a80aedf2a9660f89796c60"
+ },
+ "gtav_recomp.212.cpp": {
+  "input": "fd0aac03a214d479164a7785b9e5cba59f6837637f31f8b2036cd0a743a08b25",
+  "output": "fd0aac03a214d479164a7785b9e5cba59f6837637f31f8b2036cd0a743a08b25"
+ },
+ "gtav_recomp.213.cpp": {
+  "input": "69659d2e015a39dcf543b12b8c76b87c87f55eca04fd3dcec21b670ceb6d02c9",
+  "output": "69659d2e015a39dcf543b12b8c76b87c87f55eca04fd3dcec21b670ceb6d02c9"
+ },
+ "gtav_recomp.214.cpp": {
+  "input": "a33bc2ff433117f1b0e39975c1ed24bebe6a11da6abbc8d4ebae77cdbff80d67",
+  "output": "a33bc2ff433117f1b0e39975c1ed24bebe6a11da6abbc8d4ebae77cdbff80d67"
+ },
+ "gtav_recomp.215.cpp": {
+  "input": "ed2525a027d51970b98b313bfcce1ee83a874b44f4be2acd7af9c36ad1a2a0e5",
+  "output": "ed2525a027d51970b98b313bfcce1ee83a874b44f4be2acd7af9c36ad1a2a0e5"
+ },
+ "gtav_recomp.216.cpp": {
+  "input": "5a06f0587fbc7f6a6ce1fda9bca4cc00688a956b8fe51fdcbc7677f3e051e361",
+  "output": "5a06f0587fbc7f6a6ce1fda9bca4cc00688a956b8fe51fdcbc7677f3e051e361"
+ },
+ "gtav_recomp.217.cpp": {
+  "input": "4cf2884fb395fd9dfe9949bed362220654cc45648d68534e3dcc6c8623e85a24",
+  "output": "4cf2884fb395fd9dfe9949bed362220654cc45648d68534e3dcc6c8623e85a24"
+ },
+ "gtav_recomp.218.cpp": {
+  "input": "a956745dce4a769654ce0005116004f2c36a58aa6c5daf10bd77e585345a9547",
+  "output": "a956745dce4a769654ce0005116004f2c36a58aa6c5daf10bd77e585345a9547"
+ },
+ "gtav_recomp.219.cpp": {
+  "input": "e2f0c072a4471a7feb7ef18d782754140ada544bd7d4be0344c5719c70984e61",
+  "output": "e2f0c072a4471a7feb7ef18d782754140ada544bd7d4be0344c5719c70984e61"
+ },
+ "gtav_recomp.220.cpp": {
+  "input": "09ab90cd3c548a572e349f100690fb63450e3b1115ffbe48c5adc279c82a463b",
+  "output": "09ab90cd3c548a572e349f100690fb63450e3b1115ffbe48c5adc279c82a463b"
+ },
+ "gtav_recomp.221.cpp": {
+  "input": "45a24f17e44fff78ef8a958f01630371b6f1a513cd56b393a77ccd0bc9d4da18",
+  "output": "45a24f17e44fff78ef8a958f01630371b6f1a513cd56b393a77ccd0bc9d4da18"
+ },
+ "gtav_recomp.222.cpp": {
+  "input": "5d75e89410e4cafa639167cdd21f5a1bedb4dc788b580305cc97a2ffb4fb70b8",
+  "output": "d8b313644e6c98fde72010907f53ecf4ca8c5940a6eae056b60a58fe73fa98dd",
+  "edits": [
+   [
+    32462,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_832BC380(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    32465,
+    1,
+    [
+     [
+      32465,
+      16,
+      "core2_orig",
+      44
+     ]
+    ]
+   ],
+   [
+    32469,
+    1,
+    [
+     [
+      32469,
+      22,
+      "core2_orig",
+      85
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.223.cpp": {
+  "input": "5810c4bb1c194897d6af03dbc29f542418bab6802d610bffa0a64fa13be33dc0",
+  "output": "5810c4bb1c194897d6af03dbc29f542418bab6802d610bffa0a64fa13be33dc0"
+ },
+ "gtav_recomp.224.cpp": {
+  "input": "550d23b3d8f50128e78f5267878d7164128f8b5dbc454c262de1487d69dfb8e6",
+  "output": "550d23b3d8f50128e78f5267878d7164128f8b5dbc454c262de1487d69dfb8e6"
+ },
+ "gtav_recomp.225.cpp": {
+  "input": "36a156d035d5d9d129bd04d2de871ffa40c63c604dc4b424bff3ca147ee5ebb7",
+  "output": "36a156d035d5d9d129bd04d2de871ffa40c63c604dc4b424bff3ca147ee5ebb7"
+ },
+ "gtav_recomp.226.cpp": {
+  "input": "e9ad7aa9da76ff423ed1064ae7809b0cf137c16a7617996823225cbeba208246",
+  "output": "9a2321ca6fff144163cf159803573797d357e9461be2a64ac2c1b4a9979f7723",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    9934,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    10067,
+    1,
+    [
+     [
+      10067,
+      11,
+      "sea ? sea+4928 : (r11.s64 + 22792)",
+      2
+     ]
+    ]
+   ],
+   [
+    10069,
+    1,
+    [
+     [
+      10069,
+      11,
+      "sea ? sea : (r10.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    10208,
+    1,
+    [
+     [
+      10208,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.227.cpp": {
+  "input": "27c47273eae2e9f2e632b2be6e784c780d7c391c9c6a6541bd6df57d47f2f809",
+  "output": "27c47273eae2e9f2e632b2be6e784c780d7c391c9c6a6541bd6df57d47f2f809"
+ },
+ "gtav_recomp.228.cpp": {
+  "input": "96e9e4830504e428497a4d835590c8b2b1ad16f7f3325a486222961f9b6bda37",
+  "output": "96e9e4830504e428497a4d835590c8b2b1ad16f7f3325a486222961f9b6bda37"
+ },
+ "gtav_recomp.229.cpp": {
+  "input": "40b2f87e0069056a5d54b05fa03b7362b01edcf13e54ca0be06a7924dd4fcf66",
+  "output": "40b2f87e0069056a5d54b05fa03b7362b01edcf13e54ca0be06a7924dd4fcf66"
+ },
+ "gtav_recomp.230.cpp": {
+  "input": "0fdc1045b24e2a8c9c75896338e076afd46dc08f0a0e3ec864fe6c59bca7b2ea",
+  "output": "0fdc1045b24e2a8c9c75896338e076afd46dc08f0a0e3ec864fe6c59bca7b2ea"
+ },
+ "gtav_recomp.231.cpp": {
+  "input": "a321f064b887f31f4209e87ec04537169d55ec05cc7550f1dc96df3314378b1f",
+  "output": "a321f064b887f31f4209e87ec04537169d55ec05cc7550f1dc96df3314378b1f"
+ },
+ "gtav_recomp.232.cpp": {
+  "input": "6860d1d9eb3f4145114de13400eee83750f4fba637a0f412b9ddf839b59f9778",
+  "output": "6860d1d9eb3f4145114de13400eee83750f4fba637a0f412b9ddf839b59f9778"
+ },
+ "gtav_recomp.233.cpp": {
+  "input": "df2bb4eb19c92becc6a55bb09db1beb00a4c7dbae66e59cadca30876d8a6445f",
+  "output": "a694065c2d5b396400864f74f530fd91d09555249811ff819d6774b65831a0ae",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82F35DE8)\n",
+     "#define CORE3_sub_82F35DE8 __fast_sub_82F35DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82F35DE8 core3::leaf_82F35DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    35651,
+    1,
+    [
+     [
+      35651,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.234.cpp": {
+  "input": "3e3ff9211a003e8012946fa0996251a2a22bd8ba4695f123c646a35070fca36a",
+  "output": "3e3ff9211a003e8012946fa0996251a2a22bd8ba4695f123c646a35070fca36a"
+ },
+ "gtav_recomp.235.cpp": {
+  "input": "073d6d5bccc53093338fa52377d32609cea79834e888526faa44d515041e50b0",
+  "output": "073d6d5bccc53093338fa52377d32609cea79834e888526faa44d515041e50b0"
+ },
+ "gtav_recomp.236.cpp": {
+  "input": "b1baa2fd4446b36b1c509455aeea56f10756555ca1097e94de5b98844c19e227",
+  "output": "b1baa2fd4446b36b1c509455aeea56f10756555ca1097e94de5b98844c19e227"
+ },
+ "gtav_recomp.237.cpp": {
+  "input": "bcf853e2010454057f38a51310fe55efeac7380f7301c6d4b8e19bfc4984bf1e",
+  "output": "bcf853e2010454057f38a51310fe55efeac7380f7301c6d4b8e19bfc4984bf1e"
+ },
+ "gtav_recomp.238.cpp": {
+  "input": "368f255d731eee6b200ddb0cc0d6617e116f670a8ed8d3c24d151017555f8917",
+  "output": "368f255d731eee6b200ddb0cc0d6617e116f670a8ed8d3c24d151017555f8917"
+ },
+ "gtav_recomp.239.cpp": {
+  "input": "0786104bbd2b76eb7b20dbe865a5009a7c83cc4a83d97570caab69ba7242c1ed",
+  "output": "0786104bbd2b76eb7b20dbe865a5009a7c83cc4a83d97570caab69ba7242c1ed"
+ },
+ "gtav_recomp.240.cpp": {
+  "input": "0f84f67a45a07d7ba787c955a61d7c2c735b77877f42a62b609152e1d1f57ac8",
+  "output": "0f84f67a45a07d7ba787c955a61d7c2c735b77877f42a62b609152e1d1f57ac8"
+ },
+ "gtav_recomp.241.cpp": {
+  "input": "7d9c4f3158994e5fa660eea64b211e62766327b6523c51f4b5442ef112bc11e8",
+  "output": "7d9c4f3158994e5fa660eea64b211e62766327b6523c51f4b5442ef112bc11e8"
+ },
+ "gtav_recomp.242.cpp": {
+  "input": "5b52cd767a47745a0fd08d2db53b809796ab1c2388ad07b4565bb4029e49166c",
+  "output": "5b52cd767a47745a0fd08d2db53b809796ab1c2388ad07b4565bb4029e49166c"
+ },
+ "gtav_recomp.243.cpp": {
+  "input": "17daabf1e281e44f5f11708894bb8752d0ad8cd729e8bb82b3ddae8acee0cef7",
+  "output": "17daabf1e281e44f5f11708894bb8752d0ad8cd729e8bb82b3ddae8acee0cef7"
+ },
+ "gtav_recomp.244.cpp": {
+  "input": "0116c6a17b564799d17d5137507ad8b171f859334f3307f4314073e4a3db176d",
+  "output": "0116c6a17b564799d17d5137507ad8b171f859334f3307f4314073e4a3db176d"
+ },
+ "gtav_recomp.245.cpp": {
+  "input": "0b3efd1fcea607caa7e1716549f9c6c22d6e53d7e1bd64e2b1debc528693d9a7",
+  "output": "0b3efd1fcea607caa7e1716549f9c6c22d6e53d7e1bd64e2b1debc528693d9a7"
+ },
+ "gtav_recomp.246.cpp": {
+  "input": "3c70dc1fc8b384ec83ea46dbcb34b93d9a44db13ab4eeb935ca226ee5cd0025a",
+  "output": "3c70dc1fc8b384ec83ea46dbcb34b93d9a44db13ab4eeb935ca226ee5cd0025a"
+ },
+ "gtav_recomp.247.cpp": {
+  "input": "31a1bb2738a8a48df056ef9ba09c1548acd5bdcf6d97fbb032d9e8518302bbd3",
+  "output": "31a1bb2738a8a48df056ef9ba09c1548acd5bdcf6d97fbb032d9e8518302bbd3"
+ },
+ "gtav_recomp.248.cpp": {
+  "input": "de4a9fae1ed807e0f2606b3e43d49ecb4cc72488451064d0c1e52b27331225d3",
+  "output": "de4a9fae1ed807e0f2606b3e43d49ecb4cc72488451064d0c1e52b27331225d3"
+ },
+ "gtav_recomp.249.cpp": {
+  "input": "26f4a8f2940871998edae9dbc4aeb16dac2023d80983c847074be7450d3b35fe",
+  "output": "ae19fe6483c9c90918fabc46f821b06de0ee34c0cbbfb260bb19fc2c360df379",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_824C7A50(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r6) {\n",
+     {
+      "from": "gtav_recomp.260.cpp",
+      "start": 4281,
+      "count": 86
+     },
+     39827,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_824C7A50)\n",
+     "#define CORE3_sub_824C7A50 __fast_sub_824C7A50\n",
+     "#else\n",
+     "#define CORE3_sub_824C7A50 core3::leaf_824C7A50\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    31021,
+    1,
+    [
+     [
+      31021,
+      10,
+      "CORE3",
+      58
+     ]
+    ]
+   ],
+   [
+    31033,
+    1,
+    [
+     [
+      31033,
+      10,
+      "CORE3",
+      58
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.250.cpp": {
+  "input": "cbfb6f9280f7a752d6d414a8cb1f83beda5b4f897e377ce1a387479b61a8e165",
+  "output": "cbfb6f9280f7a752d6d414a8cb1f83beda5b4f897e377ce1a387479b61a8e165"
+ },
+ "gtav_recomp.251.cpp": {
+  "input": "8ecaef54a6bd61b403aa4f6f1d9bc65b22e1a5d83aad3d8cf6c71ab709b710f0",
+  "output": "8ecaef54a6bd61b403aa4f6f1d9bc65b22e1a5d83aad3d8cf6c71ab709b710f0"
+ },
+ "gtav_recomp.252.cpp": {
+  "input": "d2b87052b0c87c15390cb792551c3a3913ebf4ea1c6c6b7eb65a6d8c1fad2255",
+  "output": "670e05e0b8a66adad0938bd2fd92e81b5f3ed8756f0042859b727a164450cb33",
+  "edits": [
+   [
+    2,
+    3,
+    []
+   ],
+   [
+    1813,
+    3,
+    []
+   ]
+  ]
+ },
+ "gtav_recomp.253.cpp": {
+  "input": "3288ebe9fc951fd8033a5c9f8554ec199ca22d3c5db5c0d9c9fa652facb44f80",
+  "output": "6721032ca8ffedc41287cc9e3a06a5fc52a112d6a2724b237d089d3ff32d7514",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    32064,
+    0,
+    [
+     "static uint64_t full833D1CF0(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    32065,
+    0,
+    [
+     "  uint64_t result;\n",
+     "  if(gtav::FastTree(ctx, base, p_r3, p_r4, p_r1,false,result))return result;\n",
+     "  return full833D1CF0(ctx, base, p_r3, p_r4, p_r1);\n",
+     42072,
+     [
+      32064,
+      0,
+      "static uint64_t full",
+      99
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.254.cpp": {
+  "input": "44f10c1d3e73811cf775b26687e995b32cb4668b45f4d90449bcdb2eb09ec9c4",
+  "output": "89aea2818279b1618e53d75545c5f39b986f3f485fde9255c97112b4caab6ebe",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    34399,
+    0,
+    [
+     "static uint64_t full833D2A28(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    34400,
+    0,
+    [
+     "  uint64_t result;\n",
+     "  if(gtav::FastTree(ctx, base, p_r3, p_r4, p_r1,true,result))return result;\n",
+     "  return full833D2A28(ctx, base, p_r3, p_r4, p_r1);\n",
+     44082,
+     [
+      34399,
+      0,
+      "static uint64_t full",
+      99
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.255.cpp": {
+  "input": "334b201db7852185f1c64d40a7b1a7e29f59503d7ce6d3b20c6015ba513c6030",
+  "output": "334b201db7852185f1c64d40a7b1a7e29f59503d7ce6d3b20c6015ba513c6030"
+ },
+ "gtav_recomp.256.cpp": {
+  "input": "549d64a185e3d69c37a523b37c49cfdcbc0c349ee9ba5adb387c08698b61cf13",
+  "output": "549d64a185e3d69c37a523b37c49cfdcbc0c349ee9ba5adb387c08698b61cf13"
+ },
+ "gtav_recomp.257.cpp": {
+  "input": "97fd3d4ec8e318db25235f3945c9f546d11152810e96e9f5dcdc462b25e557c1",
+  "output": "97fd3d4ec8e318db25235f3945c9f546d11152810e96e9f5dcdc462b25e557c1"
+ },
+ "gtav_recomp.258.cpp": {
+  "input": "ff5ffcca0a091612dcb323256e9b5deb0b7e92eafd7f4d37c864b98759829d7c",
+  "output": "ff5ffcca0a091612dcb323256e9b5deb0b7e92eafd7f4d37c864b98759829d7c"
+ },
+ "gtav_recomp.259.cpp": {
+  "input": "b3b7dae58976394f0990b8c786034615aa7c8ae1b196b00d8dca85a5c5bf05b7",
+  "output": "b3b7dae58976394f0990b8c786034615aa7c8ae1b196b00d8dca85a5c5bf05b7"
+ },
+ "gtav_recomp.260.cpp": {
+  "input": "76b1ad2100bf3007515ca859df9da4a8fd0f876b41b871165f8476af16f21f95",
+  "output": "76b1ad2100bf3007515ca859df9da4a8fd0f876b41b871165f8476af16f21f95"
+ },
+ "gtav_recomp.261.cpp": {
+  "input": "1055134b6de595a62095e4317f5a3beb10362872f211d83386978e51b3e79870",
+  "output": "1055134b6de595a62095e4317f5a3beb10362872f211d83386978e51b3e79870"
+ },
+ "gtav_recomp.262.cpp": {
+  "input": "45513ded1f621c1dc6c510b0d2faeffac47fe862bb98b9fb4b0180f483e3c2a3",
+  "output": "45513ded1f621c1dc6c510b0d2faeffac47fe862bb98b9fb4b0180f483e3c2a3"
+ },
+ "gtav_recomp.263.cpp": {
+  "input": "c0177007ad3a90bef6836b49352be8acfdf480d649a982da36d17cdefdc64370",
+  "output": "c0177007ad3a90bef6836b49352be8acfdf480d649a982da36d17cdefdc64370"
+ },
+ "gtav_recomp.264.cpp": {
+  "input": "f05ab2f08e7747c82b711faa307f80b9eca71f55f05a11469ae46025c9b61633",
+  "output": "f05ab2f08e7747c82b711faa307f80b9eca71f55f05a11469ae46025c9b61633"
+ },
+ "gtav_recomp.265.cpp": {
+  "input": "0908f7c0101ac2484a085d385c6355ab65fcd6bbd4857635fa4f9e566a21c287",
+  "output": "fe3ecda08e1890232219d44302158c670d0111621d18ed01c5ec8fe6cc14a990",
+  "edits": [
+   [
+    2,
+    3,
+    []
+   ],
+   [
+    1167,
+    3,
+    []
+   ],
+   [
+    1196,
+    3,
+    []
+   ],
+   [
+    1231,
+    3,
+    []
+   ],
+   [
+    1265,
+    3,
+    []
+   ],
+   [
+    1328,
+    3,
+    []
+   ]
+  ]
+ },
+ "gtav_recomp.266.cpp": {
+  "input": "335647ce24696ae49c3a5c03236bbb61d98cd5d0a9a4f63841a1a9af204eb002",
+  "output": "335647ce24696ae49c3a5c03236bbb61d98cd5d0a9a4f63841a1a9af204eb002"
+ },
+ "gtav_recomp.267.cpp": {
+  "input": "ab298a1eb29c3e1bda84ca0324d294f1d78019ca384240d55e5eee24b00e9f4c",
+  "output": "ab298a1eb29c3e1bda84ca0324d294f1d78019ca384240d55e5eee24b00e9f4c"
+ },
+ "gtav_recomp.268.cpp": {
+  "input": "5f924c3fbcad6940d4cabec67435f7ef4133ebc15700619ce2c124b060b36d3a",
+  "output": "5f924c3fbcad6940d4cabec67435f7ef4133ebc15700619ce2c124b060b36d3a"
+ },
+ "gtav_recomp.269.cpp": {
+  "input": "a5fa962e6bfc911bd3a011c8357d33c9f1e8fb8cc4a9a2f9bdbcc51ac091a175",
+  "output": "a5fa962e6bfc911bd3a011c8357d33c9f1e8fb8cc4a9a2f9bdbcc51ac091a175"
+ },
+ "gtav_recomp.270.cpp": {
+  "input": "fd3e8ad5abea9a5922f33e45b3512dc10de620fc8601fef851b305b22070dfb4",
+  "output": "c9e94b7f8aefc9a580ec4f639af42e39d790022b60ff53ab4d5dc1a1d6747366",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_83234E90(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.352.cpp",
+      "start": 28553,
+      "count": 250
+     },
+     42477,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_83234E90)\n",
+     "#define CORE3_sub_83234E90 __fast_sub_83234E90\n",
+     "#else\n",
+     "#define CORE3_sub_83234E90 core3::leaf_83234E90\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    36479,
+    1,
+    [
+     "\t\n",
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_83234E90)\n",
+     [
+      36479,
+      0,
+      " ",
+      25
+     ],
+     "#else\n",
+     " ctx.r3.u64 = CORE3_sub_83234E90(ctx, base, ctx.r3.u64, ctx.r4.u64);\n",
+     "#endif\n",
+     42478
+    ]
+   ],
+   [
+    36504,
+    1,
+    [
+     "\t\n",
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_83234E90)\n",
+     [
+      36504,
+      0,
+      " ",
+      25
+     ],
+     "#else\n",
+     " ctx.r3.u64 = CORE3_sub_83234E90(ctx, base, ctx.r3.u64, ctx.r4.u64);\n",
+     "#endif\n",
+     42478
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.271.cpp": {
+  "input": "fc561d86501dcbe63da336a841dcf299705392abdc33fc2eb6fe4282d8c01018",
+  "output": "fc561d86501dcbe63da336a841dcf299705392abdc33fc2eb6fe4282d8c01018"
+ },
+ "gtav_recomp.272.cpp": {
+  "input": "33da1d36bd4cf650648ee4e882137b4fc8b42160c1c165c6426cce696d678765",
+  "output": "33da1d36bd4cf650648ee4e882137b4fc8b42160c1c165c6426cce696d678765"
+ },
+ "gtav_recomp.273.cpp": {
+  "input": "1f4ed43b216cb9434a3e556384d9659343a3e5010d8ac8f7e9104b545c2c38bb",
+  "output": "b83b35121f021911bac6fd44727f491118083da3ed4dc74cf6ec7f6059ed5f38",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_83234E90(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.352.cpp",
+      "start": 28553,
+      "count": 250
+     },
+     43218,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_83234E90)\n",
+     "#define CORE3_sub_83234E90 __fast_sub_83234E90\n",
+     "#else\n",
+     "#define CORE3_sub_83234E90 core3::leaf_83234E90\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    31793,
+    1,
+    [
+     [
+      31793,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.274.cpp": {
+  "input": "ef6b23e79c1743dc15fd6f75564948f0554d17f996cbc436783ca4021139ff4b",
+  "output": "ef6b23e79c1743dc15fd6f75564948f0554d17f996cbc436783ca4021139ff4b"
+ },
+ "gtav_recomp.275.cpp": {
+  "input": "ef54c91f84af8c1b6395cff6c623c8eb17931e0d77ffc487adfdab1e5fdef01c",
+  "output": "ef54c91f84af8c1b6395cff6c623c8eb17931e0d77ffc487adfdab1e5fdef01c"
+ },
+ "gtav_recomp.276.cpp": {
+  "input": "2443b26acd020e358e043d923828e562974f6b029d828de263cdd434759ae2a7",
+  "output": "2443b26acd020e358e043d923828e562974f6b029d828de263cdd434759ae2a7"
+ },
+ "gtav_recomp.277.cpp": {
+  "input": "d9241a86df35ef753ad3ea4b21a6f43fa0b048f9648aeddaa394b79f9d2ebe4d",
+  "output": "d9241a86df35ef753ad3ea4b21a6f43fa0b048f9648aeddaa394b79f9d2ebe4d"
+ },
+ "gtav_recomp.278.cpp": {
+  "input": "96236973cb2781019b4183029760a8bef43fa9fa27df109e9131de13212c5220",
+  "output": "6a5415bdc7b2a59087ef974e1f9ce4ff52291e669f2b7e073120ec06c0cf6dd5",
+  "edits": [
+   [
+    30313,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    30483,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r11.u32 = gtav::audio2::Align(r11.u32,r10.u32); }\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.279.cpp": {
+  "input": "5dcf6284a73cc91cc6dc5c4efaeb315af4b05c6dbd28700787d5dbe50f25849b",
+  "output": "5dcf6284a73cc91cc6dc5c4efaeb315af4b05c6dbd28700787d5dbe50f25849b"
+ },
+ "gtav_recomp.280.cpp": {
+  "input": "3ac19fde6c0fdd17dc01440cc4c71dc2bd6e148fd06cc607438f9e66305e4907",
+  "output": "70bce6b163d0147a3941df8ee16c210c6f1feda831164a8514578ba3ef486a2f",
+  "edits": [
+   [
+    2,
+    3,
+    []
+   ],
+   [
+    1244,
+    3,
+    []
+   ]
+  ]
+ },
+ "gtav_recomp.281.cpp": {
+  "input": "1c73113d204427e79a43d7d03c708cd4538c1a982af79e2ed6f1a6c10950b2ee",
+  "output": "1c73113d204427e79a43d7d03c708cd4538c1a982af79e2ed6f1a6c10950b2ee"
+ },
+ "gtav_recomp.282.cpp": {
+  "input": "69054167eb8e82bc1570cb4dea38ed0325cf4cac233699c1f0b27f2ddd416565",
+  "output": "69054167eb8e82bc1570cb4dea38ed0325cf4cac233699c1f0b27f2ddd416565"
+ },
+ "gtav_recomp.283.cpp": {
+  "input": "9caa01c1be68b079750c8d90829ef03f28a68be67554124984d83ed502da1336",
+  "output": "9caa01c1be68b079750c8d90829ef03f28a68be67554124984d83ed502da1336"
+ },
+ "gtav_recomp.284.cpp": {
+  "input": "43b786f5049b7aed09cdba473da48e833eed63be478fd57f34f9bed61f545c7d",
+  "output": "43b786f5049b7aed09cdba473da48e833eed63be478fd57f34f9bed61f545c7d"
+ },
+ "gtav_recomp.285.cpp": {
+  "input": "a82c67db13b70624c55f2cebb94aff7b36a7f3a2e45d6e432e6f91080813b936",
+  "output": "a82c67db13b70624c55f2cebb94aff7b36a7f3a2e45d6e432e6f91080813b936"
+ },
+ "gtav_recomp.286.cpp": {
+  "input": "23809de185b76a612874431a31fa40d50385182341019b01d956532c7d5dcb76",
+  "output": "23809de185b76a612874431a31fa40d50385182341019b01d956532c7d5dcb76"
+ },
+ "gtav_recomp.287.cpp": {
+  "input": "c5873c052b0a9254d08d405720d051e66c26cb74e77b962d2436ccb83cbc9769",
+  "output": "c5873c052b0a9254d08d405720d051e66c26cb74e77b962d2436ccb83cbc9769"
+ },
+ "gtav_recomp.288.cpp": {
+  "input": "87bd81cec94d65cb2581cf4a5cfd0056de67ff9459b3062f94d78379843a1c01",
+  "output": "87bd81cec94d65cb2581cf4a5cfd0056de67ff9459b3062f94d78379843a1c01"
+ },
+ "gtav_recomp.289.cpp": {
+  "input": "5e3fe418df6ca576661938cccf614fac2d392ec7d8d7c8a684f023132e026c85",
+  "output": "5e3fe418df6ca576661938cccf614fac2d392ec7d8d7c8a684f023132e026c85"
+ },
+ "gtav_recomp.290.cpp": {
+  "input": "d54dd07d191906d356eb17158591f0b086c4115c057d3306ff81258eea175073",
+  "output": "d54dd07d191906d356eb17158591f0b086c4115c057d3306ff81258eea175073"
+ },
+ "gtav_recomp.291.cpp": {
+  "input": "98f5d04f2c723a2bd7879e271cee01ffc2ea7e00a40fa5f14daaddeb6d35e1a5",
+  "output": "98f5d04f2c723a2bd7879e271cee01ffc2ea7e00a40fa5f14daaddeb6d35e1a5"
+ },
+ "gtav_recomp.292.cpp": {
+  "input": "4b585f5758a92ddb96cc4a6083a760fcda76b8e39185e449d55a9e52f7454950",
+  "output": "4b585f5758a92ddb96cc4a6083a760fcda76b8e39185e449d55a9e52f7454950"
+ },
+ "gtav_recomp.293.cpp": {
+  "input": "f0b753bd571817ec219ca570528ede0291c7ba6f1c7398d23d0bf76bc3774253",
+  "output": "f0b753bd571817ec219ca570528ede0291c7ba6f1c7398d23d0bf76bc3774253"
+ },
+ "gtav_recomp.294.cpp": {
+  "input": "19f261924a90d40b2489f9bb3df4f098e874c466b7fda07e5ba705cf5e4a0049",
+  "output": "19f261924a90d40b2489f9bb3df4f098e874c466b7fda07e5ba705cf5e4a0049"
+ },
+ "gtav_recomp.295.cpp": {
+  "input": "41f4085cd2d474717f4973da62f327c5768a35a577508488bf7ade075e326399",
+  "output": "41f4085cd2d474717f4973da62f327c5768a35a577508488bf7ade075e326399"
+ },
+ "gtav_recomp.296.cpp": {
+  "input": "26b35b6c298fec07ccbef2232c105779ba8a77ea7b1835f00402f76bbcb887db",
+  "output": "26b35b6c298fec07ccbef2232c105779ba8a77ea7b1835f00402f76bbcb887db"
+ },
+ "gtav_recomp.297.cpp": {
+  "input": "8adac9fed0ebd703df57e49d7a4f51889b351b4bbef2a39525728c76265013ac",
+  "output": "8adac9fed0ebd703df57e49d7a4f51889b351b4bbef2a39525728c76265013ac"
+ },
+ "gtav_recomp.298.cpp": {
+  "input": "c4987debcc30b6dacecf78904903f44bedec51ef30db233ca30b89144d738384",
+  "output": "c4987debcc30b6dacecf78904903f44bedec51ef30db233ca30b89144d738384"
+ },
+ "gtav_recomp.299.cpp": {
+  "input": "1362d78adc7f7e6b631ca99f27182b928aea92437c9536d18342058da96ebac5",
+  "output": "1362d78adc7f7e6b631ca99f27182b928aea92437c9536d18342058da96ebac5"
+ },
+ "gtav_recomp.300.cpp": {
+  "input": "f3aca08f71e3a92ce2890c6e321c9b50fbc88072725d26f73ad10217ba075a66",
+  "output": "f3aca08f71e3a92ce2890c6e321c9b50fbc88072725d26f73ad10217ba075a66"
+ },
+ "gtav_recomp.301.cpp": {
+  "input": "dca661926a63d8abae1edab0cdd3c3d95b65f8ff54cd1e6f327bc3edee1c327d",
+  "output": "dca661926a63d8abae1edab0cdd3c3d95b65f8ff54cd1e6f327bc3edee1c327d"
+ },
+ "gtav_recomp.302.cpp": {
+  "input": "7cd6edcc147899ddc1986105b9b02c9f293e137ec6a7badccd236875a5335e78",
+  "output": "7cd6edcc147899ddc1986105b9b02c9f293e137ec6a7badccd236875a5335e78"
+ },
+ "gtav_recomp.303.cpp": {
+  "input": "f04f98da333c6ef24cf8e2bbc27a33b7ae711f3b8e04af9ea137986cf768ac2d",
+  "output": "3e7134e606b60d9d49e3f6e1fd2063e4635f8b6c6d4a08b95d64690b2b45ce65",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_83547030)\n",
+     "#define CORE3_sub_83547030 __fast_sub_83547030\n",
+     "#else\n",
+     "#define CORE3_sub_83547030 core3::leaf_83547030\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    8921,
+    1,
+    [
+     [
+      8921,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    8936,
+    1,
+    [
+     [
+      8936,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9596,
+    1,
+    [
+     [
+      9596,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    12764,
+    1,
+    [
+     [
+      12764,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    13436,
+    1,
+    [
+     [
+      13436,
+      1,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    14617,
+    1,
+    [
+     [
+      14617,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    41220,
+    0,
+    [
+     [
+      41220,
+      11,
+      "void gtav_zstd_fast_reset(uint32_t);",
+      1
+     ],
+     [
+      41220,
+      11,
+      "bool gtav_zstd_try_fast(PPCContext&, uint8_t*, uint64_t, uint64_t*);",
+      1
+     ],
+     [
+      41220,
+      11,
+      "void gtav_zstd_fast_created(uint8_t*, uint32_t, uint64_t);",
+      1
+     ]
+    ]
+   ],
+   [
+    41222,
+    0,
+    [
+     "\tuint64_t zstd_status;\n",
+     "\tif (gtav_zstd_try_fast(ctx, base, p_r3, &zstd_status)) return zstd_status;\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.304.cpp": {
+  "input": "ee49ef559d3e612e56b5f66df1cb6540ae38b08b6ba2df34572f176359f36a00",
+  "output": "ee49ef559d3e612e56b5f66df1cb6540ae38b08b6ba2df34572f176359f36a00"
+ },
+ "gtav_recomp.305.cpp": {
+  "input": "6e6e88d63a9f47fdcb0c3c14912f7945bbeb987ceae204bad33a2c0809bb4e35",
+  "output": "5323875cc5052d87564ce955d39fea5a052dc446c3f7a3a497c24f2e3a450c53",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    9951,
+    1,
+    [
+     [
+      9951,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    11534,
+    1,
+    [
+     [
+      11534,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.306.cpp": {
+  "input": "ffe4ee6fa844414447ea44e8a8ac4cee349f567e35127af275bc04c326bace4b",
+  "output": "ffe4ee6fa844414447ea44e8a8ac4cee349f567e35127af275bc04c326bace4b"
+ },
+ "gtav_recomp.307.cpp": {
+  "input": "0a9b35cc8bb4031fe2cf703b0c7ee16421c7a3fe69575365cda023cd48c1bb97",
+  "output": "857d48f2acc3b6b6cbad6e3a47153cd935702d8929875b9311a9364c5d01dfd6",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_8352D180)\n",
+     "#define CORE3_sub_8352D180 __fast_sub_8352D180\n",
+     "#else\n",
+     "#define CORE3_sub_8352D180 core3::leaf_8352D180\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    4560,
+    1,
+    [
+     [
+      4560,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    4614,
+    1,
+    [
+     [
+      4614,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    4671,
+    1,
+    [
+     [
+      4671,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    4728,
+    1,
+    [
+     [
+      4728,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.308.cpp": {
+  "input": "9382203b21f73e7e64fa3bd7c02afe5e2a8a0471a5b2fa905bd4e12e809db5f1",
+  "output": "9382203b21f73e7e64fa3bd7c02afe5e2a8a0471a5b2fa905bd4e12e809db5f1"
+ },
+ "gtav_recomp.309.cpp": {
+  "input": "abbea434d530b3898468cf5de45ce87f1b298b7132aa1275d185f00adff01dd6",
+  "output": "7c4716613d99b378dafcf971bc8df2ed13469079b0ff9ebf50e36e2d021688a5",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    35113,
+    1,
+    [
+     [
+      35113,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    35121,
+    1,
+    [
+     [
+      35121,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.310.cpp": {
+  "input": "ea040691fc8d1c625eadc18dc0b0a89e98aa4d50b68c737fdec48ea28c521ba4",
+  "output": "ea040691fc8d1c625eadc18dc0b0a89e98aa4d50b68c737fdec48ea28c521ba4"
+ },
+ "gtav_recomp.311.cpp": {
+  "input": "915378cb005f069befc4f60420d5960319108d74394cad75cf868aa1086e02e2",
+  "output": "51e903f45cf710342f4cf862f5c4fad28126266de48595c71985be5e2405f75f",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    20180,
+    0,
+    [
+     "static uint64_t full82ED1BD8(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r4, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    20181,
+    0,
+    [
+     "  const auto result=full82ED1BD8(ctx, base, p_r4, p_r1);\n",
+     "  gtav::rates::Clamp(base,uint32_t(p_r4));\n",
+     "  return result;\n",
+     39394,
+     [
+      20180,
+      0,
+      "static uint64_t full",
+      84
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.312.cpp": {
+  "input": "831eea43f28151b6736fc3a9a1a7f7de307274a7a051d8c52313f8e2c5aabb0b",
+  "output": "831eea43f28151b6736fc3a9a1a7f7de307274a7a051d8c52313f8e2c5aabb0b"
+ },
+ "gtav_recomp.313.cpp": {
+  "input": "205c9146e19bba38adc47b4482538399a74fcf1d94f818de539494e0fa962af9",
+  "output": "205c9146e19bba38adc47b4482538399a74fcf1d94f818de539494e0fa962af9"
+ },
+ "gtav_recomp.314.cpp": {
+  "input": "bbf1d07f013dc423170b8a74314b8aff4143858b8ccf3e301d9ffa495bfb7773",
+  "output": "bbf1d07f013dc423170b8a74314b8aff4143858b8ccf3e301d9ffa495bfb7773"
+ },
+ "gtav_recomp.315.cpp": {
+  "input": "37d784ae1ccdd1bd9911d714dae05a03e403a255553dc4c24602ead634101e4a",
+  "output": "37d784ae1ccdd1bd9911d714dae05a03e403a255553dc4c24602ead634101e4a"
+ },
+ "gtav_recomp.316.cpp": {
+  "input": "dce2c2cd68de0c3a568828538827dad06a6db1c05807faf43113320dc97bb77f",
+  "output": "e6e1180d665270144d58b1d6327f3e8649c4ffffe33337393acdbd444f2e91df",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_837764B0(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5) {\n",
+     {
+      "from": "gtav_recomp.333.cpp",
+      "start": 40415,
+      "count": 84
+     },
+     43894,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_837764B0)\n",
+     "#define CORE3_sub_837764B0 __fast_sub_837764B0\n",
+     "#else\n",
+     "#define CORE3_sub_837764B0 core3::leaf_837764B0\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    39004,
+    1,
+    [
+     [
+      39004,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.317.cpp": {
+  "input": "ff494e1145f1dca687bc78dd60e6d51140bb05456fd652c1afd2252219312a11",
+  "output": "ff494e1145f1dca687bc78dd60e6d51140bb05456fd652c1afd2252219312a11"
+ },
+ "gtav_recomp.318.cpp": {
+  "input": "20783f2f214b7fadea6c6bc19e2a26c34bd894e5e670ed9d3f979b8fa8d26436",
+  "output": "20783f2f214b7fadea6c6bc19e2a26c34bd894e5e670ed9d3f979b8fa8d26436"
+ },
+ "gtav_recomp.319.cpp": {
+  "input": "1b9d45b5bf12a809317553150173ea2a555d4227774d2016695630c06f1c7665",
+  "output": "fd99fc32e9485a99816e312ab717a753f4e724dbb222451d4f4a1b3b8f983983",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82F35DE8)\n",
+     "#define CORE3_sub_82F35DE8 __fast_sub_82F35DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82F35DE8 core3::shared_82F35DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    28543,
+    1,
+    [
+     [
+      28543,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    28571,
+    1,
+    [
+     [
+      28571,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    28602,
+    1,
+    [
+     [
+      28602,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    28633,
+    1,
+    [
+     [
+      28633,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    28664,
+    1,
+    [
+     [
+      28664,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.320.cpp": {
+  "input": "c1c55fa024b4a57feb6898d3e11784ef4c10aec463a14ff416d8b5ceecc690d7",
+  "output": "c1c55fa024b4a57feb6898d3e11784ef4c10aec463a14ff416d8b5ceecc690d7"
+ },
+ "gtav_recomp.321.cpp": {
+  "input": "45580e6b858a684b10f282bc040df99b947d3a88ef1a0faa7fbfb77372ce1731",
+  "output": "45580e6b858a684b10f282bc040df99b947d3a88ef1a0faa7fbfb77372ce1731"
+ },
+ "gtav_recomp.322.cpp": {
+  "input": "e7ee307ca510e8f705d689567f1bd848eb684ba5625408ed6b6eb571bb49199f",
+  "output": "f1448368543418c92effedcd9ecb87608959e7e997103544774fa4c4e382bfb5",
+  "edits": [
+   [
+    42233,
+    0,
+    [
+     [
+      42233,
+      11,
+      "void gtav_zstd_fast_reset(uint32_t);",
+      1
+     ],
+     [
+      42233,
+      11,
+      "bool gtav_zstd_try_fast(PPCContext&, uint8_t*, uint64_t, uint64_t*);",
+      1
+     ],
+     [
+      42233,
+      11,
+      "void gtav_zstd_fast_created(uint8_t*, uint32_t, uint64_t);",
+      1
+     ]
+    ]
+   ],
+   [
+    42347,
+    0,
+    [
+     "\tgtav_zstd_fast_created(base, static_cast<uint32_t>(p_r6), r3.u64);\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.323.cpp": {
+  "input": "4bf95bfdff03587b77f32c1b8d437406c933209de89209bb8614f7aa98fefec6",
+  "output": "4bf95bfdff03587b77f32c1b8d437406c933209de89209bb8614f7aa98fefec6"
+ },
+ "gtav_recomp.324.cpp": {
+  "input": "46d897542edb4fad281605a2ee0eff12fa9a97199330a3ec19ef8106eee517f5",
+  "output": "46d897542edb4fad281605a2ee0eff12fa9a97199330a3ec19ef8106eee517f5"
+ },
+ "gtav_recomp.325.cpp": {
+  "input": "0d78fcdfcc6cec2831921fc9b3625d2776ca69160b16803dd6761ebabab5a80c",
+  "output": "0d78fcdfcc6cec2831921fc9b3625d2776ca69160b16803dd6761ebabab5a80c"
+ },
+ "gtav_recomp.326.cpp": {
+  "input": "cf6d65e4ad813f605d901e32bb3ab8dac62b7dcb054c28a09464e79621c9f942",
+  "output": "32502c13180aaae15ffce10033cdb20e7a4304b85276ad5a31f0a4d52d470f02",
+  "edits": [
+   [
+    34090,
+    54,
+    [
+     "    // TU27 broad-phase filter. The exact query path is separate.\n",
+     "    r5.u64 = 1u + ((3u * (r7.u32 & 3u)) >> 1);\n",
+     [
+      34106,
+      0,
+      "    if (!(r5.u32 & r8.u32)",
+      21
+     ],
+     "    r5.u64 = REX_LOAD_D_U32(r10.u32,16) & REX_LOAD_D_U32(r31.u32,104);\n",
+     "    r9.u64 = REX_LOAD_D_U32(r10.u32,20);\n",
+     "    if (!(r5.u32 && (r9.u32 & REX_LOAD_D_U32(r31.u32,96))) ||\n",
+     [
+      34106,
+      0,
+      "        (r9.u32 & REX_LOAD_D_U32(r31.u32,100))",
+      21
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.327.cpp": {
+  "input": "62f8560108bfe5f75b98e80b1a65319d1ec249c1c967be74490fa5409c12f8f8",
+  "output": "62f8560108bfe5f75b98e80b1a65319d1ec249c1c967be74490fa5409c12f8f8"
+ },
+ "gtav_recomp.328.cpp": {
+  "input": "03fe40945ba351cf7b625375559c74844939b79938d1a1b3cbcceffc2996a806",
+  "output": "03fe40945ba351cf7b625375559c74844939b79938d1a1b3cbcceffc2996a806"
+ },
+ "gtav_recomp.329.cpp": {
+  "input": "5f377a8593eb2ecdf7540ead5c4c6be3c70e6bb05a6e2c5dd8ef148b731f8357",
+  "output": "73188dd44ad8339973df523df34cda07c6355bfe156c042ae47520bf0b00ebfd",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "lod_interface",
+      4
+     ]
+    ]
+   ],
+   [
+    9497,
+    0,
+    [
+     "    float lod_original{}, lod_current{}; uint32_t lod_class{};\n"
+    ]
+   ],
+   [
+    10376,
+    0,
+    [
+     "\tlod_original = f9.f64; lod_class=r3.u32;\n",
+     [
+      10375,
+      10,
+      "LodThreshold(1, r29.u32, r3.u32, f11.f64, f12.f64, f31.f64, f9.f64",
+      3
+     ],
+     "\tlod_original -= float(f10.f64); lod_current=float(f9.f64)-float(f10.f64);\n"
+    ]
+   ],
+   [
+    10434,
+    0,
+    [
+     "\tif (lod_original != lod_current && ((float(f13.f64) <= lod_original*lod_original) != (float(f13.f64) <= lod_current*lod_current))) LodTransition(1,r29.u32,lod_class,lod_original,lod_current,f13.f64);\n"
+    ]
+   ],
+   [
+    10697,
+    0,
+    [
+     "\tlod_original = f9.f64; lod_class=r5.u32;\n",
+     [
+      10696,
+      10,
+      "LodThreshold(2, r29.u32, r5.u32, f13.f64, f10.f64, f27.f64, f9.f64",
+      3
+     ],
+     "\tif (lod_original != float(f9.f64) && ((float(f0.f64)<lod_original) != (float(f0.f64)<float(f9.f64)))) LodTransition(2,r29.u32,lod_class,lod_original,float(f9.f64),f0.f64);\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.330.cpp": {
+  "input": "786d55e5e6506b29bec0ee3848ce3b393b53014e6517b781861fba20525606cf",
+  "output": "786d55e5e6506b29bec0ee3848ce3b393b53014e6517b781861fba20525606cf"
+ },
+ "gtav_recomp.331.cpp": {
+  "input": "9f03df65d99cc9786862370ffdcca61184637489aa0f35c8a1f1eda8e6b6e1a9",
+  "output": "9f03df65d99cc9786862370ffdcca61184637489aa0f35c8a1f1eda8e6b6e1a9"
+ },
+ "gtav_recomp.332.cpp": {
+  "input": "37a2bded8f7d870b4173986ab103b2a12edacf5059d4f5d45c92b90fdd2e2db2",
+  "output": "37a2bded8f7d870b4173986ab103b2a12edacf5059d4f5d45c92b90fdd2e2db2"
+ },
+ "gtav_recomp.333.cpp": {
+  "input": "61e4582c42d775d5bb0da7f24eddaee868d3920ef2f033fa7212f7a89f6f8eb8",
+  "output": "61e4582c42d775d5bb0da7f24eddaee868d3920ef2f033fa7212f7a89f6f8eb8"
+ },
+ "gtav_recomp.334.cpp": {
+  "input": "5671cc578a340a9570c962f559a5d3c4e7a1e052520d16657311a7f827c14a75",
+  "output": "5671cc578a340a9570c962f559a5d3c4e7a1e052520d16657311a7f827c14a75"
+ },
+ "gtav_recomp.335.cpp": {
+  "input": "d9cf74679975aa437fc63aa3cb3e180365b7f88d7fd822356f85f20c7fe6c883",
+  "output": "d9cf74679975aa437fc63aa3cb3e180365b7f88d7fd822356f85f20c7fe6c883"
+ },
+ "gtav_recomp.336.cpp": {
+  "input": "2ee75112bd0dfc9643a4c7aac3a680149157237e5e2f357788f504c1d4148ea7",
+  "output": "2ee75112bd0dfc9643a4c7aac3a680149157237e5e2f357788f504c1d4148ea7"
+ },
+ "gtav_recomp.337.cpp": {
+  "input": "c5f3b217b2109067b89e3c65ff5ec0e34d16fd9bc61541ddb8db0c6d71cbcb51",
+  "output": "c5f3b217b2109067b89e3c65ff5ec0e34d16fd9bc61541ddb8db0c6d71cbcb51"
+ },
+ "gtav_recomp.338.cpp": {
+  "input": "5cddc4e4a129b3d32561ca23ba94072d8270a534ad56f922349e57412ef13961",
+  "output": "5cddc4e4a129b3d32561ca23ba94072d8270a534ad56f922349e57412ef13961"
+ },
+ "gtav_recomp.339.cpp": {
+  "input": "231dede5f4186608ecf1c6525d60570a97753a56fa1812fc1167b1119cf6d91a",
+  "output": "231dede5f4186608ecf1c6525d60570a97753a56fa1812fc1167b1119cf6d91a"
+ },
+ "gtav_recomp.340.cpp": {
+  "input": "6bf35926465dae7182e1d92fa93116b813b6ed8a021d02ad103effe743019b54",
+  "output": "dce6eefde8a318a80cb69e8128f3ca140d2b8ce3a0f28527cc22d7d0fc4629ef",
+  "edits": [
+   [
+    32420,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_832B26C8(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r6, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    32423,
+    1,
+    [
+     [
+      32423,
+      16,
+      "core2_orig",
+      80
+     ]
+    ]
+   ],
+   [
+    32427,
+    1,
+    [
+     [
+      32427,
+      22,
+      "core2_orig",
+      130
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.341.cpp": {
+  "input": "189b3f0285873cf7e6254028fe5072c8e27935a24d977361b829c5091a6a78c1",
+  "output": "189b3f0285873cf7e6254028fe5072c8e27935a24d977361b829c5091a6a78c1"
+ },
+ "gtav_recomp.342.cpp": {
+  "input": "da5f7ac0c7e8ad3ef8ddb9a01a30b25019867586632652e52b266ba3f20874ee",
+  "output": "da5f7ac0c7e8ad3ef8ddb9a01a30b25019867586632652e52b266ba3f20874ee"
+ },
+ "gtav_recomp.343.cpp": {
+  "input": "c1e77ab5f79321c90847ffc2d8e20e7c1c0f87abfbaf5ccfe2624a2e3dd5c47a",
+  "output": "d0a408310b8f0e1b1e78f2333ec098b352c9b1891af527507f75d01431d5bcdb",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "lod_interface",
+      4
+     ]
+    ]
+   ],
+   [
+    9967,
+    0,
+    [
+     "    float lod_original{}, lod_current{}; uint32_t lod_class{};\n"
+    ]
+   ],
+   [
+    10137,
+    0,
+    [
+     "\tlod_original = f6.f64; lod_class=r10.u32;\n",
+     [
+      10136,
+      10,
+      "LodThreshold(0, r31.u32, r10.u32, f8.f64, f9.f64, f12.f64, f6.f64",
+      3
+     ]
+    ]
+   ],
+   [
+    10148,
+    0,
+    [
+     "\tif ((lod_original + float(f31.f64)) != float(f4.f64) && ((float(f3.f64) <= (lod_original + float(f31.f64))*(lod_original + float(f31.f64))) != (float(f3.f64) <= float(f4.f64)*float(f4.f64)))) LodTransition(0,r31.u32,lod_class,(lod_original + float(f31.f64)),float(f4.f64),f3.f64);\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.344.cpp": {
+  "input": "99c39932732a57711296e5f2e68b6bd79262f4ea3e6f39e7531e23a100c3989c",
+  "output": "aba6e09d681fdb28c58974670534bf3dd8383afb4fd8d54f849fbc94e833c0b0",
+  "edits": [
+   [
+    33101,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_83525E00(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4, uint64_t p_r5, uint64_t p_r6, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    33104,
+    1,
+    [
+     [
+      33104,
+      16,
+      "core2_orig",
+      80
+     ]
+    ]
+   ],
+   [
+    33108,
+    1,
+    [
+     [
+      33108,
+      22,
+      "core2_orig",
+      130
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.345.cpp": {
+  "input": "39d645bbf691e5ee85d77d9b3118d7d9f95019e7c0be5b855713e220d8c2d25a",
+  "output": "39d645bbf691e5ee85d77d9b3118d7d9f95019e7c0be5b855713e220d8c2d25a"
+ },
+ "gtav_recomp.346.cpp": {
+  "input": "951fbd22891ceb31ccf95252f87765db4b90da7d4e416f1cf1146171cd547fc3",
+  "output": "951fbd22891ceb31ccf95252f87765db4b90da7d4e416f1cf1146171cd547fc3"
+ },
+ "gtav_recomp.347.cpp": {
+  "input": "42c26e13371cab37c2a97bf335afb16988d3616e50e20ba25f608166ef1cd7ab",
+  "output": "42c26e13371cab37c2a97bf335afb16988d3616e50e20ba25f608166ef1cd7ab"
+ },
+ "gtav_recomp.348.cpp": {
+  "input": "2a92a48af4f90d490312719f1786b23da9b5c7c12455c2e572cb97f971ba9b03",
+  "output": "6807c52353959f499e77d6043355f8661949d12bba050771cd6f0868e1abc8e1",
+  "edits": [
+   [
+    21796,
+    0,
+    [
+     "extern \"C\" uint64_t __core2_orig_82D850E8(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r6, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    21798,
+    1,
+    [
+     [
+      21798,
+      16,
+      "core2_orig",
+      46
+     ]
+    ]
+   ],
+   [
+    21801,
+    1,
+    [
+     [
+      21801,
+      22,
+      "core2_orig",
+      85
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.349.cpp": {
+  "input": "625445c49f2e8f1387270625837420a8b3ff242f7c8078a1b5b6120349e0b60d",
+  "output": "625445c49f2e8f1387270625837420a8b3ff242f7c8078a1b5b6120349e0b60d"
+ },
+ "gtav_recomp.350.cpp": {
+  "input": "cdd823799e62b257c0779b7caf4abda07751d5feb2cd3d0d173e1db49a706e9e",
+  "output": "501f6f495b6c8199348317143faa132327e0936e95bc696c9ab00a096afdc5ff",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_83234E90(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.352.cpp",
+      "start": 28553,
+      "count": 250
+     },
+     43670,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_83234E90)\n",
+     "#define CORE3_sub_83234E90 __fast_sub_83234E90\n",
+     "#else\n",
+     "#define CORE3_sub_83234E90 core3::leaf_83234E90\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    5321,
+    1,
+    [
+     [
+      5321,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.351.cpp": {
+  "input": "a2ce0dab3f083c2a6008b6c381af8ee314eec3507b50541b450b98e8305af2f1",
+  "output": "a2ce0dab3f083c2a6008b6c381af8ee314eec3507b50541b450b98e8305af2f1"
+ },
+ "gtav_recomp.352.cpp": {
+  "input": "31c2976df7981895f4a8492f30c7e85df33cbb31e51020e26a2e205b25ca20e2",
+  "output": "d465f29f78d9bcad2cc7ad033e2a1a50c1a8920b10b91ea45a44ddf15cb4a5ea",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     [
+      0,
+      10,
+      "shared.inc",
+      2
+     ],
+     [
+      0,
+      10,
+      "v3_shared",
+      4
+     ]
+    ]
+   ],
+   [
+    32910,
+    0,
+    [
+     "\tcore3::Dispatch v3log{uint32_t(r1_entry)-352u};\n"
+    ]
+   ],
+   [
+    33077,
+    0,
+    [
+     "\tv3log.record(0,r11.u32);\n"
+    ]
+   ],
+   [
+    33100,
+    0,
+    [
+     "\tif(v3log.fault(0,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,0,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33104,
+    0,
+    [
+     "\tv3log.record(1,r9.u32);\n"
+    ]
+   ],
+   [
+    33125,
+    0,
+    [
+     "\tif(v3log.fault(1,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,1,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33129,
+    0,
+    [
+     "\tv3log.record(2,r7.u32);\n"
+    ]
+   ],
+   [
+    33150,
+    0,
+    [
+     "\tif(v3log.fault(2,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,2,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33154,
+    0,
+    [
+     "\tv3log.record(3,r11.u32);\n"
+    ]
+   ],
+   [
+    33174,
+    0,
+    [
+     "\tif(v3log.fault(3,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,3,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33178,
+    0,
+    [
+     "\tv3log.record(4,r9.u32);\n"
+    ]
+   ],
+   [
+    33192,
+    0,
+    [
+     "\tif(v3log.fault(4,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,4,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33196,
+    0,
+    [
+     "\tv3log.record(5,r7.u32);\n"
+    ]
+   ],
+   [
+    33210,
+    0,
+    [
+     "\tif(v3log.fault(5,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,5,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33214,
+    0,
+    [
+     "\tv3log.record(6,r5.u32);\n"
+    ]
+   ],
+   [
+    33227,
+    0,
+    [
+     "\tif(v3log.fault(6,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,6,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33231,
+    0,
+    [
+     "\tv3log.record(7,r10.u32);\n"
+    ]
+   ],
+   [
+    33245,
+    0,
+    [
+     "\tif(v3log.fault(7,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,7,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33249,
+    0,
+    [
+     "\tv3log.record(8,r8.u32);\n"
+    ]
+   ],
+   [
+    33270,
+    0,
+    [
+     "\tif(v3log.fault(8,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,8,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33274,
+    0,
+    [
+     "\tv3log.record(9,r5.u32);\n"
+    ]
+   ],
+   [
+    33295,
+    0,
+    [
+     "\tif(v3log.fault(9,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,9,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33299,
+    0,
+    [
+     "\tv3log.record(10,r11.u32);\n"
+    ]
+   ],
+   [
+    33319,
+    0,
+    [
+     "\tif(v3log.fault(10,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,10,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ],
+   [
+    33323,
+    0,
+    [
+     "\tv3log.record(11,r9.u32);\n"
+    ]
+   ],
+   [
+    33344,
+    0,
+    [
+     "\tif(v3log.fault(11,r1.u32,ctr.u32)) [[unlikely]] core3::report(v3log,11,r1.u32,ctr.u32,r30.u32,r31.u32);\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.353.cpp": {
+  "input": "b06f2503bb0a8d9d25ccac3551cbb9c6427866dfb3dfa6b1ba67da075cc01e1b",
+  "output": "b06f2503bb0a8d9d25ccac3551cbb9c6427866dfb3dfa6b1ba67da075cc01e1b"
+ },
+ "gtav_recomp.354.cpp": {
+  "input": "de5f5dd107d148bf5e31e8be6fa7fd777bf5f1fa356d88ed6ea7cb7d47fd6306",
+  "output": "68bf772788d30ebfad87b8216d80f94b56892097fcaea2eb5d5dba11fcca6c13",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    574,
+    1,
+    [
+     [
+      574,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ],
+   [
+    9402,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    9528,
+    1,
+    [
+     [
+      9528,
+      11,
+      "sea ? sea : (r8.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    9548,
+    1,
+    [
+     [
+      9548,
+      10,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.355.cpp": {
+  "input": "7c48d813613d6a2ef8d4a4df5f2f2e3c2905d5de8f7d683caf0a1828b8077bc6",
+  "output": "7c48d813613d6a2ef8d4a4df5f2f2e3c2905d5de8f7d683caf0a1828b8077bc6"
+ },
+ "gtav_recomp.356.cpp": {
+  "input": "5796ed25d7041579954ebce211d86dc683df6bbf3d66ad99eee22efbe20d2996",
+  "output": "5796ed25d7041579954ebce211d86dc683df6bbf3d66ad99eee22efbe20d2996"
+ },
+ "gtav_recomp.357.cpp": {
+  "input": "243ad8965f8cba6e1fa235e87aeb559fcf66669a90341a0c671e4cb9a23b467e",
+  "output": "2140144dd84a35ad6fc4b65c2c6562826aaf82c57c67af94cd7e694d2ac83abb",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    9178,
+    0,
+    [
+     "static uint64_t full8274E840(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r1);\n"
+    ]
+   ],
+   [
+    9179,
+    0,
+    [
+     "  if(gtav::rates::SkipCube())return p_r3;\n",
+     "  return full8274E840(ctx, base, p_r3, p_r1);\n",
+     44063,
+     [
+      9178,
+      0,
+      "static uint64_t full",
+      84
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.358.cpp": {
+  "input": "11b903f766347b4f691787550b38b6638cd8efd496d08c323e8f186504bd1596",
+  "output": "11b903f766347b4f691787550b38b6638cd8efd496d08c323e8f186504bd1596"
+ },
+ "gtav_recomp.359.cpp": {
+  "input": "cb8dd4de34a997c067c7bb43c808a9041f6bd4c52210b67b9b29cf5d3749e6e9",
+  "output": "cb8dd4de34a997c067c7bb43c808a9041f6bd4c52210b67b9b29cf5d3749e6e9"
+ },
+ "gtav_recomp.360.cpp": {
+  "input": "cceb1dfe6112bf97f856ef950c4413982e6eb07e5b8105ea45f710829a978ab6",
+  "output": "6f4018e5668c88bb8b08b6382c5c92ca1e742cdff8ff13692317601a23671240",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    40804,
+    0,
+    [
+     "\tif(gtav::Constants(ctx,base,false))return;\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.361.cpp": {
+  "input": "d16a2172575206bc81434816ef25a199e951aa47c931089a91c37602dd0d580d",
+  "output": "d16a2172575206bc81434816ef25a199e951aa47c931089a91c37602dd0d580d"
+ },
+ "gtav_recomp.362.cpp": {
+  "input": "67f5621d445207ba7424b2a6ddf481a80a3c56d49a9a5ab3257082dca39e8493",
+  "output": "67f5621d445207ba7424b2a6ddf481a80a3c56d49a9a5ab3257082dca39e8493"
+ },
+ "gtav_recomp.363.cpp": {
+  "input": "c910c7e3d2330e72929fd8a0b5d881e991cafecdee4c16ea89f15074a11ed62d",
+  "output": "3e087a2549ed7da5e78167bb7f8a1812065816c7f7639fb1bf33c734cdad8ecc",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    43010,
+    0,
+    [
+     "\tif(gtav::Constants(ctx,base,true))return;\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.364.cpp": {
+  "input": "48dd243eac48e5bdcafb516411b433f417fd80b0691f8c59ff6268842c28b402",
+  "output": "a32a8e88ac0ec1b931cbca7821f0f3947c6729247225fb208d0870ad1069b034",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_LOCAL) || defined(CORE3_DISABLE_8352D180)\n",
+     "#define CORE3_sub_8352D180 __fast_sub_8352D180\n",
+     "#else\n",
+     "#define CORE3_sub_8352D180 core3::leaf_8352D180\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    7532,
+    1,
+    [
+     [
+      7532,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    7578,
+    1,
+    [
+     [
+      7578,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ],
+   [
+    7806,
+    1,
+    [
+     [
+      7806,
+      10,
+      "CORE3",
+      50
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.365.cpp": {
+  "input": "4588dc12b85a5530cd09a91ec36db9f38a025df6957c3d952bd03f025f94f117",
+  "output": "4588dc12b85a5530cd09a91ec36db9f38a025df6957c3d952bd03f025f94f117"
+ },
+ "gtav_recomp.366.cpp": {
+  "input": "89aa3aedb4af275331da6af5d7623f5d802955025c30992d33edc2c8a2608326",
+  "output": "187837b60435d7cf76e96ec0d5b6b1e18ccc280679b244f5421d0cdb174c8ccd",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "namespace core3 {\n",
+     "[[gnu::always_inline]] static inline uint64_t leaf_82223720(PPCContext& __restrict ctx, uint8_t* base, uint64_t p_r3, uint64_t p_r4) {\n",
+     {
+      "from": "gtav_recomp.305.cpp",
+      "start": 28,
+      "count": 105
+     },
+     42517,
+     "#if defined(CORE3_DISABLE_NX) || defined(CORE3_DISABLE_82223720)\n",
+     "#define CORE3_sub_82223720 __fast_sub_82223720\n",
+     "#else\n",
+     "#define CORE3_sub_82223720 core3::leaf_82223720\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    24175,
+    1,
+    [
+     [
+      24175,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.367.cpp": {
+  "input": "b99da7ca9a285c37381fcc796a581f2cba07de70f7c872eb98f37edb6bc4a48f",
+  "output": "b99da7ca9a285c37381fcc796a581f2cba07de70f7c872eb98f37edb6bc4a48f"
+ },
+ "gtav_recomp.368.cpp": {
+  "input": "5b911adbe3ccf83e002ef190b66f4244cdf07dfaf7cc51a0227dd898980b2a8f",
+  "output": "68dc5e56fa5f89303ab8219d9e966587870bdf731c9677fcc97f53b01d3d2185",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "extern \"C\" unsigned gtav_flood_view() noexcept;\n"
+    ]
+   ],
+   [
+    8494,
+    0,
+    [
+     "\tconst uint32_t sea=gtav_flood_view();\n"
+    ]
+   ],
+   [
+    8801,
+    1,
+    [
+     [
+      8801,
+      11,
+      "sea ? sea : (r10.s64 + -28992)",
+      2
+     ]
+    ]
+   ],
+   [
+    8923,
+    1,
+    [
+     [
+      8923,
+      11,
+      "sea ? sea+4992 : ",
+      32
+     ]
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.369.cpp": {
+  "input": "9524d252b4fdd6249c6c2929beb6cf12131677a1332af9f46344040f99412409",
+  "output": "9524d252b4fdd6249c6c2929beb6cf12131677a1332af9f46344040f99412409"
+ },
+ "gtav_recomp.370.cpp": {
+  "input": "444d7233445ac7ae6dca2e4b21405e3228eee06103b30ad79eb505337de44969",
+  "output": "82ac3eac034e298e4f7334f210d755fdd58ad0bf214d57f0d9e73036cbda9084",
+  "edits": [
+   [
+    30266,
+    0,
+    [
+     "#include \"stage2_audio.h\"\n"
+    ]
+   ],
+   [
+    30670,
+    0,
+    [
+     "\tif (gtav::audio2::Enabled(base)) { r8.u32 += gtav::audio2::window-15; }\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.371.cpp": {
+  "input": "56f1c75b151329e0f7dca5f3014ea158e2cec63f4df399b9786a27ed3f84d439",
+  "output": "56f1c75b151329e0f7dca5f3014ea158e2cec63f4df399b9786a27ed3f84d439"
+ },
+ "gtav_recomp.372.cpp": {
+  "input": "c7806ce2eea903848fd076be878701816549fdaede9cabda68219a29fc9d04b5",
+  "output": "c7806ce2eea903848fd076be878701816549fdaede9cabda68219a29fc9d04b5"
+ },
+ "gtav_recomp.373.cpp": {
+  "input": "14baeb3c791b2fa7e85415f55f08c36ce86c3e0c1898a450ee07a564cf8a5094",
+  "output": "f51b3c6a2f65f3d55695c79142adb1716b1a6c6985f3d3f31bf07269b613d4e5",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "pause_route",
+      4
+     ]
+    ]
+   ],
+   [
+    890,
+    1,
+    [
+     "\t// sub_822ACB90 supplies either the current button list or the global\n",
+     " // default at 0x839F74D4. Private movie targets use r4 != 0 and stay untouched.\n",
+     " const int hintMode=p_r4==0 ? pause2::footer.load() : -1;\n",
+     " const pause2::Prompts plan(hintMode);\n",
+     " uint32_t entries[4]={};\n",
+     " constexpr uint32_t defaults=0x839F74D4u;\n",
+     " auto collect=[&](uint32_t list){\n",
+     "   return list && plan.count && plan.gather(REX_LOAD_D_U32(list,0),\n",
+     "      REX_LOAD_D_U16(list,4),[&](uint32_t at){return uint32_t(REX_LOAD_D_U32(at,0));},entries);\n",
+     " };\n",
+     " bool ownFooter=collect(p_r3);\n",
+     " if(!ownFooter&&p_r3!=defaults&&collect(defaults)){ownFooter=true;p_r3=defaults;}\n",
+     " // Never emit an unrelated global list in a corrective retry.\n",
+     " if(pause2::forceHints&&!ownFooter)return 0;\n",
+     [
+      890,
+      0,
+      " ",
+      15
+     ]
+    ]
+   ],
+   [
+    933,
+    1,
+    [
+     [
+      933,
+      11,
+      "ownFooter?plan.count:",
+      28
+     ]
+    ]
+   ],
+   [
+    955,
+    1,
+    [
+     [
+      955,
+      11,
+      "ownFooter?entries[r25.u32]:r29.u64+",
+      9
+     ]
+    ]
+   ],
+   [
+    961,
+    1,
+    [
+     [
+      961,
+      10,
+      "ownFooter?1:",
+      48
+     ]
+    ]
+   ],
+   [
+    1031,
+    1,
+    [
+     [
+      1031,
+      11,
+      "ownFooter?plan.count:",
+      28
+     ]
+    ]
+   ],
+   [
+    1073,
+    1,
+    [
+     [
+      1073,
+      11,
+      " && !pause2::forceHints",
+      21
+     ]
+    ]
+   ],
+   [
+    1406,
+    0,
+    [
+     "\tpause2::drawnHints=ownFooter?hintMode:-1;\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.374.cpp": {
+  "input": "eb68bfde79f6fb8fe5e63c120a716f050306bb93ff2c7d26334e2ee76186ff59",
+  "output": "eb68bfde79f6fb8fe5e63c120a716f050306bb93ff2c7d26334e2ee76186ff59"
+ },
+ "gtav_recomp.375.cpp": {
+  "input": "2ecc390fb90196eb089496019b7af72f446cf12abfa6b1e98ce3e34491354720",
+  "output": "2ecc390fb90196eb089496019b7af72f446cf12abfa6b1e98ce3e34491354720"
+ },
+ "gtav_recomp.376.cpp": {
+  "input": "629cb7a2f0a51e1d31ed87dc205499665e07c237d75d250539d4880394539a0e",
+  "output": "629cb7a2f0a51e1d31ed87dc205499665e07c237d75d250539d4880394539a0e"
+ },
+ "gtav_recomp.377.cpp": {
+  "input": "89831d424f6f09ea5a0821ee73aa5c430aced07d579bf391fe9c7dfb6e42a73f",
+  "output": "89831d424f6f09ea5a0821ee73aa5c430aced07d579bf391fe9c7dfb6e42a73f"
+ },
+ "gtav_recomp.378.cpp": {
+  "input": "ef98288d03a06f1ea55dad99d97cbd943ba28d618919f6713bc75b3cea679107",
+  "output": "ef98288d03a06f1ea55dad99d97cbd943ba28d618919f6713bc75b3cea679107"
+ },
+ "gtav_recomp.379.cpp": {
+  "input": "4a409423c52896c9a3597bca275207bcb846cf28390efa49f41be4c0edc33d4e",
+  "output": "4a409423c52896c9a3597bca275207bcb846cf28390efa49f41be4c0edc33d4e"
+ },
+ "gtav_recomp.380.cpp": {
+  "input": "9c8ada27749731314b82135f2419199ef89ef035e8eb78e7eda4efdc50748cd9",
+  "output": "9c8ada27749731314b82135f2419199ef89ef035e8eb78e7eda4efdc50748cd9"
+ },
+ "gtav_recomp.381.cpp": {
+  "input": "4e1adcb7bdd3d37b3e897d5a99305279da3891401a563e3caaf080340297e64d",
+  "output": "4e1adcb7bdd3d37b3e897d5a99305279da3891401a563e3caaf080340297e64d"
+ },
+ "gtav_recomp.382.cpp": {
+  "input": "fd10333b1399f5c9778dcbb175ac42700692e327610bef1c777aaf9db2d11c9e",
+  "output": "fd10333b1399f5c9778dcbb175ac42700692e327610bef1c777aaf9db2d11c9e"
+ },
+ "gtav_recomp.383.cpp": {
+  "input": "5f5cc83fcda2bc99174706336504e33d025562c5cbb8b912a60a455e061dbb1a",
+  "output": "5f5cc83fcda2bc99174706336504e33d025562c5cbb8b912a60a455e061dbb1a"
+ },
+ "gtav_recomp.384.cpp": {
+  "input": "300f4dcde5d34018012196734427b48ac7ffa75fdc709d5c8abd4d3d050c5eb7",
+  "output": "300f4dcde5d34018012196734427b48ac7ffa75fdc709d5c8abd4d3d050c5eb7"
+ },
+ "gtav_recomp.385.cpp": {
+  "input": "3ea5340918d43ea1f6e58300a5387b02af5c8bd3b1f5b860d06c81613417a163",
+  "output": "3ea5340918d43ea1f6e58300a5387b02af5c8bd3b1f5b860d06c81613417a163"
+ },
+ "gtav_recomp.386.cpp": {
+  "input": "76432ee757b9a731aba15494aa91c48120f4395e2c5c63bbc1a1be78bd6e3aa5",
+  "output": "7c3fe6763596906c9dc364090da753b9615cdeb4612fae744984cfe195677695",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     [
+      0,
+      10,
+      "opt12/bridge",
+      4
+     ]
+    ]
+   ],
+   [
+    34895,
+    0,
+    [
+     "\tif(gtav::TryNative834260A0(ctx,base))return;\n"
+    ]
+   ],
+   [
+    35225,
+    0,
+    [
+     "// Private VM stack, top register forwarded for consecutive reductions.\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    simde__m128i lsnxTop{};\n",
+     "    bool lsnxForward;\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    35226,
+    0,
+    [
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxForward=false;\n",
+     "lsnxContinue:\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    38927,
+    1,
+    [
+     [
+      38927,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      38927,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    38936,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v55.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      38936,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    38945,
+    1,
+    [
+     [
+      38945,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      38945,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    38954,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v52.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      38954,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    38963,
+    1,
+    [
+     [
+      38963,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      38963,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    38972,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v49.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      38972,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    38981,
+    1,
+    [
+     [
+      38981,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      38981,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    38992,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v46.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      38992,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39001,
+    1,
+    [
+     [
+      39001,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39001,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39012,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v43.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39012,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39021,
+    1,
+    [
+     [
+      39021,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39021,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39029,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v40.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39029,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39417,
+    1,
+    [
+     [
+      39417,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39417,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39426,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v59.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39426,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39435,
+    1,
+    [
+     [
+      39435,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39435,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39444,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v56.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39444,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39453,
+    1,
+    [
+     [
+      39453,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39453,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39462,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v53.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39462,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39471,
+    1,
+    [
+     [
+      39471,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39471,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39480,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v50.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39480,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39489,
+    1,
+    [
+     [
+      39489,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39489,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39498,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v47.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39498,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ],
+   [
+    39507,
+    1,
+    [
+     [
+      39507,
+      45,
+      "",
+      1
+     ],
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "        lsnxForward ? lsnxTop :\n",
+     "#endif\n",
+     [
+      39507,
+      0,
+      "       ",
+      128
+     ]
+    ]
+   ],
+   [
+    39518,
+    1,
+    [
+     "\t\n",
+     "#if defined(__aarch64__) && !defined(LSNX_ORIGINAL_VMX)\n",
+     "    lsnxTop=simde_mm_load_si128((simde__m128i*)v43.u8);\n",
+     "    lsnxForward=(r31.u32-r1.u32-496u)<=4448u;\n",
+     "    goto lsnxContinue;\n",
+     "#else\n",
+     [
+      39518,
+      0,
+      "    ",
+      19
+     ],
+     "#endif\n"
+    ]
+   ]
+  ]
+ },
+ "gtav_recomp.387.cpp": {
+  "input": "aea50696df2d81ea43618361e40c80374d79e3eb5b9d068a05ff063daaec865e",
+  "output": "d32c77dfd8409cc15634ea47f1a01cc4f088644d90d04f3b9d96cf6aebc79568",
+  "edits": [
+   [
+    1,
+    0,
+    [
+     [
+      0,
+      10,
+      "policy",
+      4
+     ],
+     [
+      0,
+      10,
+      "v3_leaf",
+      4
+     ],
+     "#if defined(CORE3_DISABLE_PILOT) || defined(CORE3_DISABLE_82802DE8)\n",
+     "#define CORE3_sub_82802DE8 __fast_sub_82802DE8\n",
+     "#else\n",
+     "#define CORE3_sub_82802DE8 core3::leaf_82802DE8\n",
+     "#endif\n"
+    ]
+   ],
+   [
+    12021,
+    1,
+    [
+     [
+      12021,
+      10,
+      "CORE3",
+      42
+     ]
+    ]
+   ]
+  ]
+ }
+}

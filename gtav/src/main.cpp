@@ -14,6 +14,6 @@ extern "C" const rex::PPCImageInfo* gtav_game_image_config();
 #include "generated/default/gtav_init.h"
 #endif
 
-#include "gtav_app.h"
+#include <gtav_app.h>
 
 REX_DEFINE_APP(gtav, GtavApp::Create)

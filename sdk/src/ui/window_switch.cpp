@@ -197,7 +197,7 @@ static_assert(kButtonA == HidNpadButton_A && kButtonB == HidNpadButton_B &&
                   kButtonRight == HidNpadButton_Right && kButtonBottom == HidNpadButton_Down,
               "switch_imgui_input.h: the bits do not match libnx HidNpadButton");
 
-void ReadUiEntry(UiEntry& output, float touch_to_logical_x, float touch_to_logical_y) {
+void ReadUiEntry(UiEntry& output, float, float) {
   // Only called by ImGuiDrawer::Draw, on the UI thread, so the state can be
   // static. The PadState is our own: the game's input driver reads its own from
   // the guest threads, and HID shared memory can be read from several threads at
@@ -208,7 +208,6 @@ void ReadUiEntry(UiEntry& output, float touch_to_logical_x, float touch_to_logic
     // Reference-counted in libnx: the menu does not depend on the input driver
     // having started HID first.
     hidInitialize();
-    hidInitializeTouchScreen();
     padInitializeAny(&gamepad);
     prepared = true;
   }
@@ -225,13 +224,6 @@ void ReadUiEntry(UiEntry& output, float touch_to_logical_x, float touch_to_logic
     output.stick_left_y = left.y;
     output.stick_right_x = right.x;
     output.stick_right_y = right.y;
-  }
-
-  HidTouchScreenState touch{};
-  if (hidGetTouchScreenStates(&touch, 1) != 0 && touch.count > 0) {
-    output.touching = true;
-    output.touch_x = float(touch.touches[0].x) * touch_to_logical_x;
-    output.touch_y = float(touch.touches[0].y) * touch_to_logical_y;
   }
 }
 

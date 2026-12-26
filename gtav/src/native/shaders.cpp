@@ -9,6 +9,7 @@
 
 #include "shaders.h"
 #include "safe_read.h"
+#include "solar_shader_inputs.h"
 #include "shader_compiler.h"
 
 #include <rex/cvar.h>
@@ -40,6 +41,9 @@ extern "C" bool rex_shader_float_constant_bitmap(bool pixel, const uint32_t* uco
 extern "C" uint32_t rex_shader_texture_fetch_mask(bool pixel, const uint32_t* ucode_dwords, uint32_t dword_count);
 extern "C" uint32_t rex_shader_ucode_flags(bool pixel, const uint32_t* ucode_dwords, uint32_t dword_count);
 
+REXCVAR_DEFINE_BOOL(gtav_native_solar_input_contract, false, "GTAV",
+                    "Restart: include known solar shader constant registers and texture slots in guest capture.");
+
 namespace gtav::native {
 namespace {
 
@@ -51,14 +55,26 @@ std::unordered_map<uint32_t, uint64_t> g_object_ucode_hash;  // -> microcode has
 std::unordered_map<uint32_t, const ConstantUse*> g_object_consts;  // -> float constant registers it reads
 // Interned by microcode hash and never freed: lookups hand out plain pointers.
 std::unordered_map<uint64_t, std::unique_ptr<ConstantUse>> g_constant_uses;
+// Solar contracts are keyed by the exact shader container they were checked against.
+std::unordered_map<uint64_t, std::unique_ptr<ConstantUse>> g_solar_constant_uses;
 const ConstantUse g_all_constants;
 
-const ConstantUse* MakeConstantUse(bool pixel, const uint8_t* ucode, uint32_t size, uint64_t ucode_hash) {
-  auto& slot = g_constant_uses[ucode_hash ^ (pixel ? 1 : 0)];
+const ConstantUse* MakeConstantUse(bool pixel, const uint8_t* ucode, uint32_t size, uint64_t ucode_hash,
+                                   uint64_t hash) {
+  static const bool solar_contract = REXCVAR_GET(gtav_native_solar_input_contract);
+  const auto* solar = solar_contract ? FindSolarShaderInputs(hash) : nullptr;
+  auto& slot = solar ? g_solar_constant_uses[hash] : g_constant_uses[ucode_hash ^ (pixel ? 1 : 0)];
   if (slot) return slot.get();
   uint64_t bits[4];
+  uint64_t added_constants[4] = {};
   auto use = std::make_unique<ConstantUse>();
   if (size >= 4 && rex_shader_float_constant_bitmap(pixel, reinterpret_cast<const uint32_t*>(ucode), size / 4, bits)) {
+    if (solar) {
+      for (uint32_t i = 0; i < 4; ++i) {
+        added_constants[i] = solar->constants[i] & ~bits[i];
+        bits[i] |= solar->constants[i];
+      }
+    }
     use->runs.clear();
     use->count = 0;
     for (uint32_t r = 0; r < 256; r++) {
@@ -77,6 +93,12 @@ const ConstantUse* MakeConstantUse(bool pixel, const uint8_t* ucode, uint32_t si
     use->kills = flags & 1;
     use->writes_depth = flags & 2;
     use->memexport = flags & 4;
+  }
+  if (solar) {
+    const uint32_t added_textures = solar->textures & ~use->texture_mask;
+    use->texture_mask |= solar->textures;
+    REXLOG_INFO("[diag:SHADERS] event=solar_input_contract shader={:016X} pixel={} added_constants={:016X}/{:016X}/{:016X}/{:016X} added_textures={:08X}",
+                hash, pixel, added_constants[0], added_constants[1], added_constants[2], added_constants[3], added_textures);
   }
   slot = std::move(use);
   return slot.get();
@@ -125,7 +147,7 @@ void OnCreate(const uint8_t* base, uint32_t container, uint32_t object, bool pix
     g_object_hash[object] = hash;
     g_object_ucode_hash[object] = ucode_hash;
     g_object_consts[object] = ucode_offset + ucode_size <= size
-                                  ? MakeConstantUse(pixel, c + ucode_offset, ucode_size, ucode_hash)
+                                  ? MakeConstantUse(pixel, c + ucode_offset, ucode_size, ucode_hash, hash)
                                   : &g_all_constants;
     g_ucode_container[ucode_hash] = hash;
     g_generation.fetch_add(1, std::memory_order_release);

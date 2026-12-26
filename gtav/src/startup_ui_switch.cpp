@@ -1,3 +1,5 @@
+#include <rex/gtav_port_version.h>
+#include "startup_strings.h"
 // Standalone software framebuffer. No guest/GPU renderer exists while this is open.
 #include "startup_profile.h"
 #include "switch_user_storage.h"
@@ -10,7 +12,7 @@
 #include <utility>
 #define STBTT_STATIC
 #define STB_TRUETYPE_IMPLEMENTATION
-#include "../../sdk/thirdparty/imgui/imstb_truetype.h"
+#include <imgui/imstb_truetype.h>
 namespace gtav::startup {
 namespace {
 using Clock=std::chrono::steady_clock;
@@ -27,13 +29,21 @@ struct Pad {
  void Poll(){padUpdate(&pad);}
 };
 struct Display {
- Framebuffer fb{};bool created=false,pl=false;stbtt_fontinfo font{};u32* px=nullptr;u32 stride=0;
+ Framebuffer fb{};bool created=false,pl=false;stbtt_fontinfo font{},extra{};bool extraReady=false;u32* px=nullptr;u32 stride=0;
  bool Open(){
   auto r=framebufferCreate(&fb,nwindowGetDefault(),W,H,PIXEL_FORMAT_RGBA_8888,2);
   if(R_FAILED(r))return false;created=true;
   if(R_FAILED(framebufferMakeLinear(&fb)))return false;
   if(R_FAILED(plInitialize(PlServiceType_User)))return false;pl=true;
   PlFontData data{};
+  if(uiLanguage>=7&&uiLanguage<=9){
+   auto type=uiLanguage==7?PlSharedFontType_KO:uiLanguage==8?PlSharedFontType_ChineseTraditional:PlSharedFontType_ChineseSimplified;
+   if(R_SUCCEEDED(plGetSharedFontByType(&data,type))&&data.address&&data.size>=12){
+    auto bytes=static_cast<const unsigned char*>(data.address);
+    int off=stbtt_GetFontOffsetForIndex(bytes,0);
+    extraReady=off>=0&&unsigned(off)<data.size&&stbtt_InitFont(&extra,bytes,off);
+   }
+  }
   if(R_FAILED(plGetSharedFontByType(&data,PlSharedFontType_Standard))||!data.address||data.size<12)return false;
   auto* bytes=static_cast<const unsigned char*>(data.address);
   const int at=stbtt_GetFontOffsetForIndex(bytes,0);
@@ -56,13 +66,25 @@ struct Display {
   for(int j=0;j<n;j++){unsigned char b=s[i];if((b&0xc0)!=0x80)return '?';++i;cp=(cp<<6)|(b&63);}
   return cp<=0x10ffff&&!(cp>=0xd800&&cp<=0xdfff)?cp:'?';
  }
- void Text(int x,int baseline,int size,std::string_view text,u32 color,int clip=1240){
+ void Brand(int baseline,int size){
   const float scale=stbtt_ScaleForPixelHeight(&font,float(size));
+  int width=0;
+  for(char ch:std::string_view(LOSSANTOS_NX_NAME)){
+   int advance=0,bearing=0;
+   stbtt_GetCodepointHMetrics(&font,ch,&advance,&bearing);
+   width+=int(std::lround(advance*scale));
+  }
+  Text((W-width)/2,baseline,size,LOSSANTOS_NX_NAME,White);
+ }
+ void Text(int x,int baseline,int size,std::string_view text,u32 color,int clip=1240){
+
   for(size_t i=0;i<text.size()&&x<clip;){
    int cp=Codepoint(text,i);if(cp<32||cp==127)cp='?';
-   int adv=0,lsb=0;stbtt_GetCodepointHMetrics(&font,cp,&adv,&lsb);
+   auto* face=extraReady&&cp>255&&stbtt_FindGlyphIndex(&extra,cp)?&extra:&font;
+   const float scale=stbtt_ScaleForPixelHeight(face,float(size));
+   int adv=0,lsb=0;stbtt_GetCodepointHMetrics(face,cp,&adv,&lsb);
    int gw=0,gh=0,ox=0,oy=0;
-   auto* bmp=stbtt_GetCodepointBitmap(&font,scale,scale,cp,&gw,&gh,&ox,&oy);
+   auto* bmp=stbtt_GetCodepointBitmap(face,scale,scale,cp,&gw,&gh,&ox,&oy);
    if(bmp){
     for(int yy=0;yy<gh;yy++){int dy=baseline+oy+yy;if(dy<0||dy>=H)continue;
      auto* dst=reinterpret_cast<u32*>(reinterpret_cast<unsigned char*>(px)+size_t(dy)*stride);
@@ -74,7 +96,7 @@ struct Display {
       dst[dx]=RGBA8_MAXALPHA(rr,gg,bb);
      }
     }
-    stbtt_FreeBitmap(bmp,font.userdata);
+    stbtt_FreeBitmap(bmp,face->userdata);
    }
    x+=std::max(1,int(std::lround(adv*scale)));
   }
@@ -96,7 +118,7 @@ LegacyChoice ConfirmLegacySave(std::string_view nickname){
  Display d;if(!d.Open())return LegacyChoice::Cancel;
  if(!d.Begin())return LegacyChoice::Cancel;
  d.Rect(0,0,W,H,Bg);
- d.Text(48,90,48,"GTA V",White);
+ d.Text(48,90,48,LOSSANTOS_NX_NAME,White);
  d.Text(48,155,32,"SALVAMENTO EXISTENTE",White);
  d.Text(48,230,28,"Associar a campanha antiga somente a esta conta:",White);
  d.Text(48,280,34,nickname,White);
@@ -121,7 +143,6 @@ LegacyChoice ConfirmLegacySave(std::string_view nickname){
 BootGesture DetectBootGesture(){
  Pad input;if(!input.ready)return BootGesture::Error;
  Display d;if(!d.Open())return BootGesture::Error;
- hidInitializeTouchScreen();
  // Keep a separate state per controller: ZL on one and ZR on another must not reset.
  PadState pads[9]{};
  for(unsigned i=0;i<8;++i)padInitializeWithMask(&pads[i],1ull<<i);
@@ -134,15 +155,12 @@ BootGesture DetectBootGesture(){
    padUpdate(&p);if(!padIsConnected(&p))continue;connected=true;
    if(focus&&(padGetButtons(&p)&Chord)==Chord)return BootGesture::Reset;
   }
-  HidTouchScreenState t{};
-  if(focus&&hidGetTouchScreenStates(&t,1)>0&&t.count==1&&
-     t.touches[0].x>=395&&t.touches[0].x<885&&t.touches[0].y>=430&&t.touches[0].y<508)return BootGesture::Reset;
   if(focus&&connected)elapsed+=std::chrono::duration_cast<std::chrono::milliseconds>(now-last);
   last=now;
   if(elapsed>=std::chrono::seconds(3))return BootGesture::Continue;
   if(!d.Begin())return BootGesture::Error;
-  d.Rect(0,0,W,H,Bg);d.Text(465,300,58,"GTA V-Port",White);
-  d.Rect(395,430,490,78,Selected);d.Text(430,480,29,"ZL + ZR  ·  Configurações",White);
+  d.Rect(0,0,W,H,Bg);d.Brand(300,58);
+  d.Rect(395,430,490,78,Selected);d.Text(430,480,29,"ZL + ZR  ·  "+std::string(trStart(0)),White);
   d.Rect(395,530,490,4,Border);d.Rect(395,530,int(490*elapsed.count()/3000),4,White);
   d.End();svcSleepThread(16000000);
  }
@@ -153,18 +171,11 @@ bool ShowScreen(const std::vector<Option>& options,Choice& choice,std::string no
                 const std::function<bool(Choice)>& save_default){
  if(options.empty()||choice.profile>=options.size()||choice.language>=kLanguages.size())return false;
  Pad input;if(!input.ready)return false;
- hidInitializeTouchScreen();
  Display d;if(!d.Open()){std::fprintf(stderr,"[startup] framebuffer/font unavailable\n");return false;}
  input.Poll();bool chord_latched=(padGetButtons(&input.pad)&Chord)!=0;
- bool timing=false,dirty=true,dragged=false,touching=false;
- Clock::time_point since{};int progress=-1,focus=0,tx=0,ty=0,last_y=0,drag_delta=0,touch_pane=-1;
+ bool timing=false,dirty=true;
+ Clock::time_point since{};int progress=-1,focus=0;
  size_t top_p=Visible(0,choice.profile,options.size()),top_l=Visible(0,choice.language,kLanguages.size());
- auto scroll=[&](int pane,int delta){
-  size_t& top=pane==0?top_p:top_l;size_t count=pane==0?options.size():kLanguages.size();
-  size_t max_top=count>Rows?count-Rows:0;
-  if(delta>0)top=std::min(max_top,top+size_t(delta));else top-=std::min(top,size_t(-delta));
-  dirty=true;
- };
  auto start=[&](){
   if(!options[choice.profile].valid){notice="Perfil inválido: "+options[choice.profile].description;dirty=true;return false;}
   return true;
@@ -172,7 +183,7 @@ bool ShowScreen(const std::vector<Option>& options,Choice& choice,std::string no
  while(appletMainLoop()){
   input.Poll();const auto held=padGetButtons(&input.pad),down=padGetButtonsDown(&input.pad);
   const bool focused=appletGetFocusState()==AppletFocusState_InFocus;
-  if(!focused){timing=false;chord_latched=true;progress=-1;dirty=true;touching=false;svcSleepThread(50000000);continue;}
+  if(!focused){timing=false;chord_latched=true;progress=-1;dirty=true;svcSleepThread(50000000);continue;}
   if(down&HidNpadButton_B)return false;
   if((held&Chord)!=Chord){
    if((held&Chord)==0)chord_latched=false;
@@ -201,39 +212,16 @@ bool ShowScreen(const std::vector<Option>& options,Choice& choice,std::string no
     dirty=true;
    }
    if((down&HidNpadButton_A)&&start())return true;
-   HidTouchScreenState t{};
-   const bool now=hidGetTouchScreenStates(&t,1)>0&&t.count==1;
-   if(now){
-    const int x=int(t.touches[0].x),y=int(t.touches[0].y);
-    if(!touching){touching=true;dragged=false;tx=x;ty=y;last_y=y;drag_delta=0;
-      touch_pane=(y>=Top&&y<Top+ListH)?(x>=48&&x<745?0:x>=770&&x<1232?1:-1):-1;}
-    else{
-     if(std::abs(y-ty)>14||std::abs(x-tx)>14)dragged=true;
-     if(dragged&&touch_pane>=0){drag_delta+=last_y-y;while(std::abs(drag_delta)>=RowH){int step=drag_delta>0?1:-1;scroll(touch_pane,step);drag_delta-=step*RowH;}}
-     last_y=y;
-    }
-   }else if(touching){
-    touching=false;
-    if(!dragged){
-     if(touch_pane>=0){
-      size_t index=(touch_pane==0?top_p:top_l)+size_t((ty-Top)/RowH);
-      focus=touch_pane;
-      if(focus==0&&index<options.size())choice.profile=index;
-      if(focus==1&&index<kLanguages.size())choice.language=index;
-      dirty=true;
-     }else if(tx>=790&&tx<1232&&ty>=581&&ty<645&&start())return true;
-    }
-   }
   }
   if(dirty){
    if(!d.Begin()){d.End();return false;}
    d.Rect(0,0,W,H,Bg);
-   d.Text(48,66,54,"GTA V-Port",White);
-   d.Text(48,99,24,"CONFIGURAÇÃO INICIAL",Green);
+   d.Text(48,66,54,LOSSANTOS_NX_NAME,White);
+   d.Text(48,99,24,trStart(1),Green);
    d.Text(938,68,22,"NINTENDO SWITCH",Muted);
    d.Rect(48,114,1184,2,Border);
-   d.Text(48,153,30,"Perfil gráfico",White);
-   d.Text(770,153,30,"Idioma do jogo",White);
+   d.Text(48,153,30,trStart(2),White);
+   d.Text(770,153,30,trStart(3),White);
    d.Rect(48,Top-2,698,ListH+4,focus==0?Green:Border);
    d.Rect(770,Top-2,462,ListH+4,focus==1?Green:Border);
    d.Rect(50,Top,694,ListH,Panel);d.Rect(772,Top,458,ListH,Panel);
@@ -241,22 +229,22 @@ bool ShowScreen(const std::vector<Option>& options,Choice& choice,std::string no
     size_t idx=top_p+size_t(row);if(idx>=options.size())break;
     const auto& o=options[idx];const int y=Top+row*RowH;
     if(idx==choice.profile)d.Rect(52,y+2,682,RowH-4,Selected);
-    d.Text(68,y+42,26,o.label,o.valid?White:Error,690);
+    d.Text(68,y+42,26,o.filename=="@S01"?trStart(6):o.label,o.valid?White:Error,690);
     if(idx==choice.profile)d.Rect(55,y+10,4,RowH-20,Green);
    }
    for(int row=0;row<Rows;row++){
     size_t idx=top_l+size_t(row);if(idx>=kLanguages.size())break;
     int y=Top+row*RowH;
     if(idx==choice.language)d.Rect(774,y+2,444,RowH-4,Selected);
-    d.Text(792,y+42,26,kLanguages[idx].name,idx==choice.language?Green:White,1206);
+    d.Text(792,y+42,26,languageNames[uiLanguage][idx],idx==choice.language?Green:White,1206);
    }
    Scrollbar(d,737,top_p,options.size());Scrollbar(d,1223,top_l,kLanguages.size());
    d.Rect(48,581,700,64,Selected);
    if(progress>=0)d.Rect(48,581,700*progress/100,64,Border);
-   d.Text(68,622,26,"ZL + ZR  ·  Definir padrão  ·  10s",White,735);
-   d.Rect(790,581,442,64,Selected);d.Text(824,623,31,"A  INICIAR JOGO",White,1225);
+   d.Text(68,622,26,"ZL + ZR  ·  "+std::string(trStart(4))+"  ·  10s",White,735);
+   d.Rect(790,581,442,64,Selected);d.Text(824,623,31,"A  "+std::string(trStart(5)),White,1225);
    if(!notice.empty()&&notice.find("salvos")==std::string::npos)
-     d.Text(48,553,20,notice,Muted,1230);
+     d.Text(48,553,20,startupNotice(notice),Muted,1230);
    d.End();dirty=false;
   }
   svcSleepThread(16000000);

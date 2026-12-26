@@ -495,7 +495,7 @@ static void PackOpaqueTo565(DecodedTexture* t) {
   t->format = RenderFormat::B5G6R5_UNORM;
 }
 
-bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
+static bool DecodeLevels(const uint32_t words[6], DecodedTexture* out, bool preview) {
   xenos::xe_gpu_texture_fetch_t fetch = {};
   fetch.dword_0 = words[0];
   fetch.dword_1 = words[1];
@@ -512,7 +512,7 @@ bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
   if (!rex::graphics::TextureInfo::Prepare(fetch, &info)) return false;
   HostFormat host;
   if (!GetHostFormat(info.format, &host)) return false;
-  if (info.dimension == xenos::DataDimension::k3D) return Decode3D(info, host, fetch.swizzle, out);
+  if (info.dimension == xenos::DataDimension::k3D) return !preview && Decode3D(info, host, fetch.swizzle, out);
   if (info.dimension != xenos::DataDimension::k2DOrStacked || info.is_stacked || info.width >= 8192 ||
       info.height >= 8192 || info.memory.base_address == 0 || info.memory.base_size == 0 ||
       info.memory.base_size > (64u << 20))
@@ -531,14 +531,31 @@ bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
   const uint32_t bw = fi->block_width, bh = fi->block_height;
   const uint32_t mip_count = DecodedMipCount(info);
 
+  // A preview reads only a complete guest mip tail. Never synthesize
+  // texels, reinterpret the tiled pitch or read the base image first.
+  uint32_t first=0;
+  if(preview) {
+    if(host.convert!=Convert::kNone || bw!=4 || bh!=4 || mip_count<2) return false;
+    while(first+1<mip_count && std::max(width,height)>>first>128) ++first;
+    if(!first || std::max(width,height)>>first>128) return false;
+  }
   auto* mem = REX_KERNEL_MEMORY();
   out->format = host.format;
-  out->width = ((width + bw - 1) / bw) * bw;
-  out->height = ((height + bh - 1) / bh) * bh;
-  out->mip_count = mip_count;
+  out->width = (((width >> first) + bw - 1) / bw) * bw;
+  out->height = (((height >> first) + bh - 1) / bh) * bh;
+  out->mip_count = mip_count-first;
   out->data.clear();
-  std::vector<uint8_t> row, converted;
-  for (uint32_t m = 0; m < mip_count; m++) {
+  // BC mip chains fit in one allocation. Count actual padded offsets so the
+  // vector never has to duplicate its largest image to append a small mip.
+  const bool bc=host.convert==Convert::kNone && bw==4 && bh==4 && (bpb==8 || bpb==16);
+  if(bc && mip_count>first+1) {
+    size_t total=0;
+    for(uint32_t level=first;level<mip_count;++level)
+      total=((total+15)&~size_t(15))+size_t(((width>>level)+3)/4)*(((height>>level)+3)/4)*bpb;
+    out->data.reserve(total);
+  }
+  std::vector<uint8_t> row;
+  for (uint32_t m = first; m < mip_count; m++) {
     uint32_t ox = 0, oy = 0, addr, src_size, pitch_blocks;
     if (!DecodedMipRange(info, m, &addr, &src_size, &ox, &oy, &pitch_blocks)) return false;
     uint32_t mw = std::max(width >> m, 1u), mh = std::max(height >> m, 1u);
@@ -546,7 +563,7 @@ bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
     const uint8_t* guest = mem->TranslatePhysical(addr);
 
     const uint32_t host_bpb = host.convert == Convert::kNone ? bpb : host.host_bytes_per_block;
-    auto& mip = out->mips[m];
+    auto& mip = out->mips[m-first];
     mip.width = std::max(cols * bw, 1u);
     mip.height = std::max(rows * bh, 1u);
     mip.row_texels = cols * bw;
@@ -554,13 +571,22 @@ bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
     out->data.resize(mip.offset + size_t(cols) * host_bpb * rows);
     const uint32_t row_bytes = cols * bpb;
     const uint32_t run_blocks = std::clamp(16u >> bpb_log2, 1u, 8u);
-    row.resize(row_bytes);
-    converted.resize(size_t(cols) * host_bpb);
+    if(!bc) row.resize(row_bytes);
     for (uint32_t by = 0; by < rows; by++) {
+      uint8_t* dst = out->data.data() + mip.offset + size_t(by) * cols * host_bpb;
+      uint8_t* line = bc ? dst : row.data();
       if (!info.is_tiled) {
         uint32_t off = ((by + oy) * pitch_blocks + ox) * bpb;
-        if (off + row_bytes <= src_size) std::memcpy(row.data(), guest + off, row_bytes);
-        else std::memset(row.data(), 0, row_bytes);
+        if (off + row_bytes <= src_size) std::memcpy(line, guest + off, row_bytes);
+        else std::memset(line, 0, row_bytes);
+      } else if(bc && !(ox & (run_blocks-1)) && !(cols & (run_blocks-1))) {
+        // Aligned, complete 16-byte runs (one BC2/3 block or two BC1).
+        for(uint32_t bx=0;bx<cols;bx+=run_blocks) {
+          const uint32_t off=uint32_t(rex::graphics::texture_util::GetTiledOffset2D(
+              int32_t(bx+ox),int32_t(by+oy),pitch_blocks,bpb_log2));
+          if(src_size>=16 && off<=src_size-16) std::memcpy(line+size_t(bx)*bpb,guest+off,16);
+          else std::memset(line+size_t(bx)*bpb,0,16);
+        }
       } else {
         // Within a row, runs of run_blocks aligned blocks map to contiguous tiled offsets.
         for (uint32_t bx = 0; bx < cols;) {
@@ -569,13 +595,13 @@ bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
           uint32_t off = uint32_t(rex::graphics::texture_util::GetTiledOffset2D(int32_t(x), int32_t(by + oy),
                                                                                 pitch_blocks, bpb_log2));
           uint32_t bytes = run * bpb;
-          if (off + bytes <= src_size) std::memcpy(row.data() + size_t(bx) * bpb, guest + off, bytes);
-          else std::memset(row.data() + size_t(bx) * bpb, 0, bytes);
+          if (off + bytes <= src_size) std::memcpy(line + size_t(bx) * bpb, guest + off, bytes);
+          else std::memset(line + size_t(bx) * bpb, 0, bytes);
           bx += run;
         }
       }
-      SwapEndian(row.data(), row_bytes, info.endianness);
-      uint8_t* dst = out->data.data() + mip.offset + size_t(by) * cols * host_bpb;
+      SwapEndian(line, row_bytes, info.endianness);
+      if(bc) continue;
       if (host.convert == Convert::kNone) {
         std::memcpy(dst, row.data(), row_bytes);
       } else {
@@ -597,4 +623,10 @@ bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
   return true;
 }
 
+bool DecodeGuestTexture(const uint32_t words[6], DecodedTexture* out) {
+  return DecodeLevels(words,out,false);
+}
+bool DecodeGuestPreview25(const uint32_t words[6], DecodedTexture* out) {
+  return DecodeLevels(words,out,true);
+}
 }  // namespace gtav::native
